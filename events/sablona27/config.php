@@ -114,6 +114,8 @@ return [
     ],
 
     'assets' => [
+        // the favicon's mark, inverted for the blue app bar
+        'appBarLogo' => 'events/sablona27/logo-bar.svg',
         'menuLogo' => '',
         'mainLogo' => '',
         'stylesheet' => 'events/sablona27/style.css',
