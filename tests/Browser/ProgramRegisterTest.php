@@ -130,12 +130,12 @@ final class ProgramRegisterTest extends BrowserTestCase
 
         // the unregister asks first: the first tap only changes the label
         self::tap('.sheet-body.is-open .sheet-footer button');
-        self::assertSame('Opravdu zrušit zápis?', self::script('return document.querySelector(".sheet-body.is-open .sheet-footer button").textContent;'));
+        self::assertSame('Opravdu zrušit?', self::script('return document.querySelector(".sheet-body.is-open .sheet-footer button").textContent;'));
         self::tap('.sheet-body.is-open .sheet-footer button');
         self::waitForLanding('Zápis zrušen: ');
         self::waitFor('return !document.querySelector(\'.tl-card[data-key="' . self::ID . '"]\').classList.contains("is-registered");');
         self::assertSame(
-            ['busy' => false, 'button' => 'Zapsat program', 'focusInside' => true, 'open' => true, 'registered' => false, 'sameDocument' => true],
+            ['busy' => false, 'button' => 'Zapsat', 'focusInside' => true, 'open' => true, 'registered' => false, 'sameDocument' => true],
             self::afterWrite(),
         );
         self::assertSame('Zápis zrušen: Volejbal', self::script('return document.querySelector("[data-toast] strong").textContent;'));
@@ -156,7 +156,7 @@ final class ProgramRegisterTest extends BrowserTestCase
         self::tap('.sheet-body.is-open .sheet-footer button');
         self::waitForLanding('Je plno.');
         self::assertSame(
-            ['busy' => false, 'button' => 'Zapsat program', 'focusInside' => true, 'open' => true, 'registered' => false, 'sameDocument' => true],
+            ['busy' => false, 'button' => 'Zapsat', 'focusInside' => true, 'open' => true, 'registered' => false, 'sameDocument' => true],
             self::afterWrite(),
         );
         self::assertSame('Je plno.', self::script('return document.querySelector("[data-toast] strong").textContent;'));
@@ -214,7 +214,7 @@ final class ProgramRegisterTest extends BrowserTestCase
         self::waitFor('return !document.querySelector(arguments[0]).disabled;', [$button]);
         // the first tap now asks, as it always does
         self::tap($button);
-        self::assertSame('Opravdu zrušit zápis?', self::script('return document.querySelector(arguments[0]).textContent;', [$button]));
+        self::assertSame('Opravdu zrušit?', self::script('return document.querySelector(arguments[0]).textContent;', [$button]));
     }
 
     /**
@@ -236,7 +236,7 @@ final class ProgramRegisterTest extends BrowserTestCase
             self::script('const b = document.querySelector(arguments[0]); return {confirming: b.hasAttribute("data-confirming"), label: b.textContent};', [$button]),
         );
         self::tap($button);
-        self::assertSame('Opravdu zrušit zápis?', self::script('return document.querySelector(arguments[0]).textContent;', [$button]));
+        self::assertSame('Opravdu zrušit?', self::script('return document.querySelector(arguments[0]).textContent;', [$button]));
     }
 
     /** The same refusal twice: the second landing's toast is as new as the first one was. */
@@ -585,7 +585,7 @@ final class ProgramRegisterTest extends BrowserTestCase
         self::waitForSheet(self::MINE);
         self::assertSame('Zrušit zápis', self::script('return document.querySelector(arguments[0]).textContent;', [$button]));
         self::tap($button);
-        self::assertSame('Opravdu zrušit zápis?', self::script('return document.querySelector(arguments[0]).textContent;', [$button]));
+        self::assertSame('Opravdu zrušit?', self::script('return document.querySelector(arguments[0]).textContent;', [$button]));
 
         self::tap('.sheet.is-open .sheet-close');
         self::waitFor('return document.querySelector(".sheet.is-open") === null;');
@@ -700,7 +700,7 @@ final class ProgramRegisterTest extends BrowserTestCase
         self::waitForLanding('Zápis zrušen: ', self::MINE);
         self::waitFor('return document.querySelector(\'.view-list .pl-item[data-key="' . self::MINE . '"]\') === null;');
         self::assertSame(
-            ['busy' => false, 'button' => 'Zapsat program', 'focusInside' => true, 'open' => true, 'registered' => false, 'sameDocument' => true],
+            ['busy' => false, 'button' => 'Zapsat', 'focusInside' => true, 'open' => true, 'registered' => false, 'sameDocument' => true],
             self::afterWrite(self::MINE),
         );
         self::assertSame('/korbo26/programy/moje', self::script('return location.pathname;'));
@@ -831,7 +831,7 @@ final class ProgramRegisterTest extends BrowserTestCase
         self::script("navigator.serviceWorker.dispatchEvent(new MessageEvent('message', {data: {type: 'screen-updated', path: '/korbo26/programy'}}));");
 
         self::waitFor('return document.querySelector(arguments[0] + \' form[action$="/prihlasit"]\') !== null;', [$footer]);
-        self::assertSame('Zapsat program', self::script('return document.querySelector(arguments[0] + " button").textContent;', [$footer]));
+        self::assertSame('Zapsat', self::script('return document.querySelector(arguments[0] + " button").textContent;', [$footer]));
         self::assertFalse(self::script('return document.querySelector(arguments[0] + " button").hasAttribute("data-confirm");', [$footer]));
     }
 }

@@ -247,7 +247,7 @@ final class NoJsProgramTest extends NoJsTestCase
         self::pairWithoutScript('korbo26');
         self::visit('/korbo26/programy/prehled');
         self::follow('#pg-view-overview a.pl-open[data-pg-open="' . self::VOLEJBAL . '"]');
-        self::assertSame('Zapsat program', self::text('.sheet-body:target .sheet-footer button'));
+        self::assertSame('Zapsat', self::text('.sheet-body:target .sheet-footer button'));
 
         self::follow('.sheet-body:target .sheet-footer button');
 
@@ -263,7 +263,7 @@ final class NoJsProgramTest extends NoJsTestCase
         self::assertSame('/korbo26/programy/prehled#section-1-program-1', self::path(), 'the unregister lands on the sheet too');
         self::assertTrue(self::displayed('.sheet-body:target'), 'the sheet is open again');
         self::assertSame('Zápis zrušen: Volejbal', self::text('[data-toast] strong'));
-        self::assertSame('Zapsat program', self::text('.sheet-body:target .sheet-footer button'));
+        self::assertSame('Zapsat', self::text('.sheet-body:target .sheet-footer button'));
     }
 
     /**

@@ -350,7 +350,7 @@ final class ProgramsTest extends AppTestCase
     {
         $html = (string) $this->request($this->createApp('korbo26'), 'GET', '/programy/prehled')->getBody();
 
-        self::assertStringContainsString('<a class="sheet-close" href="/korbo26/programy/prehled#zavrit" data-pg-close>✕ Zavřít</a>', $html);
+        self::assertStringContainsString('<a class="sheet-close" href="/korbo26/programy/prehled#zavrit" data-pg-close aria-label="Zavřít">✕</a>', $html);
         self::assertStringContainsString('<a class="sheet-backdrop" href="/korbo26/programy/prehled#zavrit" data-pg-close aria-hidden="true" tabindex="-1"></a>', $html);
         self::assertStringContainsString('<div class="sheet" data-key="sheet" data-pg-sheet data-morph-keep="class">', $html);
         self::assertStringNotContainsString('id="zavrit"', $html);

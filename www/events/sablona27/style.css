@@ -2,8 +2,6 @@
 
 .appbar {
 	background-color: var(--role-bar, var(--state));
-	/* the same line that parts the tab bar from the page */
-	border-bottom: 1px solid var(--role-edge, var(--state));
 }
 
 .appbar-brand, .appbar-brand:visited {
@@ -15,4 +13,29 @@
 .install-card, .push-card,
 div.news {
 	border: none;
+}
+
+/* no lines around the fixed bars */
+.tabbar, .tabs {
+	border-top: none;
+}
+
+/* Domů: the logo stays where it is and the rest of the screen scrolls over it */
+.screen[data-tab="homepage"] > img.mainLogo {
+	position: sticky;
+	top: calc(var(--appbar-height) + 24px);
+	z-index: 0;
+}
+
+.screen[data-tab="homepage"] > :not(img, .sr-only) {
+	position: relative;
+	z-index: 1;
+}
+
+/* a heading has no box of its own: on the ground's fill the logo does not show through its letters */
+.screen[data-tab="homepage"] > h2 {
+	align-self: stretch;
+	margin-inline: 0;
+	padding: 4px var(--theme-gutter, 16px);
+	background-color: var(--role-ground, var(--state));
 }

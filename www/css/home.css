@@ -23,9 +23,9 @@ article.link-card h3,
 	color: inherit;
 }
 
-/* with no logo above it the sign-in card opens the screen: keep it off the app bar */
-.screen > .sr-only + .pair-card {
-	margin-top: var(--box-gap);
+/* with a logo or without one, the screen opens with air under the app bar */
+.screen[data-tab="homepage"] {
+	padding-top: var(--gutter);
 }
 
 /* the card is a centred column, its heading starts at the left like every other */

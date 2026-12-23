@@ -808,7 +808,7 @@
 	flex-direction: column;
 	--surface: var(--role-sheet, var(--color-base));
 	--on-surface: var(--role-on-sheet, var(--color-text-invert));
-	/* the close row is the sheet's own action, so the action pair is rebound here
+	/* the sheet's button is its own action, so the action pair is rebound here
 	   too: it has to separate from THIS surface, not from the page ground */
 	--action: var(--role-sheet-action, color-mix(in srgb, var(--color-primary) 35%, var(--color-text-invert)));
 	--on-action: var(--role-on-sheet-action, var(--color-text));
@@ -838,7 +838,7 @@
 	min-height: 0;
 	overflow-y: auto;
 	overscroll-behavior: contain;
-	padding: 20px 18px 16px;
+	padding: 20px 18px calc(16px + env(safe-area-inset-bottom, 0px));
 }
 
 .sheet-body {
@@ -931,11 +931,14 @@
 	align-items: flex-start;
 	gap: 8px;
 	margin-bottom: 12px;
+	/* the name wraps before it reaches the cross */
+	padding-right: 40px;
 }
 
 /* the sheet's own heading colour: everywhere else an h2 is --color-darker, but
    on the sheet it takes the same end of the ramp as the rest of the sheet's type */
 .sheet-name {
+	text-transform: none;
 	max-width: 100%;
 	margin: 0;
 	color: var(--on-surface);
@@ -1040,30 +1043,20 @@
 	font-weight: 700;
 }
 
-/* Figma paints this row a coral that belonged to no event's palette and to no
-   job — a third hue on a screen that already had two — so the literal is gone and
-   the row wears the accent that means "action" everywhere else in the app.
-
-   It is a token pair rather than one colour because the row has to separate from
-   whatever ground the sheet is on, and events set that independently. The default
-   is a light TINT of the action colour, which lifts off the dark sheet that is
-   the default; full-strength primary would not, and on obrok19 in particular a
-   dark red on a dark green sheet measures 1.2:1 and disappears. An event whose
-   sheet is a light surface overrides both, where full strength reads as the
-   action and a tint of it would wash out. Measured: default 3.3:1 off obrok19's
-   sheet carrying a 4.7:1 label. */
+/* a cross in the card's top right corner; it stays put while the body scrolls under it,
+   so it carries the sheet's own fill */
 .sheet-close {
-	flex: 0 0 auto;
-	display: block;
-	width: 100%;
-	padding: 16px 0 calc(16px + env(safe-area-inset-bottom, 0px));
-	border: none;
-	background-color: var(--action);
-	color: var(--on-action);
-	font-family: inherit;
+	position: absolute;
+	top: 8px;
+	right: 8px;
+	display: grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	background-color: var(--surface);
+	color: var(--on-surface);
 	font-size: var(--fs-xl);
 	font-weight: 700;
-	text-align: center;
 	text-decoration: none;
 	cursor: pointer;
 }
@@ -1071,11 +1064,10 @@
 /* a link to #zavrit, which closes the :target sheet without JavaScript: a:visited
    outranks .sheet-close, so the ink is said again */
 .sheet-close:visited {
-	color: var(--on-action);
+	color: var(--on-surface);
 }
 
-/* inset like .tabs-tab and .tl-card: the button runs to the card's edges and
-   .sheet-card clips (overflow: hidden), so an outset ring would keep only its top */
+/* inset like .tabs-tab and .tl-card: .sheet-card clips (overflow: hidden) */
 .sheet-close:focus-visible {
 	outline-offset: -2px;
 	box-shadow: inset 0 0 0 4px var(--ground);

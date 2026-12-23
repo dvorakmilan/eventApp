@@ -236,7 +236,7 @@
 							<div class="sheet-footer">
 								{%- if detail.footer -%}
 									{%- if detail.footer.state == 'unpaired' -%}
-										<a class="btn" href="{{ url_for('profile', {}, {program: detail.id}) }}" data-key="unpaired">Pro zápis na programy se přihlas kódem z KissJ</a>
+										<a class="btn" href="{{ url_for('profile', {}, {program: detail.id}) }}" data-key="unpaired">Přihlásit se</a>
 									{%- elseif detail.footer.state in ['before', 'after', 'none'] -%}
 										<p class="sheet-line" data-key="{{ detail.footer.state }}">{{ detail.footer.line }}</p>
 									{%- elseif detail.footer.state == 'register' -%}
@@ -249,7 +249,7 @@
 						</div>
 					{% endfor %}
 				</div>
-				<a class="sheet-close" href="{{ pageAddress }}#zavrit" data-pg-close>✕ Zavřít</a>
+				<a class="sheet-close" href="{{ pageAddress }}#zavrit" data-pg-close aria-label="Zavřít">✕</a>
 			</div>
 			{# both footer forms, which www/js/shell/write.js switches a footer to after a write made in place #}
 			{% if isLogged %}<template data-pg-sheet-forms data-key="sheet-forms">{% include '_sheet_form.twig' with {state: 'register', action: '', view: view} only %}{% include '_sheet_form.twig' with {state: 'unregister', action: '', view: view} only %}</template>{% endif %}
