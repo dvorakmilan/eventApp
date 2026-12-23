@@ -23,11 +23,6 @@ article.link-card h3,
 	color: inherit;
 }
 
-/* with a logo or without one, the screen opens with air under the app bar */
-.screen[data-tab="homepage"] {
-	padding-top: var(--gutter);
-}
-
 /* the card is a centred column, its heading starts at the left like every other */
 .pair-card h2 {
 	align-self: stretch;
@@ -216,7 +211,8 @@ img.logo {
 	align-items: center;
 	gap: var(--box-gap);
 	min-height: var(--screen-height);
-	padding-top: 0;
+	/* with a logo or without one, the screen opens with air under the app bar */
+	padding-top: var(--gutter);
 }
 
 .screen[data-tab="homepage"] > * {
