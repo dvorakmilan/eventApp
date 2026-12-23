@@ -29,6 +29,12 @@ final class Fonts
             '/fonts/montserrat/montserrat-v31-latin.woff2',
             '/fonts/montserrat/montserrat-v31-latin-ext.woff2',
         ],
+        'Open Sans' => [
+            '/fonts/open-sans/open-sans-v44-latin-400.woff2',
+            '/fonts/open-sans/open-sans-v44-latin-ext-400.woff2',
+            '/fonts/open-sans/open-sans-v44-latin-700.woff2',
+            '/fonts/open-sans/open-sans-v44-latin-ext-700.woff2',
+        ],
         'Seatren' => [
             '/fonts/seatren/seatren-v1.woff2',
         ],

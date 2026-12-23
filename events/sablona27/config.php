@@ -10,7 +10,7 @@ return [
     'features' => ['map', 'programs', 'handbook', 'info', 'push', 'inbox'],
 
     // Fonts and corner rounding; colour lives below.
-    'theme' => ['radius' => '8px', 'radius-card' => '6px', 'radius-sheet' => '12px'],
+    'theme' => ['font' => "'Open Sans', sans-serif", 'radius' => '8px', 'radius-card' => '6px', 'radius-sheet' => '12px'],
 
     // What a role falls back to; the screens read 'roles'.
     'colors' => [

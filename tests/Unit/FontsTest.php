@@ -58,7 +58,7 @@ final class FontsTest extends TestCase
 
         // and the other way round: every font file the table names for the shell's own
         // families is loaded by some face, so nothing is precached that nothing reads
-        foreach (Fonts::files(['themix', 'skautbold', 'Montserrat', 'Seatren', 'Luciao Sans']) as $path) {
+        foreach (Fonts::files(['themix', 'skautbold', 'Montserrat', 'Open Sans', 'Seatren', 'Luciao Sans']) as $path) {
             self::assertContains($path, $urls, $path . ' is in the table but no @font-face loads it');
         }
     }
@@ -86,7 +86,7 @@ final class FontsTest extends TestCase
 
     public function testFilesKeepsTheOrderAndSkipsUnknownFamilies(): void
     {
-        self::assertSame([], Fonts::files(['Open Sans', 'system-ui']));
+        self::assertSame([], Fonts::files(['Roboto', 'system-ui']));
         self::assertSame(
             [...Fonts::FILES['skautbold'], ...Fonts::FILES['Font Awesome']],
             Fonts::files(['skautbold', 'Arial', 'Font Awesome', 'skautbold']),

@@ -7,3 +7,13 @@
 .appbar-brand, .appbar-brand:visited {
 	color: var(--role-on-bar, var(--on-state));
 }
+
+/* one size for every section and card heading; a programme's sheet keeps its larger name */
+h2:not(.sheet-name) {
+	font-size: 1.25rem;
+}
+
+/* 12px tab labels instead of 11px */
+.tab, .tab:visited {
+	font-size: 0.75rem;
+}
