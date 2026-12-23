@@ -1,0 +1,116 @@
+[
+    {
+        "id": 1,
+        "name": "Zahájení",
+        "section": {
+            "id": 3
+        },
+        "start": {
+            "date": "2027-06-11 18:00:00"
+        },
+        "end": {
+            "date": "2027-06-11 19:00:00"
+        },
+        "lector": null,
+        "location": "Hlavní louka",
+        "perex": "Úvodní slovo organizátorů.",
+        "tools": null,
+        "preregistered": false,
+        "placeId": 1
+    },
+    {
+        "id": 2,
+        "name": "Lanové aktivity",
+        "section": {
+            "id": 1
+        },
+        "start": {
+            "date": "2027-06-12 09:00:00"
+        },
+        "end": {
+            "date": "2027-06-12 11:00:00"
+        },
+        "lector": null,
+        "location": "Les",
+        "perex": "Ukázkový pohybový program v lese.",
+        "tools": null,
+        "preregistered": false,
+        "placeId": 3
+    },
+    {
+        "id": 3,
+        "name": "Sítotisk",
+        "section": {
+            "id": 2
+        },
+        "start": {
+            "date": "2027-06-12 09:30:00"
+        },
+        "end": {
+            "date": "2027-06-12 11:30:00"
+        },
+        "lector": null,
+        "location": "Klubovna",
+        "perex": "Potiskni si vlastní tričko.",
+        "tools": null,
+        "preregistered": false,
+        "placeId": 2
+    },
+    {
+        "id": 4,
+        "name": "Jak vést družinu",
+        "section": {
+            "id": 3
+        },
+        "start": {
+            "date": "2027-06-12 13:00:00"
+        },
+        "end": {
+            "date": "2027-06-12 14:30:00"
+        },
+        "lector": null,
+        "location": "Klubovna",
+        "perex": "Ukázková přednáška s diskuzí.",
+        "tools": null,
+        "preregistered": false,
+        "placeId": 2
+    },
+    {
+        "id": 5,
+        "name": "Fotbal",
+        "section": {
+            "id": 1
+        },
+        "start": {
+            "date": "2027-06-12 15:00:00"
+        },
+        "end": {
+            "date": "2027-06-12 17:00:00"
+        },
+        "lector": null,
+        "location": "Hlavní louka",
+        "perex": "Přátelský zápas.",
+        "tools": null,
+        "preregistered": false,
+        "placeId": 1
+    },
+    {
+        "id": 6,
+        "name": "Zakončení",
+        "section": {
+            "id": 3
+        },
+        "start": {
+            "date": "2027-06-13 10:00:00"
+        },
+        "end": {
+            "date": "2027-06-13 11:00:00"
+        },
+        "lector": null,
+        "location": "Hlavní louka",
+        "perex": "Rozloučení a odjezd.",
+        "tools": null,
+        "preregistered": false,
+        "placeId": 1
+    }
+]

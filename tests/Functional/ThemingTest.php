@@ -491,7 +491,7 @@ final class ThemingTest extends AppTestCase
             }
         }
 
-        self::assertSame(9, $checked, 'five events, nine role sets: obrok19 one, obrok27, korbo26, navigamus27 and miquik26 two each');
+        self::assertSame(11, $checked, 'six events, eleven role sets: obrok19 one, obrok27, korbo26, navigamus27, miquik26 and sablona27 two each');
     }
 
     /** The sheet is a role now; the palette key that used to ground it is retired. */
@@ -573,7 +573,7 @@ final class ThemingTest extends AppTestCase
             }
         }
 
-        self::assertSame(9, $checked, 'five events, nine role sets: obrok19 one, obrok27, korbo26, navigamus27 and miquik26 two each');
+        self::assertSame(11, $checked, 'six events, eleven role sets: obrok19 one, obrok27, korbo26, navigamus27, miquik26 and sablona27 two each');
     }
 
     /**
@@ -642,7 +642,7 @@ final class ThemingTest extends AppTestCase
 
         self::assertGreaterThan(0, $checked, 'no event declares a role pair to measure');
         // obrok19 hand-authors a set of its own now, so it is measured like any other
-        self::assertSame(['korbo26', 'miquik26', 'navigamus27', 'obrok19', 'obrok27'], array_keys($events));
+        self::assertSame(['korbo26', 'miquik26', 'navigamus27', 'obrok19', 'obrok27', 'sablona27'], array_keys($events));
     }
 
     /**
@@ -760,7 +760,7 @@ final class ThemingTest extends AppTestCase
                 self::assertGreaterThanOrEqual(3.0, self::contrast($set['on-structure'], $set['structure']), sprintf('%s/%s: the loading bar is under 3:1 on the tab bar', $slug, $mode));
             }
         }
-        self::assertSame(9, $checked);
+        self::assertSame(11, $checked);
     }
 
     /**
@@ -920,7 +920,7 @@ final class ThemingTest extends AppTestCase
                 }
             }
         }
-        self::assertSame(9, $checked, 'five events, nine role sets');
+        self::assertSame(11, $checked, 'six events, eleven role sets');
     }
 
     /**
