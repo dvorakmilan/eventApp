@@ -439,9 +439,12 @@ a:visited {
 	   each run of text its own item — "Krizový telefon 📱 797 859 598" would
 	   arrive as three boxes with gaps between them instead of one sentence */
 	display: block;
-	width: calc(100% - 2 * var(--gutter));
-	margin-left: auto;
-	margin-right: auto;
+	/* as wide as its label, on the same left edge as the boxes and headings */
+	width: fit-content;
+	max-width: calc(100% - 2 * var(--gutter));
+	margin-left: var(--gutter);
+	margin-right: var(--gutter);
+	align-self: flex-start;
 	border: none;
 	font-family: inherit;
 	text-decoration: none;
@@ -461,6 +464,27 @@ a:visited {
 	font-size: var(--fs-md);
 	font-weight: 700;
 	text-align: center;
+}
+
+/* a box already keeps its own side */
+.pair-card .btn,
+article.link-card .btn,
+.install-card .btn,
+.push-card .btn,
+.emergency .btn,
+.sheet-footer .btn {
+	max-width: 100%;
+	margin-left: 0;
+	margin-right: 0;
+}
+
+/* and where the text is centred, so is the button */
+.login-box .btn,
+.error-page .btn,
+.empty .btn {
+	margin-left: auto;
+	margin-right: auto;
+	align-self: center;
 }
 
 /* a button whose request is on the way: shell/write.js sets disabled and aria-busy together */

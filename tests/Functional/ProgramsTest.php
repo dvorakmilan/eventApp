@@ -56,8 +56,8 @@ final class ProgramsTest extends AppTestCase
         self::assertStringNotContainsString('class="highlight"', $twig);
         // the notice keeps the shrink-to-fit box the class used to have
         self::assertMatchesRegularExpression('/\.notice \{[^}]*display: inline-block;/', $css);
-        // while the two page actions fill the column inside the existing gutter
-        self::assertMatchesRegularExpression('/\.btn,\s*\.btn:visited \{[^}]*width: calc\(100% - 2 \* var\(--gutter\)\);/', $css);
+        // while a button is only as wide as its label
+        self::assertMatchesRegularExpression('/\.btn,\s*\.btn:visited \{[^}]*width: fit-content;/', $css);
     }
 
     /**

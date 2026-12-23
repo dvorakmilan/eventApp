@@ -67,10 +67,15 @@
 /* the button fills its row inside the box rather than the column's gutter */
 .emergency-call,
 .emergency-call:visited {
-	flex: 1 0 100%;
-	width: 100%;
-	margin: 8px 0 0;
-	text-align: center;
+	order: 2;
+	margin-top: 8px;
+}
+
+/* the button takes a line of its own without stretching across it */
+.emergency-contact::after {
+	content: "";
+	flex-basis: 100%;
+	order: 1;
 }
 
 .emergency-info {
