@@ -730,8 +730,9 @@
    the ground's hairline round it — obrok27's light state is 1.01:1 on its pale ground,
    and the pill had no edge at all there */
 .pl-tag {
-	justify-self: start;
-	margin: 0 0 4px;
+	/* on the line of the type and the place */
+	display: inline-block;
+	margin-left: 4px;
 	padding: 0 8px;
 	border: var(--edge-width) solid var(--edge);
 	border-radius: var(--radius-pill);
