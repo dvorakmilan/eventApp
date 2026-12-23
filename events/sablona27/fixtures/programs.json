@@ -112,5 +112,167 @@
         "tools": null,
         "preregistered": false,
         "placeId": 1
+    },
+    {
+        "id": 7,
+        "name": "Večeře",
+        "section": {
+            "id": 4
+        },
+        "start": {
+            "date": "2027-06-11 19:00:00"
+        },
+        "end": {
+            "date": "2027-06-11 20:00:00"
+        },
+        "lector": null,
+        "location": "Jídelna",
+        "perex": null,
+        "tools": null,
+        "preregistered": true
+    },
+    {
+        "id": 8,
+        "name": "Snídaně",
+        "section": {
+            "id": 4
+        },
+        "start": {
+            "date": "2027-06-12 08:00:00"
+        },
+        "end": {
+            "date": "2027-06-12 08:45:00"
+        },
+        "lector": null,
+        "location": "Jídelna",
+        "perex": null,
+        "tools": null,
+        "preregistered": true
+    },
+    {
+        "id": 9,
+        "name": "Svačina",
+        "section": {
+            "id": 4
+        },
+        "start": {
+            "date": "2027-06-12 11:30:00"
+        },
+        "end": {
+            "date": "2027-06-12 12:00:00"
+        },
+        "lector": null,
+        "location": "Jídelna",
+        "perex": null,
+        "tools": null,
+        "preregistered": true
+    },
+    {
+        "id": 10,
+        "name": "Oběd",
+        "section": {
+            "id": 4
+        },
+        "start": {
+            "date": "2027-06-12 12:00:00"
+        },
+        "end": {
+            "date": "2027-06-12 13:00:00"
+        },
+        "lector": null,
+        "location": "Jídelna",
+        "perex": null,
+        "tools": null,
+        "preregistered": true
+    },
+    {
+        "id": 11,
+        "name": "Svačina",
+        "section": {
+            "id": 4
+        },
+        "start": {
+            "date": "2027-06-12 14:30:00"
+        },
+        "end": {
+            "date": "2027-06-12 15:00:00"
+        },
+        "lector": null,
+        "location": "Jídelna",
+        "perex": null,
+        "tools": null,
+        "preregistered": true
+    },
+    {
+        "id": 12,
+        "name": "Večeře",
+        "section": {
+            "id": 4
+        },
+        "start": {
+            "date": "2027-06-12 18:00:00"
+        },
+        "end": {
+            "date": "2027-06-12 19:00:00"
+        },
+        "lector": null,
+        "location": "Jídelna",
+        "perex": null,
+        "tools": null,
+        "preregistered": true
+    },
+    {
+        "id": 13,
+        "name": "Snídaně",
+        "section": {
+            "id": 4
+        },
+        "start": {
+            "date": "2027-06-13 08:00:00"
+        },
+        "end": {
+            "date": "2027-06-13 09:00:00"
+        },
+        "lector": null,
+        "location": "Jídelna",
+        "perex": null,
+        "tools": null,
+        "preregistered": true
+    },
+    {
+        "id": 14,
+        "name": "Svačina",
+        "section": {
+            "id": 4
+        },
+        "start": {
+            "date": "2027-06-13 09:30:00"
+        },
+        "end": {
+            "date": "2027-06-13 10:00:00"
+        },
+        "lector": null,
+        "location": "Jídelna",
+        "perex": null,
+        "tools": null,
+        "preregistered": true
+    },
+    {
+        "id": 15,
+        "name": "Oběd",
+        "section": {
+            "id": 4
+        },
+        "start": {
+            "date": "2027-06-13 11:00:00"
+        },
+        "end": {
+            "date": "2027-06-13 12:00:00"
+        },
+        "lector": null,
+        "location": "Jídelna",
+        "perex": null,
+        "tools": null,
+        "preregistered": true
     }
 ]
