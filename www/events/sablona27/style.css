@@ -80,3 +80,13 @@ div.news {
 .screen[data-tab="homepage"] > h2 {
 	padding: 16px 16px 4px;
 }
+
+/* the bar's and the chosen tab's fills run on past the bottom edge: a scaled or notched
+   screen leaves a sliver under them, and the page showed through it */
+.tabbar {
+	box-shadow: 0 4px 0 var(--role-structure, var(--state));
+}
+
+.tab.is-active {
+	box-shadow: 0 calc(env(safe-area-inset-bottom, 0px) + 4px) 0 var(--role-state, var(--state));
+}
