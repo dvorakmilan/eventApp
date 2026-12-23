@@ -38,7 +38,7 @@
 
 /* Notifikace máš zapnuté.: Profil's quiet line in place of the notifications card */
 .push-on {
-	margin: 16px 8px;
+	margin: 16px var(--gutter);
 	text-align: center;
 }
 
@@ -47,7 +47,7 @@
    chosen one wears the state fill under its own ink, as the current day chip does. */
 .mode-control {
 	display: flex;
-	margin: 16px 8px;
+	margin: 16px var(--gutter);
 	padding: 0;
 	border: var(--edge-width) solid var(--edge);
 	border-radius: var(--radius-pill);

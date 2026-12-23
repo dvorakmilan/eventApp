@@ -223,7 +223,7 @@
 
 /* logged out, Moje holds Domů's login card (its look is in home.css), in the 8px gutter */
 .view-list > .pair-card {
-	margin: 16px 8px;
+	margin: 16px var(--gutter);
 }
 
 /* --- timeline ------------------------------------------------------------ */
@@ -567,7 +567,7 @@
 	top: calc(var(--appbar-height) + var(--appbar-inset) + var(--pager-height));
 	z-index: 5;
 	margin: 0;
-	padding: 8px 14px;
+	padding: 8px var(--gutter);
 	background-color: var(--structure);
 	color: var(--on-structure);
 	border-bottom: 1px solid var(--edge);
@@ -579,10 +579,10 @@
    Every line but the time is placed in the second column; each takes the next row. */
 .pl-item {
 	display: grid;
-	grid-template-columns: 3.25em minmax(0, 1fr);
+	grid-template-columns: 4em minmax(0, 1fr);
 	column-gap: 10px;
 	align-items: start;
-	padding: 12px 14px;
+	padding: 14px var(--gutter);
 	border-bottom: 1px solid var(--edge);
 	cursor: pointer;
 }
@@ -603,7 +603,7 @@
    the frame sits on the ground. With a script the thumbnail stays transparent until
    gallery.js marks it is-loaded (the `[data-photo]` rule by the gallery's, below). */
 .pl-item.has-thumb {
-	grid-template-columns: 3.25em minmax(0, 1fr) 56px;
+	grid-template-columns: 4em minmax(0, 1fr) 56px;
 }
 
 .pl-item > .pl-thumb-frame {
@@ -658,13 +658,13 @@
 .pl-item[data-now="running"]::after {
 	content: "probíhá";
 	top: 12px;
-	right: 14px;
+	right: var(--gutter);
 }
 
 /* the chip and a thumbnail both sit at the row's top right: the chip moves to the
    frame's left, past the row's padding, the frame and the column gap */
 .pl-item.has-thumb[data-now="running"]::after {
-	right: calc(14px + 56px + 10px);
+	right: calc(var(--gutter) + 56px + 10px);
 }
 
 .pl-item[data-now="next"] {
@@ -674,7 +674,7 @@
 .pl-item[data-now="next"]::before {
 	content: "teď";
 	top: -0.7em;
-	left: 14px;
+	left: var(--gutter);
 }
 
 /* The card is not the control. As <article role="button"> it flattened four lines of
@@ -704,11 +704,20 @@
 	opacity: 0.75;
 }
 
+/* the end stands under the start, a step smaller */
+.pl-until {
+	display: block;
+	font-size: var(--fs-sm);
+	font-weight: 400;
+}
+
 /* a name is whatever kissj sends: one unbroken run (obrok27's fixtures carry 366 stray
    accents) must wrap rather than widen the list and push the docked bars off a phone */
 .pl-name {
 	margin: 0 0 2px;
 	font-size: var(--fs-lg);
+	/* the darkest ink on the page: the name is what the reader scans for */
+	color: var(--on-ground);
 	overflow-wrap: anywhere;
 }
 
@@ -1070,4 +1079,10 @@
 .sheet-close:focus-visible {
 	outline-offset: -2px;
 	box-shadow: inset 0 0 0 4px var(--ground);
+}
+
+/* the end, the type and the place step back behind the start and the name */
+.pl-until,
+.pl-meta {
+	color: var(--role-muted, inherit);
 }

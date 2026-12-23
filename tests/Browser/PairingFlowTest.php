@@ -50,7 +50,7 @@ final class PairingFlowTest extends BrowserTestCase
             self::visit('/korbo26/profil');
             self::waitFor('return document.readyState === "complete";');
             self::assertStringContainsString('Nejsi přihlášen', (string) self::script('return document.querySelector(\'[data-screen="/korbo26/profil"]\').textContent;'));
-            self::tap('[data-screen="/korbo26/profil"] form[action="/korbo26/profil/propojit"] button.btn-primary');
+            self::tap('[data-screen="/korbo26/profil"] form[action="/korbo26/profil/propojit"] button.btn');
 
             self::waitFor('const code = document.querySelector("[data-pairing-poll]"); return code !== null && code.textContent.trim() === "483 291";');
             self::assertSame('Čekám na potvrzení v KissJ…', self::script('return document.querySelector("[data-pairing-status]").textContent.trim();'));
@@ -59,7 +59,7 @@ final class PairingFlowTest extends BrowserTestCase
             self::assertTrue(self::script('const line = document.querySelector("[data-pairing-status]"); return !line.hidden && line.getClientRects().length > 0;'), 'the waiting line is visible');
             self::assertSame(
                 ['https://kissj.example/pairing', '_blank'],
-                self::script('const a = Array.from(document.querySelectorAll("a.btn-primary")).find(l => l.textContent.includes("Otevřít KissJ")); return [a.href, a.target];'),
+                self::script('const a = Array.from(document.querySelectorAll("a.btn")).find(l => l.textContent.includes("Otevřít KissJ")); return [a.href, a.target];'),
             );
             self::script('window.__beforeApproval = 1;');
 
@@ -88,7 +88,7 @@ final class PairingFlowTest extends BrowserTestCase
             self::$browser->manage()->deleteAllCookies();
             self::visit('/korbo26/profil');
             self::waitFor('return document.readyState === "complete";');
-            self::tap('[data-screen="/korbo26/profil"] form[action="/korbo26/profil/propojit"] button.btn-primary');
+            self::tap('[data-screen="/korbo26/profil"] form[action="/korbo26/profil/propojit"] button.btn');
 
             self::waitFor('return document.readyState === "complete" && location.pathname === "/korbo26/programy/prehled";', [], 20);
             self::assertSame('overview', self::script('return document.querySelector("[data-pg-root]").dataset.view;'));
@@ -112,7 +112,7 @@ final class PairingFlowTest extends BrowserTestCase
         $start = '[data-screen="/korbo26/profil"] form[action="/korbo26/profil/propojit"]';
         self::assertNotNull(self::script('return document.querySelector(arguments[0] + \' input[name="program"][value="1"]\');', [$start]), 'the start form carries the programme');
 
-        self::tap($start . ' button.btn-primary');
+        self::tap($start . ' button.btn');
         self::waitFor('return document.readyState === "complete" && location.pathname === "/korbo26/programy" && location.hash === "#section-1-program-1" && document.querySelector(\'.sheet.is-open .sheet-body.is-open[data-pg-detail="1"]\') !== null;', [], 20);
         self::assertTrue(self::script('const t = document.querySelector("[data-toast]"); return t !== null && t.textContent.includes("Jsi přihlášen");'), 'the login toast is over the sheet');
     }
@@ -180,7 +180,7 @@ final class PairingFlowTest extends BrowserTestCase
         self::waitFor('return document.readyState === "complete" && document.querySelector(".tab-avatar") === null;');
 
         self::tap('.tabbar a[href="/korbo26/profil"]');
-        $start = '[data-screen="/korbo26/profil"] form[action="/korbo26/profil/propojit"] button.btn-primary';
+        $start = '[data-screen="/korbo26/profil"] form[action="/korbo26/profil/propojit"] button.btn';
         self::waitFor('const s = document.querySelector(\'[data-screen="/korbo26/profil"]\'); return s !== null && !s.hidden && document.querySelector(arguments[0]) !== null;', [$start]);
         self::assertSame('/korbo26/profil', self::script('return location.pathname;'));
         $n = self::script('return history.length;');

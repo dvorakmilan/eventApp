@@ -31,7 +31,7 @@
 			<article class="link-card"><h3>Přihlašování na programy</h3><p class="card-date">{{ home.window.label }}</p></article>
 		{% elseif home.window and home.window.state == 'open' %}
 			{% if home.paired %}
-				<article class="link-card"><h3>Výběr programů</h3><p class="card-date">{{ home.window.label }}</p><a class="btn btn-primary" href="{{ url_for('programs-overview') }}">Vybrat programy</a></article>
+				<article class="link-card"><h3>Výběr programů</h3><p class="card-date">{{ home.window.label }}</p><a class="btn" href="{{ url_for('programs-overview') }}">Vybrat programy</a></article>
 			{% else %}
 				<article class="link-card"><h3>Výběr programů</h3><p class="card-date">{{ home.window.label }}</p><p>Výběr programů je otevřený. Programy si můžeš prohlédnout v sekci Program.</p></article>
 			{% endif %}
@@ -91,7 +91,7 @@
 
 	{# only the urgent ones — the full list is on Informace #}
 	{% for link in links|filter(link => link.highlight ?? false) %}
-		<p><a class="highlight" href="{{ link.href }}"{% if link.href starts with 'http://' or link.href starts with 'https://' %} target="_blank" rel="noopener"{% endif %}>{{ link.label }} {% if link.icon %}<i class="{{ link.icon }}"></i>{% endif %}{% if link.suffix ?? false %} {{ link.suffix }}{% endif %}</a></p>
+		<p><a class="btn" href="{{ link.href }}"{% if link.href starts with 'http://' or link.href starts with 'https://' %} target="_blank" rel="noopener"{% endif %}>{{ link.label }} {% if link.icon %}<i class="{{ link.icon }}"></i>{% endif %}{% if link.suffix ?? false %} {{ link.suffix }}{% endif %}</a></p>
 	{% endfor %}
 
 	<div class="colophon">

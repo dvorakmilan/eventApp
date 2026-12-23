@@ -45,8 +45,8 @@ final class FontsTest extends BrowserTestCase
         self::visit('/korbo26/');
         self::waitFor('return document.readyState === "complete";');
 
-        self::waitFor(self::LOADED, ['themix', '400']);
-        self::assertTrue(self::script('return document.fonts.check(\'16px themix\');'));
+        self::waitFor(self::LOADED, ['Open Sans', '400']);
+        self::assertTrue(self::script('return document.fonts.check(\'16px "Open Sans"\');'));
     }
 
     public function testObrok27sMontserratLoads(): void

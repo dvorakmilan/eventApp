@@ -77,9 +77,9 @@ final class ProgramListTest extends AppTestCase
         }
         // the tag is on the participant's rows and nowhere else
         self::assertSame(count(self::MINE), substr_count($overview, '<span class="pl-tag">Zapsáno</span>'));
-        // every row: the start time, the name, then "do HH:MM · place"
-        self::assertMatchesRegularExpression('#<p class="pl-time">\d{2}:\d{2}</p>#', $overview);
-        self::assertMatchesRegularExpression('#<p class="pl-meta">do \d{2}:\d{2}( · [^<]+)?</p>#u', $overview);
+        // every row: the start time with the end under it, the name, then "section · place"
+        self::assertMatchesRegularExpression('#<p class="pl-time">\d{2}:\d{2} <span class="pl-until">do \d{2}:\d{2}</span></p>#', $overview);
+        self::assertMatchesRegularExpression('#<p class="pl-meta">[^<]+</p>#u', $overview);
     }
 
     public function testLoggedOutPrehledListsEveryProgrammeAndDimsNothing(): void
@@ -246,7 +246,7 @@ final class ProgramListTest extends AppTestCase
     {
         $html = (string) $this->request($this->createApp(), 'GET', '/programy')->getBody();
 
-        self::assertStringContainsString('<section class="link-card is-highlight pair-card" data-key="pair"><h2>Už jsi registrovaný na Obrok 19?</h2><p>Přihlas se údaji ze své registrace, ať nepřijdeš o notifikace, výběr programů a upozornění v průběhu akce!</p><a class="btn btn-primary" href="/obrok19/profil">Přihlásit se</a></section>', self::view($html, 'list'));
+        self::assertStringContainsString('<section class="link-card is-highlight pair-card" data-key="pair"><h2>Už jsi registrovaný na Obrok 19?</h2><p>Přihlas se údaji ze své registrace, ať nepřijdeš o notifikace, výběr programů a upozornění v průběhu akce!</p><a class="btn" href="/obrok19/profil">Přihlásit se</a></section>', self::view($html, 'list'));
         self::assertStringNotContainsString('<input type="hidden" name="return"', $html);
         self::assertStringNotContainsString('<input type="text"', $html);
     }

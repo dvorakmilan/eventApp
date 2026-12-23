@@ -144,7 +144,7 @@ final class ThemingTest extends AppTestCase
         $html = (string) $this->request($this->createApp('obrok27'), 'GET', '/programy')->getBody();
 
         self::assertStringContainsString('--theme-radius: 0', $html);
-        self::assertStringContainsString("--theme-font: 'themix', sans-serif", $html);
+        self::assertStringContainsString("--theme-font: 'Open Sans', sans-serif", $html);
         self::assertStringContainsString("--theme-font-display: 'Montserrat', sans-serif", $html);
         self::assertStringContainsString('--theme-font-display-weight: 800', $html);
         // colour left the theme map for the role layer, which has to exist twice
@@ -690,7 +690,7 @@ final class ThemingTest extends AppTestCase
         self::assertSame([], $offenders, 'these sizes are neither on the scale nor allowlisted');
         // the shorthand must not carry a px size past the check above
         self::assertDoesNotMatchRegularExpression('/(?<![-a-z])font:\s*[^;]*\d+px/', $css);
-        foreach (['2xs' => '0.6875rem', 'xs' => '0.8125rem', 'sm' => '0.875rem', 'md' => '1rem', 'lg' => '1.0625rem', 'xl' => '1.25rem', '2xl' => '1.5rem'] as $step => $value) {
+        foreach (['2xs' => '0.75rem', 'xs' => '0.8125rem', 'sm' => '0.875rem', 'md' => '1rem', 'lg' => '1.0625rem', 'xl' => '1.375rem', '2xl' => '1.5rem'] as $step => $value) {
             self::assertSame(1, substr_count($css, '--fs-' . $step . ': ' . $value . ';'), '--fs-' . $step);
         }
         self::assertStringContainsString('font-size: var(--fs-md);', self::declarationsFor($css, 'body'));

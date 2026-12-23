@@ -45,7 +45,7 @@
    and so does the logged-out line above the login card. */
 .inbox-login,
 .inbox-sender {
-	margin: 0 8px 12px;
+	margin: 0 var(--gutter) 12px;
 	text-align: left;
 }
 
@@ -63,8 +63,8 @@
 .inbox-form > label,
 .inbox-kinds,
 .inbox-privacy {
-	margin-left: 8px;
-	margin-right: 8px;
+	margin-left: var(--gutter);
+	margin-right: var(--gutter);
 }
 
 .inbox-kinds {

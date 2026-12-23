@@ -375,7 +375,7 @@ final class ProgramRegistrationTest extends AppTestCase
         $html = $this->html($app);
 
         self::assertSame(
-            '<form method="post" action="/korbo26/programy/1/prihlasit" data-key="register" data-write><input type="hidden" name="pohled" value="timeline"><button class="btn btn-primary">Zapsat program</button></form>',
+            '<form method="post" action="/korbo26/programy/1/prihlasit" data-key="register" data-write><input type="hidden" name="pohled" value="timeline"><button class="btn">Zapsat program</button></form>',
             self::sheet($html, self::FREE),
         );
         self::assertSame(

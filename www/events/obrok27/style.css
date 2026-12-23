@@ -192,12 +192,10 @@ div.news::before,
 	--o27-fill: var(--tonal);
 }
 
-.link-list li:nth-child(3n+2) .link-card,
 div.news:nth-of-type(3n+2) {
 	--o27-shape: var(--o27-card-shape-b);
 }
 
-.link-list li:nth-child(3n) .link-card,
 div.news:nth-of-type(3n),
 .notice {
 	--o27-shape: var(--o27-card-shape-c);
@@ -220,13 +218,11 @@ div.news p strong {
 
 /* --- buttons and chips: corners jitter by 3px at most --------------------- */
 
-.btn, .btn:visited,
-.highlight, .highlight:visited {
+.btn, .btn:visited {
 	clip-path: var(--o27-button-shape);
 }
 
-.btn-primary, .btn-primary:visited,
-.screen[data-tab="homepage"] > p:nth-of-type(even) .highlight {
+.screen[data-tab="homepage"] > p:nth-of-type(even) .btn {
 	clip-path: var(--o27-button-shape-b);
 }
 
@@ -236,7 +232,6 @@ div.news p strong {
 
 /* a clipped box would cut the outset ring away, so it is drawn inside in the control's own ink */
 .btn:focus-visible,
-.highlight:focus-visible,
 .link-card:focus-visible {
 	outline: 2px solid currentColor;
 	outline-offset: -6px;

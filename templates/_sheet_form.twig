@@ -5,7 +5,7 @@
     write.js sends it; www/js/programs/deeplink.js first writes the view on show into
     pohled, which the answer's next lands on. -#}
 {%- if state == 'register' -%}
-<form method="post" action="{{ action }}" data-key="register" data-write><input type="hidden" name="pohled" value="{{ view }}"><button class="btn btn-primary">Zapsat program</button></form>
+<form method="post" action="{{ action }}" data-key="register" data-write><input type="hidden" name="pohled" value="{{ view }}"><button class="btn">Zapsat program</button></form>
 {%- else -%}
 {#- the first tap asks, the second submits (www/js/shell/confirm.js) -#}
 <form method="post" action="{{ action }}" data-key="unregister" data-write><input type="hidden" name="pohled" value="{{ view }}"><button class="btn" data-confirm="Opravdu zrušit zápis?">Zrušit zápis</button></form>

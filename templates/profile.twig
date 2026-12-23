@@ -24,11 +24,11 @@
 			   without a script the reader checks with the button under the status line #}
 			<p class="pairing-code" data-pairing-poll>{{ pairing.userCode }}</p>
 			<p>Zadej kód v KissJ, nebo</p>
-			<a class="btn btn-primary" href="{{ pairing.verificationUrl }}" target="_blank" rel="noopener">Otevřít KissJ ↗</a>
+			<a class="btn" href="{{ pairing.verificationUrl }}" target="_blank" rel="noopener">Otevřít KissJ ↗</a>
 			{# not .push-status: www/js/push/ hides every one of those while it has no push status #}
 			<p class="pairing-status" role="status" data-pairing-status>{{ pairing.status }}</p>
 			{# no data-write: with a script the poll checks, and this form is hidden (profile.css) #}
-			<form method="post" action="{{ url_for('pairing-check') }}" class="stacked-form pairing-check"><button type="submit" class="btn btn-primary">Zkontrolovat přihlášení</button></form>
+			<form method="post" action="{{ url_for('pairing-check') }}" class="stacked-form pairing-check"><button type="submit" class="btn">Zkontrolovat přihlášení</button></form>
 			<form method="post" action="{{ url_for('pairing-start') }}" class="stacked-form" data-write>
 				{% if returnProgram %}<input type="hidden" name="program" value="{{ returnProgram }}">{% endif %}
 				<button type="submit" class="btn">Začít znovu</button>
@@ -42,7 +42,7 @@
 			{# a sheet's login link brings ?program=<id>: the approval returns to that sheet #}
 			<form method="post" action="{{ url_for('pairing-start') }}" class="stacked-form" data-write>
 				{% if returnProgram %}<input type="hidden" name="program" value="{{ returnProgram }}">{% endif %}
-				<button type="submit" class="btn btn-primary">Přihlásit kódem z KissJ</button>
+				<button type="submit" class="btn">Přihlásit kódem z KissJ</button>
 			</form>
 		{% endif %}
 	</div>

@@ -36,7 +36,7 @@ final class InboxPageTest extends AppTestCase
 
         self::assertSame(200, $response->getStatusCode());
         self::assertMatchesRegularExpression('~^\s*<h2>Napiš organizátorům</h2>\s*<p\b[^>]*>Napsat můžeš po přihlášení\.</p>\s*<section class="link-card is-highlight pair-card"~u', $pane);
-        self::assertStringContainsString('<a class="btn btn-primary" href="/inbox/profil">Přihlásit se</a>', $pane);
+        self::assertStringContainsString('<a class="btn" href="/inbox/profil">Přihlásit se</a>', $pane);
         self::assertStringNotContainsString('<form', $this->screen($html));
         self::assertStringNotContainsString('nepiš a zavolej', $pane, 'the call buttons are for the form');
     }
@@ -107,7 +107,7 @@ final class InboxPageTest extends AppTestCase
         // plain text, not a link to Informace: the numbers are right here
         self::assertMatchesRegularExpression('~<p\b[^>]*>Když jde o zdraví nebo bezpečí, nepiš a zavolej:</p>~u', $html);
         self::assertStringNotContainsString('volej krizový kontakt', $html);
-        self::assertSame(1, preg_match_all('~<a class="btn btn-primary emergency-call" href="tel:([^"]*)">\s*Zavolat<span class="sr-only"> Krizová linka</span>~u', $html, $calls));
+        self::assertSame(1, preg_match_all('~<a class="btn emergency-call" href="tel:([^"]*)">\s*Zavolat<span class="sr-only"> Krizová linka</span>~u', $html, $calls));
         self::assertSame(['+420000000000'], $calls[1], 'one call button per contact, its number without spaces');
         self::assertStringContainsString('<span class="emergency-number">+420 000 000 000</span>', $html);
         // where the line was: under the heading, above the sender and the form

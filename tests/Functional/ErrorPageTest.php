@@ -33,7 +33,7 @@ final class ErrorPageTest extends AppTestCase
 
         self::assertSame(404, $response->getStatusCode());
         self::assertStringContainsString('Tohle tady není.', $html);
-        self::assertStringContainsString('<a class="highlight" href="/obrok19/">Zpět na úvod</a>', $html);
+        self::assertStringContainsString('<a class="btn" href="/obrok19/">Zpět na úvod</a>', $html);
         self::assertStringContainsString('<title>Nenalezeno · Obrok 2019</title>', $html);
         self::assertStringContainsString('--color-base: #2a9272', $html);
         self::assertStringContainsString('class="tabbar"', $html);

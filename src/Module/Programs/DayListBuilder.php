@@ -7,6 +7,7 @@ namespace App\Module\Programs;
 use App\Module\Programs\View\Day;
 use App\Module\Programs\View\ListItem;
 use App\Program\Programme;
+use App\Program\Section;
 
 /**
  * Přehled and Moje, the Program screen's two lists: programmes grouped by calendar day,
@@ -23,9 +24,10 @@ final class DayListBuilder
      * @param list<Programme> $programs
      * @param array<int, true> $registeredIds the participant's programme ids
      * @param bool $mineRead whether the personal list was read: only then is anything dimmed
+     * @param array<int, Section> $sections keyed by id; a row names its programme's one
      * @return list<Day>
      */
-    public static function buildDays(array $programs, array $registeredIds, bool $mineRead): array
+    public static function buildDays(array $programs, array $registeredIds, bool $mineRead, array $sections = []): array
     {
         $byDay = [];
         foreach ($programs as $program) {
@@ -40,7 +42,7 @@ final class DayListBuilder
                 key: 'day-' . (new \DateTimeImmutable($day))->format('Ymd'),
                 day: $day,
                 label: Times::dayLabel($day),
-                items: array_map(static function (Programme $p) use ($registeredIds, $mineRead): ListItem {
+                items: array_map(static function (Programme $p) use ($registeredIds, $mineRead, $sections): ListItem {
                     $start = Times::start($p);
                     $end = Times::end($p);
                     $registered = isset($registeredIds[$p->id]);
@@ -65,6 +67,7 @@ final class DayListBuilder
                         dimmed: $mineRead && !$registered && !$p->preregistered,
                         // the row shows the first photo only, as a thumbnail
                         thumb: $p->images[0]->thumbUrl ?? null,
+                        section: ($sections[$p->sectionId] ?? null)?->title,
                     );
                 }, $dayPrograms),
             );

@@ -60,7 +60,7 @@ final class PairingTest extends AppTestCase
         $html = $this->html($app, '/profil');
         self::assertStringContainsString('<p class="pairing-code" data-pairing-poll>483 291</p>', $html);
         self::assertStringContainsString('<p>Zadej kód v KissJ, nebo</p>', $html);
-        self::assertMatchesRegularExpression('#<a class="btn btn-primary" href="https://kissj\.example/pairing" target="_blank" rel="noopener">Otevřít KissJ ↗</a>#u', $html);
+        self::assertMatchesRegularExpression('#<a class="btn" href="https://kissj\.example/pairing" target="_blank" rel="noopener">Otevřít KissJ ↗</a>#u', $html);
         // its own class: www/js/push/ hides every .push-status while it has no push status to show
         self::assertStringContainsString('<p class="pairing-status" role="status" data-pairing-status>Čekám na potvrzení v KissJ…</p>', $html);
         self::assertStringNotContainsString('class="push-status" role="status" data-pairing-status', $html);
@@ -98,7 +98,7 @@ final class PairingTest extends AppTestCase
 
         self::assertStringContainsString('<h2>Nejsi přihlášen</h2>', $html);
         self::assertStringContainsString('Obsah můžeš jen prohlížet. Pro výběr programů a další akce je třeba být registrovaným účastníkem této akce a přihlásit se:', $html);
-        self::assertMatchesRegularExpression('#<form method="post" action="/korbo26/profil/propojit"[^>]*>\s*<button type="submit" class="btn btn-primary">Přihlásit kódem z KissJ</button>#u', $html);
+        self::assertMatchesRegularExpression('#<form method="post" action="/korbo26/profil/propojit"[^>]*>\s*<button type="submit" class="btn">Přihlásit kódem z KissJ</button>#u', $html);
         self::assertStringContainsString('<title>Profil · ', $html);
     }
 
@@ -437,7 +437,7 @@ final class PairingTest extends AppTestCase
         $html = $this->html($app, '/profil');
         self::assertStringContainsString('<p class="pairing-status" role="status" data-pairing-status>Čekám na potvrzení v KissJ…</p>', $html);
         self::assertMatchesRegularExpression(
-            '#<p class="pairing-status"[^>]*>Čekám na potvrzení v KissJ…</p>\s*<form method="post" action="/korbo26/profil/kontrola" class="stacked-form pairing-check"><button type="submit" class="btn btn-primary">Zkontrolovat přihlášení</button></form>#u',
+            '#<p class="pairing-status"[^>]*>Čekám na potvrzení v KissJ…</p>\s*<form method="post" action="/korbo26/profil/kontrola" class="stacked-form pairing-check"><button type="submit" class="btn">Zkontrolovat přihlášení</button></form>#u',
             $html,
         );
         // a plain form: the script polls, so it never sends this one
@@ -652,7 +652,7 @@ final class PairingTest extends AppTestCase
         $app = $this->korbo();
 
         self::assertMatchesRegularExpression(
-            '#<form method="post" action="/korbo26/profil/propojit" class="stacked-form" data-write>\s*<input type="hidden" name="program" value="7">\s*<button type="submit" class="btn btn-primary">Přihlásit kódem z KissJ</button>#u',
+            '#<form method="post" action="/korbo26/profil/propojit" class="stacked-form" data-write>\s*<input type="hidden" name="program" value="7">\s*<button type="submit" class="btn">Přihlásit kódem z KissJ</button>#u',
             $this->html($app, '/profil?program=7'),
         );
         self::assertStringNotContainsString('name="program"', $this->html($app, '/profil?program=abc'));

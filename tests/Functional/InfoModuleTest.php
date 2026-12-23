@@ -57,7 +57,7 @@ final class InfoModuleTest extends AppTestCase
         self::assertStringContainsString('<section class="emergency info-contact" aria-labelledby="info-contact-title">', $html);
         self::assertStringContainsString('<h2 id="info-contact-title">Krizový kontakt akce</h2>', $html);
         self::assertStringContainsString('+420 704 444 015', $html);
-        self::assertMatchesRegularExpression('#<a class="btn btn-primary emergency-call" href="tel:\+420704444015">\s*Zavolat#', $html);
+        self::assertMatchesRegularExpression('#<a class="btn emergency-call" href="tel:\+420704444015">\s*Zavolat#', $html);
         // first on the screen, above the notifications and the links
         self::assertLessThan(strpos($html, '<h2>Notifikace</h2>'), strpos($html, 'Krizový kontakt akce'));
         self::assertLessThan(strpos($html, '<h2>Rychlé odkazy</h2>'), strpos($html, '<h2>Notifikace</h2>'));
@@ -86,12 +86,12 @@ final class InfoModuleTest extends AppTestCase
         $html = (string) $this->request($this->app(), 'GET', '/informace')->getBody();
 
         self::assertStringContainsString('<h2>Rychlé odkazy</h2>', $html);
-        self::assertMatchesRegularExpression('#<ul class="link-list">\s*<li>\s*<a class="link-card is-highlight" href="/obrok27/handbook/download"#', $html);
+        self::assertMatchesRegularExpression('#<ul class="link-list">\s*<li>\s*<a class="btn" href="/obrok27/handbook/download"#', $html);
         // an external link opens in a new tab and carries the outward mark, hidden from the accessibility tree
         self::assertStringContainsString('href="https://obrok.skaut.cz/" target="_blank" rel="noopener"', $html);
         self::assertStringContainsString('obrok.skaut.cz', $html);
         self::assertStringContainsString('<span class="sr-only"> (otevře se v nové záložce)</span>', $html);
-        self::assertStringContainsString('class="link-card-out fas fa-external-link-alt" aria-hidden="true"', $html);
+        self::assertStringContainsString('class="link-out fas fa-external-link-alt" aria-hidden="true"', $html);
         self::assertDoesNotMatchRegularExpression('#href="[^"]*handbook[^"]*" target=#', $html);
     }
 

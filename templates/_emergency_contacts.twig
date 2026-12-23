@@ -7,7 +7,7 @@
 						<span class="emergency-label">{{ contact.label }}</span>
 						<span class="emergency-number">{{ contact.phone }}</span>
 						{% if contact.note ?? false %}<span class="emergency-note">{{ contact.note }}</span>{% endif %}
-						<a class="btn btn-primary emergency-call" href="{{ 'tel:' ~ contact.phone|replace({' ': ''}) }}">
+						<a class="btn emergency-call" href="{{ 'tel:' ~ contact.phone|replace({' ': ''}) }}">
 							Zavolat<span class="sr-only"> {{ contact.label }}</span>
 						</a>
 					</li>

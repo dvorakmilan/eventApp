@@ -159,7 +159,8 @@ final class NetworkBannerTest extends BrowserTestCase
                 const last = section.lastElementChild.getBoundingClientRect();
                 return document.querySelector('[data-netstate]').getBoundingClientRect().top - last.bottom;
                 JS);
-            self::assertGreaterThanOrEqual(0, $gap, 'the last element stays under the banner');
+            // the scroll end is a whole pixel while text heights are not: under half a pixel is rounding
+            self::assertGreaterThan(-0.5, $gap, 'the last element stays under the banner');
         } finally {
             self::overrideViewport(self::VIEWPORT_WIDTH, self::VIEWPORT_HEIGHT);
         }

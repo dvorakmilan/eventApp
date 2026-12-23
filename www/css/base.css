@@ -235,13 +235,17 @@
 	   them: the chrome glyphs of the fixed-height bars and of the instrument controls
 	   (the zoom pairs, one floating on the plan; www/js/programs/ reads the bar heights as
 	   plain pixel numbers) and the timeline grid's own type, whose geometry is frozen. Můj program is the large-type path through the schedule. */
-	--fs-2xs: 0.6875rem; /* 11: tab bar labels */
+	--fs-2xs: 0.75rem; /* 12: tab bar labels */
 	--fs-xs: 0.8125rem; /* 13: credit, who, section line */
 	--fs-sm: 0.875rem; /* 14: list meta, sheet meta */
 	--fs-md: 1rem; /* 16: body, buttons, fields, strips */
 	--fs-lg: 1.0625rem; /* 17: h3, list item name */
-	--fs-xl: 1.25rem; /* 20: app bar title, sheet close */
+	--fs-xl: 1.375rem; /* 22: section headings, app bar title, sheet close */
 	--fs-2xl: 1.5rem; /* 24: h2, sheet name */
+	/* the air of a screen: its side margin, a box's inner side, the step between boxes */
+	--gutter: 16px;
+	--box-pad: 18px;
+	--box-gap: 12px;
 	--appbar-height: 52px;
 	/* The notch, on a standalone install with viewport-fit=cover. Every other fixed
 	   element in the app already clears the bottom inset; this is the app bar's half
@@ -337,7 +341,7 @@
 }
 
 body {
-	font-family: var(--theme-font, themix, sans-serif);
+	font-family: var(--theme-font, 'Open Sans', sans-serif);
 	font-size: var(--fs-md);
 	background-color: var(--ground);
 	color: var(--on-ground);
@@ -370,13 +374,16 @@ body {
 
 h2 {
 	font-weight: 700;
-	font-size: var(--fs-2xl);
+	font-size: var(--fs-xl);
+	text-align: left;
+	text-transform: uppercase;
 	color: var(--heading);
 }
 
 h3 {
 	font-weight: 700;
 	font-size: var(--fs-lg);
+	text-align: left;
 	color: var(--emphasis);
 }
 

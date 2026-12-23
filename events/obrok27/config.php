@@ -31,7 +31,7 @@ return [
     'theme' => [
         // TheMix for body copy, Montserrat ExtraBold for the app bar title and h1/h2.
         // Both are served from www/fonts/ by the @font-face rules in www/style.css.
-        'font' => "'themix', sans-serif",
+        'font' => "'Open Sans', sans-serif",
         'font-display' => "'Montserrat', sans-serif",
         'font-display-weight' => '800',
 

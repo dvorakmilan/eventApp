@@ -72,6 +72,8 @@
 	   variable face put in its place has to say which weight is the display one */
 	font-weight: var(--theme-font-display-weight, 400);
 	font-size: var(--fs-xl);
+	text-transform: uppercase;
+	text-transform: uppercase;
 	white-space: nowrap;
 	overflow: hidden;
 	text-overflow: ellipsis;
@@ -124,7 +126,7 @@
 	flex: 0 0 auto;
 	border: 2px solid currentColor;
 	border-radius: 50%;
-	font-family: var(--theme-font, themix, sans-serif);
+	font-family: var(--theme-font, 'Open Sans', sans-serif);
 	font-weight: 700;
 	line-height: 1;
 	letter-spacing: 0;
@@ -342,7 +344,8 @@ main > .screen[hidden] {
 	justify-content: center;
 	gap: 3px;
 	min-height: var(--tabbar-height);
-	padding: 6px 2px;
+	/* no side padding: "Informace" in bold has to fit a fifth of a 320px phone */
+	padding: 5px 0;
 	font-size: var(--fs-2xs);
 	line-height: 1.15;
 	text-decoration: none;
@@ -431,14 +434,12 @@ a:visited {
    row with something else: the zoom pair, the day arrows, the four bottom tabs
    and the view tabs. */
 .btn,
-.btn:visited,
-.highlight,
-.highlight:visited {
+.btn:visited {
 	/* block, not flex: these labels mix text with an icon, and flex would make
 	   each run of text its own item — "Krizový telefon 📱 797 859 598" would
 	   arrive as three boxes with gaps between them instead of one sentence */
 	display: block;
-	width: calc(100% - 16px);
+	width: calc(100% - 2 * var(--gutter));
 	margin-left: auto;
 	margin-right: auto;
 	border: none;
@@ -449,34 +450,16 @@ a:visited {
 	   line breaker anywhere to break; at 200% zoom one runs straight out of the
 	   column, and body { overflow-x: hidden } then puts it out of reach for good */
 	overflow-wrap: anywhere;
-	/* Tonal, not a filled dark block: the secondary button and the link CTA are the
-	   two widest things on the home screen, and an unlit slab there is what made
-	   light mode read as dark. The wash carries them; they need no outline. */
-	background-color: var(--tonal);
-	color: var(--on-tonal);
-}
-
-/* padding plus a 1.25 line make the box 44px on a one-line label at a 16px root, so the tap
-   target is the type's own frame rather than a min-height it floats inside */
-.highlight,
-.highlight:visited {
-	padding: 12px 18px;
-	line-height: 1.25;
-	border-radius: var(--radius);
-}
-
-.btn,
-.btn:visited {
+	/* the one button of the app: there is no secondary kind. A block that needs it to
+	   look different says so itself, by where the button stands */
+	background-color: var(--action);
+	color: var(--on-action);
 	border-radius: var(--radius-pill);
 	min-height: 44px;
 	padding: 11px 22px;
+	line-height: 1.25;
 	font-size: var(--fs-md);
-}
-
-.btn-primary,
-.btn-primary:visited {
-	background-color: var(--action);
-	color: var(--on-action);
+	font-weight: 700;
 }
 
 /* a button whose request is on the way: shell/write.js sets disabled and aria-busy together */
@@ -497,13 +480,11 @@ a:visited {
 	border-radius: 50%;
 }
 
-/* .highlight used to do two jobs — a link the reader should press, and a line of
-   text telling them something went wrong. Only the first is a button; a notice
-   that stretched across the column would read as pressable and is not. This is
-   the old .highlight, unchanged, for the job that is not an action. */
+/* a line telling the reader something went wrong: never a button shape, since a notice
+   that stretched across the column would read as pressable and is not */
 .notice {
 	display: inline-block;
-	/* a tonal block, like the secondary button, but never a button shape */
+	/* a tonal block */
 	background-color: var(--tonal);
 	color: var(--on-tonal);
 	padding: 10px 18px;
@@ -540,7 +521,7 @@ textarea,
 .stacked-form textarea,
 .stacked-form select {
 	display: block;
-	width: calc(100% - 16px);
+	width: calc(100% - 2 * var(--gutter));
 	margin-left: auto;
 	margin-right: auto;
 }
@@ -550,6 +531,24 @@ p.push-enable,
 p.push-status,
 p.pairing-status,
 div.login-box {
+	text-align: center;
+}
+
+/* headings outside a card start at the edge of the boxes under them */
+.screen > h2,
+.info-pane > h2 {
+	margin: 28px var(--gutter) 14px;
+}
+
+/* a heading that opens its screen needs no air of its own above it */
+.screen > h2:first-child,
+.screen > .sr-only:first-child + h2,
+.info-pane > h2:first-child {
+	margin-top: 8px;
+}
+
+/* the sign-in box is a centred column, its heading with it */
+.login-box > h2 {
 	text-align: center;
 }
 
@@ -574,8 +573,8 @@ div.login-box {
 div.news {
 	border: 1px solid var(--edge);
 	border-radius: var(--radius);
-	margin: 0 8px 8px;
-	padding: 0 16px;
+	margin: 0 var(--gutter) var(--box-gap);
+	padding: 0 var(--box-pad);
 	text-align: left;
 	background-color: var(--surface);
 	color: var(--on-surface);
@@ -583,7 +582,7 @@ div.news {
 
 /* Informace lists the notifications under the day they were sent on */
 .news-day h3 {
-	margin: 16px 8px 8px;
+	margin: 16px var(--gutter) 8px;
 }
 
 /* the relative time sits after the title, quieter than it */
@@ -727,4 +726,10 @@ div.news {
 .tabs-tab:focus-visible {
 	outline-offset: -2px;
 	box-shadow: inset 0 0 0 4px var(--ground);
+}
+
+/* when a message was sent */
+div.news time {
+	font-size: var(--fs-sm);
+	color: var(--role-muted, inherit);
 }

@@ -44,7 +44,7 @@ final class TypeScaleTest extends BrowserTestCase
                 $path . ' overflows sideways at a 24px root',
             );
             self::assertSame(52.0, (float) self::script('return document.querySelector(".appbar").getBoundingClientRect().height;'), $path . ': the app bar changed height');
-            self::assertSame('30px', self::script('return getComputedStyle(document.querySelector(".appbar-title")).fontSize;'), $path . ': the title is not on the scale');
+            self::assertSame('33px', self::script('return getComputedStyle(document.querySelector(".appbar-title")).fontSize;'), $path . ': the title is not on the scale');
         }
     }
 

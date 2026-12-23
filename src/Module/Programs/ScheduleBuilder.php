@@ -72,8 +72,8 @@ final class ScheduleBuilder
             $pages[] = $page;
         }
 
-        $overview = DayListBuilder::buildDays($listed, $registeredIds, $mineRead);
-        $days = DayListBuilder::buildDays($mine, $registeredIds, $mineRead);
+        $overview = DayListBuilder::buildDays($listed, $registeredIds, $mineRead, $sections);
+        $days = DayListBuilder::buildDays($mine, $registeredIds, $mineRead, $sections);
 
         $details = [];
         foreach (array_merge($all, $mine) as $program) {

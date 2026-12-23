@@ -101,7 +101,7 @@ final class HomepageTest extends AppTestCase
         $this->pair($app);
         $html = (string) $this->request($app, 'GET', '/')->getBody();
 
-        self::assertStringContainsString('<h3>Výběr programů</h3><p class="card-date">Do 15. 4. 2097</p><a class="btn btn-primary" href="/window-open/programy/prehled">Vybrat programy</a>', $html);
+        self::assertStringContainsString('<h3>Výběr programů</h3><p class="card-date">Do 15. 4. 2097</p><a class="btn" href="/window-open/programy/prehled">Vybrat programy</a>', $html);
         self::assertStringNotContainsString('Výběr programů je otevřený.', $html);
         // before the start there is no programme of the day to show
         self::assertStringNotContainsString('data-next-up', $html);
@@ -120,7 +120,7 @@ final class HomepageTest extends AppTestCase
         $app = $this->fixture('window-open');
         $this->pair($app);
         $paired = (string) $this->request($app, 'GET', '/')->getBody();
-        self::assertStringContainsString('<h3>Výběr programů</h3><p class="card-date">Do 15. 4. 2097</p><a class="btn btn-primary"', $paired);
+        self::assertStringContainsString('<h3>Výběr programů</h3><p class="card-date">Do 15. 4. 2097</p><a class="btn"', $paired);
     }
 
     // --- from the start ----------------------------------------------------------
@@ -229,7 +229,7 @@ final class HomepageTest extends AppTestCase
         $html = (string) $this->request($this->fixture($slug), 'GET', '/')->getBody();
         $name = \App\EventConfig::load(dirname(__DIR__) . '/fixtures/events', $slug)->shortName ?? \App\EventConfig::load(dirname(__DIR__) . '/fixtures/events', $slug)->name;
 
-        self::assertStringContainsString(self::PAIR_CARD . '<h2>Už jsi registrovaný na ' . htmlspecialchars($name) . '?</h2><p>Přihlas se údaji ze své registrace, ať nepřijdeš o notifikace, výběr programů a upozornění v průběhu akce!</p><a class="btn btn-primary" href="/' . $slug . '/profil">Přihlásit se</a></section>', $html);
+        self::assertStringContainsString(self::PAIR_CARD . '<h2>Už jsi registrovaný na ' . htmlspecialchars($name) . '?</h2><p>Přihlas se údaji ze své registrace, ať nepřijdeš o notifikace, výběr programů a upozornění v průběhu akce!</p><a class="btn" href="/' . $slug . '/profil">Přihlásit se</a></section>', $html);
         // under the logo
         self::assertGreaterThan(strpos($html, 'mainLogo'), strpos($html, self::PAIR_CARD));
     }
@@ -259,7 +259,7 @@ final class HomepageTest extends AppTestCase
         self::assertStringContainsString('<section class="push-card" aria-label="Notifikace" data-push-card data-key="push-card" data-morph-keep="hidden" hidden>', $html);
         self::assertStringContainsString('<h2>Notifikace</h2>', $html);
         self::assertStringContainsString('<p class="push-intro">Pošleme ti změny programu a důležité zprávy od organizátorů.</p>', $html);
-        self::assertStringContainsString('<p class="push-enable"><button type="button" class="btn btn-primary" data-push-toggle>Zapnout notifikace</button></p>', $html);
+        self::assertStringContainsString('<p class="push-enable"><button type="button" class="btn" data-push-toggle>Zapnout notifikace</button></p>', $html);
         self::assertStringContainsString('<p class="push-status" role="status" data-morph-keep="hidden" hidden></p>', $html);
         self::assertGreaterThan(strpos($html, 'data-install-card'), strpos($html, 'data-push-card'));
         self::assertSame(1, substr_count($html, 'data-push-card'));

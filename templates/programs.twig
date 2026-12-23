@@ -22,9 +22,10 @@
 				   stop, still focusable, which is what closing the sheet needs to hand focus
 				   back to the card it came from. #}
 				<article class="pl-item{{ item.registered ? ' is-registered' }}{{ kind == 'overview' and item.dimmed ? ' is-dimmed' }}{{ item.thumb ? ' has-thumb' }}" data-key="{{ item.id }}" data-start="{{ item.start }}" data-end="{{ item.end }}" data-pg-open="{{ item.id }}" tabindex="-1">
-					<p class="pl-time">{{ item.time }}</p>
+					<p class="pl-time">{{ item.time }} <span class="pl-until">{{ item.until }}</span></p>
 					<h3 class="pl-name"><a class="pl-open" href="{{ pageAddress }}#section-{{ item.sectionId }}-program-{{ item.id }}" data-pg-open="{{ item.id }}">{{ item.name }}</a></h3>
-					<p class="pl-meta">{{ item.until }}{% if item.location %} · {{ item.location }}{% endif %}</p>
+					{% set meta = [item.section, item.location]|filter(part => part) %}
+					{% if meta %}<p class="pl-meta">{{ meta|join(' · ') }}</p>{% endif %}
 					{% if item.registered %}<span class="pl-tag">Zapsáno</span>{% endif %}
 					{# The first photo's thumbnail, in a third column beside the name, over the event's
 					   placeholder (_photo_mark.twig); a row without photos has no frame. Decorative:

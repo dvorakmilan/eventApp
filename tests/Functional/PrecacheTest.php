@@ -182,7 +182,7 @@ final class PrecacheTest extends AppTestCase
         $minimal = $this->listFor('minimal', fixtureEvent: true)['assets'];
         $modules = $this->createApp('minimal', fixtureEvent: true)->getContainer()?->get(Modules::class);
         self::assertInstanceOf(Modules::class, $modules);
-        self::assertCount(2 + count($modules->stylesheets()) + count((new ScriptVersion($root . '/www'))->files()) + 7, $minimal);
+        self::assertCount(2 + count($modules->stylesheets()) + count((new ScriptVersion($root . '/www'))->files()) + 9, $minimal);
         foreach ($minimal as $url) {
             self::assertMatchesRegularExpression('~^/(css/[a-z]+\.css\?v=[0-9a-f]{8}|js/[0-9a-f]{8}/.+|fonts/.+\.woff2|vendor/fontawesome-free-5\.8\.1/.+)$~', $url);
         }
@@ -200,13 +200,13 @@ final class PrecacheTest extends AppTestCase
         $root = dirname(__DIR__, 2) . '/www';
 
         $obrok27 = $this->listFor('obrok27')['assets'];
-        foreach (['/fonts/montserrat/montserrat-v31-latin.woff2', '/fonts/montserrat/montserrat-v31-latin-ext.woff2', '/fonts/themix/TheMix_LT_400.woff2', '/fonts/themix/TheMix_LT_700.woff2', ...$fontAwesome] as $file) {
+        foreach (['/fonts/montserrat/montserrat-v31-latin.woff2', '/fonts/montserrat/montserrat-v31-latin-ext.woff2', '/fonts/open-sans/open-sans-v44-latin-400.woff2', '/fonts/open-sans/open-sans-v44-latin-ext-400.woff2', '/fonts/open-sans/open-sans-v44-latin-700.woff2', '/fonts/open-sans/open-sans-v44-latin-ext-700.woff2', ...$fontAwesome] as $file) {
             self::assertContains($file, $obrok27);
         }
         self::assertSame([], preg_grep('~^/fonts/skautbold/~', $obrok27), 'obrok27 does not render skautbold');
 
         $korbo26 = $this->listFor('korbo26')['assets'];
-        foreach (['/fonts/themix/TheMix_LT_400.woff2', '/fonts/themix/TheMix_LT_700.woff2', '/fonts/skautbold/skaut-bold-webfont.woff2', ...$fontAwesome] as $file) {
+        foreach (['/fonts/open-sans/open-sans-v44-latin-400.woff2', '/fonts/open-sans/open-sans-v44-latin-ext-400.woff2', '/fonts/open-sans/open-sans-v44-latin-700.woff2', '/fonts/open-sans/open-sans-v44-latin-ext-700.woff2', '/fonts/skautbold/skaut-bold-webfont.woff2', ...$fontAwesome] as $file) {
             self::assertContains($file, $korbo26);
         }
         self::assertSame([], preg_grep('~^/fonts/montserrat/~', $korbo26), 'korbo26 does not render Montserrat');
@@ -309,7 +309,7 @@ final class PrecacheTest extends AppTestCase
         self::assertSame(200, $response->getStatusCode());
         self::assertStringContainsString('Jsi offline a tahle stránka ještě není uložená.', $html);
         self::assertStringContainsString('Zkus to znovu, až budeš mít signál.', $html);
-        self::assertStringContainsString('<a class="highlight" href="/obrok19/">Zpět na úvod</a>', $html);
+        self::assertStringContainsString('<a class="btn" href="/obrok19/">Zpět na úvod</a>', $html);
         self::assertStringContainsString('<title>Offline · Obrok 2019</title>', $html);
         self::assertStringNotContainsString('aria-current="page"', $html, 'no tab is active');
     }

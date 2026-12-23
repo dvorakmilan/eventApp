@@ -166,17 +166,17 @@ final class EventConfigTest extends TestCase
     }
 
     /** No theme font: the shell's own pair, plus the icons every layout links. */
-    public function testFontFamiliesDefaultToThemixAndSkautbold(): void
+    public function testFontFamiliesDefaultToOpenSansAndSkautbold(): void
     {
         $event = EventConfig::load(dirname(__DIR__) . '/fixtures/events', 'minimal');
 
-        self::assertSame(['themix', 'skautbold', 'Font Awesome'], $event->fontFamilies());
+        self::assertSame(['Open Sans', 'skautbold', 'Font Awesome'], $event->fontFamilies());
     }
 
-    /** obrok27 pairs TheMix for text with Montserrat for headings: skautbold does not come along. */
+    /** obrok27 pairs Open Sans for text with Montserrat for headings: skautbold does not come along. */
     public function testFontFamiliesFollowTheTheme(): void
     {
-        self::assertSame(['themix', 'Montserrat', 'Font Awesome'], EventConfig::load($this->eventsDir, 'obrok27')->fontFamilies());
+        self::assertSame(['Open Sans', 'Montserrat', 'Font Awesome'], EventConfig::load($this->eventsDir, 'obrok27')->fontFamilies());
     }
 
     /** The first family of each value counts, its quotes stripped; a value may set only one of the two. */
@@ -186,7 +186,7 @@ final class EventConfigTest extends TestCase
         self::assertSame(['Open Sans', 'skautbold', 'Font Awesome'], $event->fontFamilies());
 
         $event = $this->loadWithConfigLines("    'theme' => ['font-display' => \"  'Montserrat' , serif\"],");
-        self::assertSame(['themix', 'Montserrat', 'Font Awesome'], $event->fontFamilies());
+        self::assertSame(['Open Sans', 'Montserrat', 'Font Awesome'], $event->fontFamilies());
     }
 
     public function testLinksComeFromTheContentFileAndNoEmergencyFileIsNull(): void

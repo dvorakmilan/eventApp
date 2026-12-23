@@ -23,6 +23,18 @@ article.link-card h3,
 	color: inherit;
 }
 
+/* with no logo above it the sign-in card opens the screen: keep it off the app bar */
+.screen > .sr-only + .pair-card {
+	margin-top: var(--box-gap);
+}
+
+/* the card is a centred column, its heading starts at the left like every other */
+.pair-card h2 {
+	align-self: stretch;
+	text-transform: none;
+	font-size: var(--fs-lg);
+}
+
 .pair-card p,
 article.link-card p,
 .countdown p {
@@ -49,19 +61,19 @@ article.link-card .btn {
 /* the two headings that open a half of the screen */
 .home-kicker,
 .home-date {
-	margin: 8px 8px 0;
+	margin: 16px var(--gutter) 2px;
 	text-align: left;
 }
 
 .home-kicker {
-	font-size: var(--fs-md);
+	font-size: var(--fs-xl);
 }
 
 /* the install card and the notifications card, one after the other (Domů and Profil) */
 .install-card,
 .push-card {
-	margin: 16px 8px;
-	padding: 12px 14px;
+	margin: 16px var(--gutter);
+	padding: 16px var(--box-pad);
 	border-radius: var(--radius-card);
 	background-color: var(--surface);
 	color: var(--on-surface);
@@ -78,6 +90,7 @@ article.link-card .btn {
 .push-card h2 {
 	margin: 0 0 4px;
 	font-size: var(--fs-lg);
+	text-transform: none;
 	color: inherit;
 }
 
@@ -101,17 +114,17 @@ article.link-card .btn {
 /* --- the next programme (home screen) ------------------------------------ */
 
 .next-up {
-	margin: 0 8px 16px;
+	margin: 0 var(--gutter) 16px;
 	text-align: left;
 }
 
 .next-up h2 {
 	margin: 0 0 8px;
-	font-size: var(--fs-md);
+	font-size: var(--fs-xl);
 }
 
 .next-up .next-card + .next-card {
-	margin-top: 8px;
+	margin-top: var(--box-gap);
 }
 
 .next-card[hidden] {
@@ -138,7 +151,7 @@ article.link-card .btn {
 	align-items: center;
 	gap: 12px;
 	min-height: 56px;
-	padding: 10px 14px;
+	padding: 14px var(--box-pad);
 	border-radius: var(--radius-card);
 	background-color: var(--surface);
 	color: var(--on-surface);
@@ -201,7 +214,7 @@ img.logo {
 	flex-direction: column;
 	justify-content: space-evenly;
 	align-items: center;
-	gap: 8px;
+	gap: var(--box-gap);
 	min-height: var(--screen-height);
 	padding-top: 0;
 }
@@ -224,7 +237,7 @@ img.logo {
 /* the cards and headings are blocks of the column, each in the 8px gutter */
 .screen[data-tab="homepage"] > :is(section, article, h2, div.news, a.link-card, div.link-card) {
 	align-self: stretch;
-	margin-inline: 8px;
+	margin-inline: var(--gutter);
 }
 
 /* Both caps are a share of --app-height rather than of vh: that token is already
@@ -272,4 +285,10 @@ img.mainLogo {
 .credit {
 	font-size: var(--fs-xs);
 	opacity: 0.8;
+}
+
+/* dates and other secondary facts step back where the event gives them an ink of their own */
+.card-date,
+.next-section {
+	color: var(--role-muted, inherit);
 }

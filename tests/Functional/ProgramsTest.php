@@ -57,7 +57,7 @@ final class ProgramsTest extends AppTestCase
         // the notice keeps the shrink-to-fit box the class used to have
         self::assertMatchesRegularExpression('/\.notice \{[^}]*display: inline-block;/', $css);
         // while the two page actions fill the column inside the existing gutter
-        self::assertMatchesRegularExpression('/\.btn,\s*\.btn:visited,\s*\.highlight,\s*\.highlight:visited \{[^}]*width: calc\(100% - 16px\);/', $css);
+        self::assertMatchesRegularExpression('/\.btn,\s*\.btn:visited \{[^}]*width: calc\(100% - 2 \* var\(--gutter\)\);/', $css);
     }
 
     /**

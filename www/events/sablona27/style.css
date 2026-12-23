@@ -2,18 +2,17 @@
 
 .appbar {
 	background-color: var(--role-bar, var(--state));
+	/* the same line that parts the tab bar from the page */
+	border-bottom: 1px solid var(--role-edge, var(--state));
 }
 
 .appbar-brand, .appbar-brand:visited {
 	color: var(--role-on-bar, var(--on-state));
 }
 
-/* one size for every section and card heading; a programme's sheet keeps its larger name */
-h2:not(.sheet-name) {
-	font-size: 1.25rem;
-}
-
-/* 12px tab labels instead of 11px */
-.tab, .tab:visited {
-	font-size: 0.75rem;
+/* the content blocks carry no outline: their fill alone sets them apart */
+.link-card, .link-card:visited,
+.install-card, .push-card,
+div.news {
+	border: none;
 }

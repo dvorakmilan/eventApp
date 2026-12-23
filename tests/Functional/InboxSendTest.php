@@ -141,7 +141,7 @@ final class InboxSendTest extends AppTestCase
 
         self::assertSame(403, $response->getStatusCode());
         self::assertStringContainsString('Zprávu se nepodařilo odeslat. Načti stránku a zkus to znovu.', (string) $response->getBody());
-        self::assertStringContainsString('<a class="highlight" href="/inbox/informace/zpravy">Zpět na formulář</a>', (string) $response->getBody());
+        self::assertStringContainsString('<a class="btn" href="/inbox/informace/zpravy">Zpět na formulář</a>', (string) $response->getBody());
         $this->assertNotTheInformaceScreen((string) $response->getBody());
         self::assertSame([], $this->rows());
     }
@@ -155,7 +155,7 @@ final class InboxSendTest extends AppTestCase
 
         self::assertSame(403, $response->getStatusCode());
         self::assertStringContainsString('<p>Zprávu můžeš poslat až po přihlášení.</p>', $html);
-        self::assertStringContainsString('<a class="highlight" href="/inbox/profil">Přihlásit se</a>', $html);
+        self::assertStringContainsString('<a class="btn" href="/inbox/profil">Přihlásit se</a>', $html);
         $this->assertNotTheInformaceScreen($html);
         self::assertSame([], $this->rows());
     }

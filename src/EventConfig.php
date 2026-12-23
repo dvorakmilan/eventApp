@@ -271,7 +271,7 @@ final readonly class EventConfig
     /**
      * The font families the event renders with, for its offline set (App\Http\Fonts):
      * the first family of `theme.font` and of `theme.font-display`, quotes stripped, or
-     * the stylesheet's own defaults (`themix`, `skautbold`) where unset, then the icons,
+     * the stylesheet's own defaults (`Open Sans`, `skautbold`) where unset, then the icons,
      * which every layout links. Each family once, in that order.
      *
      * @return list<string>
@@ -279,7 +279,7 @@ final readonly class EventConfig
     public function fontFamilies(): array
     {
         $families = [];
-        foreach (['font' => 'themix', 'font-display' => 'skautbold'] as $key => $default) {
+        foreach (['font' => 'Open Sans', 'font-display' => 'skautbold'] as $key => $default) {
             $value = $this->theme[$key] ?? null;
             $first = is_string($value) ? trim(trim(explode(',', $value)[0]), '\'"') : '';
             $families[] = $first !== '' ? $first : $default;
