@@ -45,6 +45,8 @@ return [
             'on-tonal' => '#13204a',
             'state' => '#2f4c89',
             'on-state' => '#ffffff',
+            // the outer bands of the waymark (style.css); the middle one is state
+            'mark' => '#b9cfee',
             'heading' => '#2f4c89',
             'emphasis' => '#2f4c89',
             'scrim' => '#13204a',
@@ -89,6 +91,7 @@ return [
             'on-tonal' => '#ffffff',
             'state' => '#f59e0b',
             'on-state' => '#13204a',
+            'mark' => '#f4f9ff',
             'heading' => '#f4f9ff',
             'emphasis' => '#f4f9ff',
             'scrim' => '#050b1f',
