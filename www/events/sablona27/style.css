@@ -27,7 +27,8 @@ div.news {
 	border-top: none;
 }
 
-/* Domů: the logo stays where it is and the rest of the screen covers it as it scrolls */
+/* Domů: the logo stays where it is, on a band of the KissJ mosaic across the screen, and the
+   rest of the screen covers both as it scrolls */
 /* packed from the top: spread evenly, an overflowing screen slides its blocks up under the logo */
 .screen[data-tab="homepage"] {
 	justify-content: flex-start;
@@ -35,13 +36,22 @@ div.news {
 
 .screen[data-tab="homepage"] > img.mainLogo {
 	position: sticky;
-	top: calc(var(--appbar-height) + 56px);
+	top: var(--appbar-height);
 	z-index: 0;
 	flex-shrink: 0;
-	align-self: center;
-	width: 176px;
-	/* in the middle, 56px above (the screen's 16 and its own 40) and below */
-	margin: 40px 16px 32px;
+	box-sizing: border-box;
+	width: 100%;
+	max-width: none;
+	height: auto;
+	max-height: none;
+	/* over the screen's 16px above and the 12px step below; the logo is 176px wide in the middle */
+	margin: -16px 0 -12px;
+	padding: 56px calc(50% - 88px);
+	background: url("mosaic-light-2a1cfdc3.svg") 80px -40px;
+}
+
+.screen[data-tab="homepage"] > img.mainLogo.mode-dark-only {
+	background-image: url("mosaic-dark-fbb5e75f.svg");
 }
 
 .screen[data-tab="homepage"] > :not(img, .sr-only) {
@@ -65,15 +75,11 @@ div.news {
 	box-shadow: none;
 }
 
-/* the block right under the logo has a 24px step above it */
+/* the block right under the logo stands on the mosaic's edge, with no step above it */
 .screen[data-tab="homepage"] > img.mainLogo + :not(img, :focus-visible) {
 	box-shadow:
-		0 -12px 0 var(--role-ground, var(--state)),
-		0 -24px 0 var(--role-ground, var(--state)),
 		-16px 0 0 var(--role-ground, var(--state)),
-		16px 0 0 var(--role-ground, var(--state)),
-		-16px -24px 0 var(--role-ground, var(--state)),
-		16px -24px 0 var(--role-ground, var(--state));
+		16px 0 0 var(--role-ground, var(--state));
 }
 
 /* a heading and the footer have no box of their own: they are filled, across the screen */
