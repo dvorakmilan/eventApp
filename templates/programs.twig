@@ -226,6 +226,8 @@
 							{% if detail.perex %}<p class="sheet-perex">{{ detail.perex }}</p>{% endif %}
 							{% if detail.lector %}<p class="sheet-lector">{{ detail.lector }}</p>{% endif %}
 							{% if detail.tools %}<p><b>S sebou:</b> {{ detail.tools }}</p>{% endif %}
+							{# before Zapsat only: which of the reader's own programmes run at the same time (SheetBuilder::clash()) #}
+							{% if detail.clash %}<p class="sheet-clash" data-key="clash"><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> {{ detail.clash }}</p>{% endif %}
 							{# What the reader can do about it: one line, one button, or nothing. The
 							   one child is keyed by its state, so a morph from "unregister" to
 							   "register" replaces the form rather than patching it: the morph never

@@ -6,6 +6,7 @@ namespace Tests\Unit;
 
 use App\Module\Programs\SheetBuilder;
 use App\Module\Programs\View\Sheet;
+use App\Program\Programme;
 use App\Program\ProgrammeImage;
 use PHPUnit\Framework\TestCase;
 
@@ -34,6 +35,24 @@ final class SheetTest extends TestCase
             preregistered: false,
             images: array_map(static fn(string $url) => new ProgrammeImage($url, $url . '/thumb', ''), $urls),
         );
+    }
+
+    private static function programme(int $id, string $start, string $end, bool $preregistered = false): Programme
+    {
+        return new Programme($id, 'P' . $id, 1, new \DateTimeImmutable('2026-09-19 ' . $start), new \DateTimeImmutable('2026-09-19 ' . $end), null, null, null, null, $preregistered);
+    }
+
+    public function testAClashNamesTheReadersOwnProgrammesAtTheSameTime(): void
+    {
+        $mine = [self::programme(2, '9:00', '11:00'), self::programme(3, '11:30', '12:30'), self::programme(4, '8:00', '22:00', true)];
+
+        self::assertSame('Ve stejnou dobu máš zapsáno: P2 (9:00–11:00).', SheetBuilder::clash(self::programme(1, '10:00', '11:30'), $mine));
+        self::assertSame('Ve stejnou dobu máš zapsáno: P2 (9:00–11:00), P3 (11:30–12:30).', SheetBuilder::clash(self::programme(1, '10:00', '12:00'), $mine));
+        // touching ends, the programme itself and one nobody enrols in are no clash
+        self::assertNull(SheetBuilder::clash(self::programme(1, '11:00', '11:30'), $mine));
+        self::assertNull(SheetBuilder::clash($mine[0], [$mine[0]]));
+        // a programme without dates has no time to clash at
+        self::assertNull(SheetBuilder::clash(new Programme(9, 'X', 1, null, null, null, null, null, null, false), $mine));
     }
 
     public function testAKeyFollowsItsPhotoNotItsPosition(): void

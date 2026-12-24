@@ -71,6 +71,37 @@ final class SheetBuilder
     }
 
     /**
+     * The programmes the reader has enrolled in that run at the same time as $program, for
+     * the sheet that offers `Zapsat`: `Ve stejnou dobu máš zapsáno: Lanové aktivity
+     * (9:00–11:00).` Nothing is refused, kissj may well allow both; the reader only learns
+     * it before the tap. A programme that ends as the other starts is no clash, and neither
+     * is one nobody enrols in (`preregistered`, a whole camp's day among them), nor one
+     * without both its dates. Null for none.
+     *
+     * @param list<Programme> $mine
+     */
+    public static function clash(Programme $program, array $mine): ?string
+    {
+        if ($program->start === null || $program->end === null) {
+            return null;
+        }
+        $names = [];
+        foreach ($mine as $other) {
+            if ($other->id !== $program->id
+                && $other->preregistered === false
+                && $other->start !== null
+                && $other->end !== null
+                && $other->start < $program->end
+                && $other->end > $program->start
+            ) {
+                $names[] = $other->name . ' (' . Times::timeRange($other) . ')';
+            }
+        }
+
+        return $names === [] ? null : 'Ve stejnou dobu máš zapsáno: ' . implode(', ', $names) . '.';
+    }
+
+    /**
      * What a sheet's footer offers, in the order the spec's bullets imply: not paired
      * first; then a window that is not open, by why; then, paired and open, a line for a
      * preregistered programme, which nobody enrols in, else register or unregister. Null when the participant's

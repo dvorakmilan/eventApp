@@ -389,6 +389,20 @@ final class ProgramRegistrationTest extends AppTestCase
         self::assertStringContainsString('is-dimmed', self::cardClasses($html, self::FREE));
     }
 
+    /** Only the sheet that offers Zapsat warns, and about the reader's own programmes alone. */
+    public function testTheSheetSaysWhichOfMyProgrammesRunAtTheSameTime(): void
+    {
+        $app = $this->korbo();
+        self::assertStringNotContainsString('sheet-clash', $this->html($app));
+        $this->pair($app);
+        $html = $this->html($app);
+        preg_match_all('#data-pg-detail="(\d+)"(?:(?!data-pg-detail).)*?class="sheet-clash"(?:(?!data-pg-detail).)*?<div class="sheet-footer"><form [^>]*data-key="(\w+)"#s', $html, $m);
+
+        self::assertSame(substr_count($html, 'class="sheet-clash"'), \count($m[2]), 'a clash over a footer without a form');
+        self::assertSame(['register'], array_values(array_unique($m[2])));
+        self::assertNotContains((string) self::MINE, $m[1]);
+    }
+
     /** A window that cannot be read leaves every footer empty: "register" would be a guess. */
     public function testAnUnreadableWindowOffersNoButton(): void
     {

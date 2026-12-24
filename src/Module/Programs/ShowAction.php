@@ -152,15 +152,20 @@ final class ShowAction
 
         // asked after the read, which may have logged the reader out
         $paired = $this->auth->isLogged();
+        $programmes = array_column($all, null, 'id');
         $details = [];
         foreach ($schedule->details as $detail) {
+            $footer = $window === null && $paired
+                ? null
+                : SheetBuilder::footer($detail, $paired, $mineRead, $window ?? new RegistrationWindow(null, null), $now);
             $details[] = $detail->completed(
                 $messages[$detail->id] ?? [],
-                $window === null && $paired
-                    ? null
-                    : SheetBuilder::footer($detail, $paired, $mineRead, $window ?? new RegistrationWindow(null, null), $now),
+                $footer,
                 $this->placeHref($detail, $places, $routes),
                 SheetBuilder::audience($detail->targetSubcamps, $subcampNames),
+                $footer?->state === 'register' && isset($programmes[$detail->id])
+                    ? SheetBuilder::clash($programmes[$detail->id], $mine)
+                    : null,
             );
         }
 

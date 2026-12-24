@@ -17,7 +17,8 @@ use App\Program\ProgrammeImage;
  * is its place, and `placeHref` the link to that place on Místa, null until completed() is
  * given one. `targetSubcamps` are the subcamp codes the programme is offered to (contract
  * 4.2), and `audience` the `Pro` fact that names them (SheetBuilder::audience()), null
- * until completed() is given one.
+ * until completed() is given one. `clash` says which of the reader's own programmes run at the
+ * same time (SheetBuilder::clash()), null until completed() is given one.
  */
 final readonly class Sheet
 {
@@ -58,6 +59,7 @@ final readonly class Sheet
         public ?string $placeHref = null,
         public array $targetSubcamps = [],
         public ?string $audience = null,
+        public ?string $clash = null,
     ) {
         $keys = [];
         $seen = [];
@@ -76,11 +78,11 @@ final readonly class Sheet
     }
 
     /**
-     * A copy with the organisers' messages, the footer, the link to the place and the `Pro` fact.
+     * A copy with the organisers' messages, the footer, the link to the place, the `Pro` fact and the clash.
      *
      * @param list<SheetMessage> $messages
      */
-    public function completed(array $messages, ?SheetFooter $footer, ?string $placeHref = null, ?string $audience = null): self
+    public function completed(array $messages, ?SheetFooter $footer, ?string $placeHref = null, ?string $audience = null, ?string $clash = null): self
     {
         return new self(
             $this->id,
@@ -103,6 +105,7 @@ final readonly class Sheet
             $placeHref,
             $this->targetSubcamps,
             $audience,
+            $clash,
         );
     }
 }

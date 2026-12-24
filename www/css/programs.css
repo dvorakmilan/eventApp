@@ -1026,6 +1026,21 @@
 	margin: 0 0 8px;
 }
 
+/* a clash with a programme of the reader's own, said before the tap that would make it:
+   a tinted box, not an alarm, since nothing is refused */
+.sheet-clash {
+	display: flex;
+	align-items: baseline;
+	gap: 8px;
+	margin: 0 0 12px;
+	padding: 10px 12px;
+	border-radius: var(--radius-card);
+	background-color: var(--tonal);
+	color: var(--on-tonal);
+	font-size: var(--fs-sm);
+	line-height: 1.4;
+}
+
 /* What the reader can do about the programme: one line, one button, or nothing. It is
    what the sheet is opened for, so it stays on the sheet's bottom edge while a long
    description scrolls under it; the short fade above it says there is more. */
@@ -1044,7 +1059,7 @@
 	left: 0;
 	right: 0;
 	bottom: 100%;
-	height: 16px;
+	height: 12px;
 	pointer-events: none;
 	background-image: linear-gradient(to top, var(--surface), transparent);
 }
