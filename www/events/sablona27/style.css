@@ -194,3 +194,17 @@ div.news {
 .tl-stage:not(.tl-stage-head) {
 	border-right: 1px solid color-mix(in srgb, var(--edge) 45%, transparent);
 }
+
+/* a place on the plan is a sign standing in the ground */
+.plan-marker {
+	width: 24px;
+	height: 24px;
+	margin: -12px 0 0 -12px;
+	border: none;
+	border-radius: 0;
+	background-image: linear-gradient(
+		var(--role-mark, var(--tonal)) 33.3%,
+		var(--role-state, var(--state)) 33.3% 66.6%,
+		var(--role-mark, var(--tonal)) 66.6%
+	);
+}
