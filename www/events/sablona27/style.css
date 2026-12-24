@@ -100,9 +100,25 @@ div.news {
 	box-shadow: var(--lift);
 }
 
-/* the way in stays the tinted box: the one thing a signed-out reader is asked for */
+/* A button is drawn 36px tall with a 14px label and keeps its 44px target: the
+   transparent borders are the difference. */
 .btn {
-	border-radius: var(--theme-radius, var(--radius));
+	border: solid transparent;
+	border-width: 4px 0;
+	padding: 8px 16px;
+	border-radius: 14px;
+	background-clip: padding-box;
+	font-size: 0.875rem;
+}
+
+.btn-keep {
+	font-size: 0.875rem;
+}
+
+/* a row of the link list is a line of text, not a button */
+.link-list .btn {
+	border: none;
+	font-size: 1rem;
 }
 
 /* --- Domů ------------------------------------------------------------------ */
