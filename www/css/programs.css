@@ -766,19 +766,32 @@
 	font-size: var(--fs-sm);
 }
 
-/* "Zapsáno" in words, behind a mark of the state the active tab wears. The word is the
-   ground's own ink; the mark carries the ground's hairline round it — obrok27's light state
-   is 1.01:1 on its pale ground, and it had no edge at all there */
+/* "Zapsáno" stands in the row's top right corner, on the name's line, which leaves it room;
+   beside a thumbnail it stands on the frame's left */
+.view-overview .pl-item.is-registered {
+	position: relative;
+}
+
+.view-overview .is-registered .pl-name {
+	padding-right: 5em;
+}
+
 .pl-tag {
-	/* on the line of the type and the place, and never cut in two */
-	display: inline-block;
-	margin-left: 6px;
+	position: absolute;
+	top: 16px;
+	right: var(--gutter);
 	color: var(--on-ground);
+	font-size: var(--fs-sm);
 	font-weight: 700;
 	white-space: nowrap;
 }
 
-.pl-tag::before,
+.has-thumb .pl-tag {
+	right: calc(var(--gutter) + 56px + 10px);
+}
+
+/* the reader's own programme in its sheet, behind a mark of the state the active tab wears; the
+   mark carries a hairline: obrok27's light state is 1.01:1 on its pale ground */
 .sheet-mine::before {
 	content: "";
 	display: inline-block;

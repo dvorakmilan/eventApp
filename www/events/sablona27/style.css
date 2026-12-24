@@ -144,7 +144,6 @@ div.news {
 /* --- a marked way -----------------------------------------------------------------------
    The programmes the reader is enrolled in carry the Czech hikers' trail sign, a square of
    three equal bands with the trail's colour in the middle one */
-.pl-tag::before,
 .sheet-mine::before,
 .view-list .pl-time::before {
 	border: none;

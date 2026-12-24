@@ -926,12 +926,12 @@ final class ThemingTest extends AppTestCase
     }
 
     /**
-     * The "Zapsáno" tag's mark is a small state fill on the ground, and obrok27's light state is
-     * 1.01:1 on its pale ground: the mark needs the ground's hairline to exist at all.
+     * The mark before "Tvůj program" is a small state fill in the sheet, and obrok27's light state is
+     * 1.01:1 on its pale ground: the mark needs a hairline to exist at all.
      */
-    public function testTheRegisteredTagCarriesTheGroundsHairline(): void
+    public function testTheMarkOfMyProgrammeCarriesAHairline(): void
     {
-        $rules = self::declarationsFor($this->css(), '.pl-tag::before');
+        $rules = self::declarationsFor($this->css(), '.sheet-mine::before');
         self::assertStringContainsString('background-color: var(--state)', $rules);
         self::assertStringContainsString('border: var(--edge-width) solid var(--edge)', $rules);
 
