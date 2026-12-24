@@ -923,6 +923,26 @@ final class ThemingTest extends AppTestCase
         self::assertSame(11, $checked, 'six events, eleven role sets');
     }
 
+    /** The wash under what the reader is enrolled in keeps the row's inks at AA in every set, named or mixed. */
+    public function testTheEnrolledWashKeepsItsInksAtAA(): void
+    {
+        self::assertStringContainsString('--mine: var(--role-mine, color-mix(in srgb, var(--state) 18%, var(--ground)))', $this->css());
+        $checked = 0;
+        foreach (glob($this->eventsDir() . '/*/config.php') ?: [] as $path) {
+            $slug = basename(dirname($path));
+            foreach (\App\EventConfig::load($this->eventsDir(), $slug)->roles->toArray() as $mode => $set) {
+                $wash = $set['mine'] ?? self::blend($set['state'], $set['ground'], 0.18);
+                foreach (['on-ground', 'muted'] as $ink) {
+                    if (isset($set[$ink])) {
+                        self::assertGreaterThanOrEqual(4.5, self::contrast($set[$ink], $wash), sprintf('%s/%s: %s on the enrolled wash %s', $slug, $mode, $ink, $wash));
+                    }
+                }
+                $checked++;
+            }
+        }
+        self::assertSame(11, $checked, 'six events, eleven role sets');
+    }
+
     /**
      * The "Zapsáno" tag's mark is a small state fill on the ground, and obrok27's light state is
      * 1.01:1 on its pale ground: the mark needs the ground's hairline to exist at all.

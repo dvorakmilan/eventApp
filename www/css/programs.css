@@ -628,6 +628,14 @@
 	border-bottom: none;
 }
 
+/* what the reader is enrolled in: a wash across the screen, so the words keep their column */
+.view-overview .pl-item.is-registered {
+	margin-inline: 0;
+	padding-inline: var(--gutter);
+	border-bottom-color: transparent;
+	background-color: var(--mine);
+}
+
 .pl-item > * {
 	grid-column: 2;
 }
@@ -797,25 +805,33 @@
 /* The programmes follow one another down a line, a mark at each start, instead of standing
    between rules as in Přehled: here every row is the reader's, and their order is the point. */
 .view-list .pl-item {
-	column-gap: 34px;
+	--line-top: 0;
+	--line-height: 100%;
+	column-gap: 46px;
+	padding-right: 12px;
 	border-bottom: none;
-	background-image: linear-gradient(var(--tonal), var(--tonal));
+	/* the line, and beside it the wash of what the reader is enrolled in, behind the words */
+	background-image: linear-gradient(var(--tonal), var(--tonal)), linear-gradient(var(--mine), var(--mine));
 	background-repeat: no-repeat;
-	background-position: calc(4em + 16px) 0;
-	background-size: 2px 100%;
+	background-position:
+		calc(4em + 16px) var(--line-top),
+		right 0 top 3px;
+	background-size:
+		2px var(--line-height),
+		calc(100% - 4em - 34px) calc(100% - 6px);
 }
 
 /* the line starts at the day's first mark and ends at its last */
 .view-list .pl-head + .pl-item {
-	background-position-y: 22px;
+	--line-top: 22px;
 }
 
 .view-list .pl-item:last-child {
-	background-size: 2px 22px;
+	--line-height: 22px;
 }
 
 .view-list .pl-head + .pl-item:last-child {
-	background-size: 0 0;
+	--line-height: 0;
 }
 
 .view-list .pl-time {
@@ -832,6 +848,15 @@
 	border: var(--edge-width) solid var(--edge);
 	border-radius: var(--radius-card);
 	background-color: var(--state);
+}
+
+/* the running chip stays inside the wash */
+.view-list .pl-item[data-now="running"]::after {
+	right: 10px;
+}
+
+.view-list .pl-item.has-thumb[data-now="running"]::after {
+	right: calc(56px + 46px + 12px);
 }
 
 /* every row of Moje is one the reader has, so the word would repeat on each */

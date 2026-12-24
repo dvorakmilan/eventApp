@@ -180,6 +180,9 @@
 	   It exists because a secondary button cannot be a filled accent (that is what
 	   `action` is for) and must not be a filled dark block either. The fallback is
 	   the structure pair, which is what these rules read before the role existed. */
+	/* a light wash under what the reader is enrolled in, in all three views of Program; its ink is
+	   the ground's. Mixed from the ground, so it follows the mode */
+	--mine: var(--role-mine, color-mix(in srgb, var(--state) 18%, var(--ground)));
 	--tonal: var(--role-tonal, var(--structure));
 	--on-tonal: var(--role-on-tonal, var(--on-structure));
 	/* Bars, sheets and cards are told apart from the ground by a tone step AND a

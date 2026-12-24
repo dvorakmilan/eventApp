@@ -162,7 +162,7 @@ div.news {
 /* --- the timeline ----------------------------------------------------------------------
    Filled blocks on the page's own ground, without outlines and without upright lines: an hour
    is its label over the left edge of what starts then. The line of the current time stays. */
-.tl-card {
+.tl-card, .tl-card.is-registered {
 	border-color: transparent;
 }
 
