@@ -246,7 +246,7 @@ final class ProgramListTest extends AppTestCase
     {
         $html = (string) $this->request($this->createApp(), 'GET', '/programy')->getBody();
 
-        self::assertStringContainsString('<section class="link-card pair-card" data-key="pair"><h2>Už jsi registrovaný na Obrok 19?</h2><p>Přihlas se údaji ze své registrace, ať nepřijdeš o notifikace, výběr programů a upozornění v průběhu akce!</p><a class="btn" href="/obrok19/profil">Přihlásit se</a></section>', self::view($html, 'list'));
+        self::assertStringContainsString('<section class="link-card pair-card" data-key="pair"><h2>Máš registraci v KissJ?</h2><p>Přihlas se a vybírej si programy přímo v aplikaci.</p><a class="btn" href="/obrok19/profil">Přihlásit se</a></section>', self::view($html, 'list'));
         self::assertStringNotContainsString('<input type="hidden" name="return"', $html);
         self::assertStringNotContainsString('<input type="text"', $html);
     }

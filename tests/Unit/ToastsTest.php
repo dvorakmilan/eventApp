@@ -79,7 +79,7 @@ final class ToastsTest extends TestCase
     {
         $at = $this->clock->now()->getTimestamp();
         $this->toasts->loggedIn();
-        self::assertSame(['title' => 'Jsi přihlášen', 'line' => null, 'at' => $at], $this->session->get('toast'));
+        self::assertSame(['title' => 'Přihlášení se povedlo', 'line' => null, 'at' => $at], $this->session->get('toast'));
         $this->toasts->loggedOut();
         self::assertSame(['title' => 'Odhlášeno', 'line' => 'Obsah teď můžeš jen prohlížet', 'at' => $at], $this->session->get('toast'));
     }
@@ -87,8 +87,8 @@ final class ToastsTest extends TestCase
     public function testAToastWrittenByThePreviousReleaseIsTaken(): void
     {
         // a session file from before the deploy: the literal shape the old Kernel wrote
-        $this->session->set('toast', ['title' => 'Jsi přihlášen', 'line' => null, 'at' => $this->clock->now()->getTimestamp()]);
-        self::assertToast('Jsi přihlášen', null, $this->toasts->take($this->documentRequest()));
+        $this->session->set('toast', ['title' => 'Přihlášení se povedlo', 'line' => null, 'at' => $this->clock->now()->getTimestamp()]);
+        self::assertToast('Přihlášení se povedlo', null, $this->toasts->take($this->documentRequest()));
     }
 
     public function testTheGoneToastSaysWhy(): void

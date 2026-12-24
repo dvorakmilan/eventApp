@@ -123,7 +123,7 @@ final class SessionRotationTest extends TestCase
         self::assertSame(200, $late->getStatusCode());
         self::assertSame([], $late->getHeader('Set-Cookie'), 'a late request must not replace the logged-out cookie');
         self::assertStringNotContainsString(self::PAIRED, (string) $late->getBody(), 'the old ID still held the identity');
-        self::assertStringContainsString('Nejsi přihlášen', (string) $this->get('/korbo26/profil', $after)->getBody());
+        self::assertStringContainsString('Přihlas se přes KissJ', (string) $this->get('/korbo26/profil', $after)->getBody());
     }
 
     public function testACookielessReadStartsNoSession(): void

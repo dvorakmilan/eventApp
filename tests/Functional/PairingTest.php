@@ -65,7 +65,7 @@ final class PairingTest extends AppTestCase
         self::assertStringContainsString('<p class="pairing-status" role="status" data-pairing-status>Čekám na potvrzení v KissJ…</p>', $html);
         self::assertStringNotContainsString('class="push-status" role="status" data-pairing-status', $html);
         self::assertStringContainsString('Začít znovu', $html);
-        self::assertStringNotContainsString('Nejsi přihlášen', $html);
+        self::assertStringNotContainsString('Přihlas se přes KissJ', $html);
     }
 
     public function testTheStartSendsTheHashOfTheSessionIdAsTheDeviceId(): void
@@ -96,8 +96,8 @@ final class PairingTest extends AppTestCase
     {
         $html = $this->html($this->korbo(), '/profil');
 
-        self::assertStringContainsString('<h2>Nejsi přihlášen</h2>', $html);
-        self::assertStringContainsString('Obsah můžeš jen prohlížet. Pro výběr programů a další akce je třeba být registrovaným účastníkem této akce a přihlásit se:', $html);
+        self::assertStringContainsString('<h2>Přihlas se přes KissJ</h2>', $html);
+        self::assertStringContainsString('Prohlížet můžeš i bez přihlášení. Po přihlášení si vybereš programy a uvidíš ty svoje.', $html);
         self::assertMatchesRegularExpression('#<form method="post" action="/korbo26/profil/propojit"[^>]*>\s*<button type="submit" class="btn">Přihlásit kódem z KissJ</button>#u', $html);
         self::assertStringContainsString('<title>Profil · ', $html);
     }
@@ -118,7 +118,7 @@ final class PairingTest extends AppTestCase
         $logout = $this->request($app, 'POST', '/profil/odpojit', [], ['X-Write' => '1']);
         self::assertSame(200, $logout->getStatusCode());
         self::assertSame('{"next":"/korbo26/profil"}', (string) $logout->getBody());
-        self::assertStringContainsString('Nejsi přihlášen', $this->html($app, '/profil'));
+        self::assertStringContainsString('Přihlas se přes KissJ', $this->html($app, '/profil'));
     }
 
     /** Logged out, pending and paired: every write form on Profil is shell/write.js's. */
@@ -163,7 +163,7 @@ final class PairingTest extends AppTestCase
         self::assertSame(403, $response->getStatusCode());
         self::assertStringContainsString('Přihlášení se nepodařilo. Načti stránku a zkus to znovu.', (string) $response->getBody());
         self::assertSame(0, $provider->pairingStarts);
-        self::assertStringContainsString('Nejsi přihlášen', $this->html($app, '/profil'));
+        self::assertStringContainsString('Přihlas se přes KissJ', $this->html($app, '/profil'));
     }
 
     public function testThreeHundredStartsFromOneAddressMakeTheNextOneWait(): void
@@ -221,7 +221,7 @@ final class PairingTest extends AppTestCase
         self::assertStringContainsString('Odhlásit se z aplikace', $html);
         self::assertStringContainsString('data-confirm="Opravdu odhlásit?"', $html);
         self::assertStringNotContainsString('data-pairing-poll', $html);
-        self::assertStringNotContainsString('Nejsi přihlášen', $html);
+        self::assertStringNotContainsString('Přihlas se přes KissJ', $html);
         // the install card, then the notifications card and its quiet line, before the mode control
         self::assertStringContainsString('<section class="install-card" aria-label="Instalace" data-install-card data-key="install-card" data-morph-keep="hidden" hidden>', $html);
         self::assertStringContainsString('<section class="push-card" aria-label="Notifikace" data-push-card', $html);
@@ -251,7 +251,7 @@ final class PairingTest extends AppTestCase
 
         $response = $this->request($app, 'GET', '/profil');
         $first = (string) $response->getBody();
-        self::assertStringContainsString('<div class="toast" role="status" data-toast data-key="toast"><p><strong>Jsi přihlášen</strong></p>', $first);
+        self::assertStringContainsString('<div class="toast" role="status" data-toast data-key="toast"><p><strong>Přihlášení se povedlo</strong></p>', $first);
         // the first child of the screen's content, right after its heading
         self::assertMatchesRegularExpression('~<h1 class="sr-only">Profil</h1>\s*<div class="toast"~', $first);
         // marked, so the worker keeps it out of the offline copy
@@ -266,7 +266,7 @@ final class PairingTest extends AppTestCase
     public function testAToastOlderThanAMinuteIsDropped(): void
     {
         $app = $this->korbo();
-        $_SESSION['korbo26']['toast'] = ['title' => 'Jsi přihlášen', 'line' => null, 'at' => time() - 61];
+        $_SESSION['korbo26']['toast'] = ['title' => 'Přihlášení se povedlo', 'line' => null, 'at' => time() - 61];
 
         $response = $this->request($app, 'GET', '/profil');
 
@@ -274,8 +274,8 @@ final class PairingTest extends AppTestCase
         self::assertFalse($response->hasHeader('X-Toast'));
         self::assertArrayNotHasKey('toast', $_SESSION['korbo26']);
 
-        $_SESSION['korbo26']['toast'] = ['title' => 'Jsi přihlášen', 'line' => null, 'at' => time() - 30];
-        self::assertStringContainsString('<strong>Jsi přihlášen</strong>', $this->html($app, '/profil'), 'half a minute is still in time');
+        $_SESSION['korbo26']['toast'] = ['title' => 'Přihlášení se povedlo', 'line' => null, 'at' => time() - 30];
+        self::assertStringContainsString('<strong>Přihlášení se povedlo</strong>', $this->html($app, '/profil'), 'half a minute is still in time');
     }
 
     public function testTheLogoutIsAToastToo(): void
@@ -288,8 +288,8 @@ final class PairingTest extends AppTestCase
 
         $html = $this->html($app, '/profil');
         self::assertStringContainsString('<p><strong>Odhlášeno</strong><span>Obsah teď můžeš jen prohlížet</span></p>', $html);
-        self::assertStringContainsString('Nejsi přihlášen', $html);
-        self::assertStringNotContainsString('Jsi přihlášen<', $html);
+        self::assertStringContainsString('Přihlas se přes KissJ', $html);
+        self::assertStringNotContainsString('Přihlášení se povedlo<', $html);
         self::assertStringNotContainsString('data-toast', $this->html($app, '/profil'));
     }
 
@@ -303,7 +303,7 @@ final class PairingTest extends AppTestCase
         $html = $this->html($app, '/profil');
         self::assertStringNotContainsString('data-toast', $html);
         self::assertStringNotContainsString('Odhlášeno', $html);
-        self::assertStringContainsString('Nejsi přihlášen', $html);
+        self::assertStringContainsString('Přihlas se přes KissJ', $html);
     }
 
     /** A malformed toast in the session (an older shape, a hand-edited file) renders nothing and goes. */
@@ -453,7 +453,7 @@ final class PairingTest extends AppTestCase
         self::assertSame(302, $response->getStatusCode());
         self::assertSame('/korbo26/programy/moje', $response->getHeaderLine('Location'));
 
-        self::assertStringContainsString('<p><strong>Jsi přihlášen</strong>', $this->html($app, '/programy/moje'));
+        self::assertStringContainsString('<p><strong>Přihlášení se povedlo</strong>', $this->html($app, '/programy/moje'));
         $html = $this->html($app, '/profil');
         self::assertMatchesRegularExpression('#<h2 class="profile-who"><span class="avatar">JN</span> Jana Nováková</h2>#u', $html);
         self::assertStringNotContainsString('data-pairing-poll', $html);
@@ -539,7 +539,7 @@ final class PairingTest extends AppTestCase
         $app = $this->korbo();
         $this->pair($app);
 
-        self::assertStringContainsString('<strong>Jsi přihlášen</strong>', $this->html($app, '/programy/moje'));
+        self::assertStringContainsString('<strong>Přihlášení se povedlo</strong>', $this->html($app, '/programy/moje'));
         self::assertStringNotContainsString('data-toast', $this->html($app, '/profil'), 'said once, on the landing');
     }
 
@@ -983,7 +983,7 @@ final class PairingTest extends AppTestCase
         $programs = $this->html($app, '/programy');
         self::assertStringNotContainsString('<p class="sheet-mine">', $programs);
         self::assertStringNotContainsString('tab-avatar', $programs);
-        self::assertStringContainsString('Nejsi přihlášen', $this->html($app, '/profil'));
+        self::assertStringContainsString('Přihlas se přes KissJ', $this->html($app, '/profil'));
     }
 
     public function testAFailedRevokeStillLogsOut(): void
@@ -997,7 +997,7 @@ final class PairingTest extends AppTestCase
         $this->pair($app);
         $this->request($app, 'POST', '/profil/odpojit');
 
-        self::assertStringContainsString('Nejsi přihlášen', $this->html($app, '/profil'));
+        self::assertStringContainsString('Přihlas se přes KissJ', $this->html($app, '/profil'));
     }
 
     /**
@@ -1026,7 +1026,7 @@ final class PairingTest extends AppTestCase
             });
 
             self::assertCount($expected, $captured, $failure::class);
-            self::assertStringContainsString('Nejsi přihlášen', $this->html($app, '/profil'), $failure::class);
+            self::assertStringContainsString('Přihlas se přes KissJ', $this->html($app, '/profil'), $failure::class);
         }
     }
 
@@ -1098,7 +1098,7 @@ final class PairingTest extends AppTestCase
     {
         $this->pair($this->korbo());
 
-        self::assertStringContainsString('Nejsi přihlášen', $this->html($this->createApp('obrok27'), '/profil'));
+        self::assertStringContainsString('Přihlas se přes KissJ', $this->html($this->createApp('obrok27'), '/profil'));
     }
 
     private function auth(App $app): \App\Auth\Authenticator
@@ -1226,7 +1226,7 @@ final class PairingTest extends AppTestCase
 
         $html = $this->html($app, '/profil');
 
-        self::assertStringContainsString('Nejsi přihlášen', $html);
+        self::assertStringContainsString('Přihlas se přes KissJ', $html);
         self::assertStringContainsString('Propojení s KissJ už neplatí', $html);
         self::assertStringNotContainsString('profile-role', $html);
         self::assertNull($this->auth($app)->identity());
@@ -1236,7 +1236,7 @@ final class PairingTest extends AppTestCase
     {
         $html = $this->html($this->createApp('roles', fixtureEvent: true), '/profil');
 
-        self::assertStringContainsString('Nejsi přihlášen', $html);
+        self::assertStringContainsString('Přihlas se přes KissJ', $html);
         self::assertStringNotContainsString('profile-role', $html);
         self::assertStringNotContainsString('profile-filter', $html);
     }

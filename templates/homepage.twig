@@ -1,7 +1,6 @@
 {% extends fragment ? "_screen.twig" : "_layout.twig" %}
 
 {% set activeTab = 'homepage' %}
-{% set eventName = event.shortName ?? event.name %}
 
 {% block content %}
 	{# kissj no longer knew the reader's session while this page was rendered: logged out here, and told so #}

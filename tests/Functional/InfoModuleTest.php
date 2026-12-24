@@ -327,7 +327,7 @@ final class InfoModuleTest extends AppTestCase
         $toasts->loggedIn();
 
         $first = $this->request($app, 'GET', '/informace');
-        self::assertStringContainsString('<p><strong>Jsi přihlášen</strong></p>', (string) self::toast((string) $first->getBody()));
+        self::assertStringContainsString('<p><strong>Přihlášení se povedlo</strong></p>', (string) self::toast((string) $first->getBody()));
         self::assertSame('1', $first->getHeaderLine(Toasts::HEADER));
 
         $second = $this->request($app, 'GET', '/informace');

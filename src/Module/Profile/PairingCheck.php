@@ -24,7 +24,7 @@ use App\Toast\Toasts;
  * (`GET /profil/propojit/stav`, the script's) and the no-JS check button
  * (`POST /profil/kontrola`). It answers one of the contract's statuses (PairingAnswer):
  * "pending" (and "slowDown") mean not yet; "approved" means the reader is now logged in,
- * with the `Jsi přihlášen` toast waiting for the next full document, and carries `next`,
+ * with the `Přihlášení se povedlo` toast waiting for the next full document, and carries `next`,
  * where the reader lands (landing()); "expired" ends the pairing and leaves the line to
  * Profil. No pending pairing is "expired". A failure is "pending" too and the pairing
  * stays, so kissj's re-issued approval is collected later.

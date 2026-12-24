@@ -37,7 +37,7 @@ final class NewEventsTest extends AppTestCase
 
         self::assertStringContainsString('Smrt NEporazíme, ale jak přemůžeme strach?', $html);
         self::assertStringContainsString('Kotěr (105)', $html);
-        self::assertStringNotContainsString('Program zatím není k dispozici.', $html);
+        self::assertStringNotContainsString('Program tu zatím není. Objeví se, jakmile ho organizátoři zveřejní.', $html);
     }
 
     public function testMiquikPairsItsFixtureParticipant(): void

@@ -4,7 +4,7 @@
 		<h2>Napiš organizátorům</h2>
 		{% if inbox.sender is null %}
 			<p class="inbox-login">Napsat můžeš po přihlášení.</p>
-			{% include '_pair_card.twig' with {eventName: event.shortName ?? event.name} %}
+			{% include '_pair_card.twig' %}
 		{% else %}
 			{# urgent cases are a call, not a message read later: the numbers the Informace view
 			   shows, here too (the screen is precached, and a tel: link dials offline); none

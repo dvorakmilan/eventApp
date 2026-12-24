@@ -38,7 +38,7 @@
 	{% endfor %}
 {% endmacro %}
 
-{% set pageTitle = 'Programy' %}
+{% set pageTitle = 'Program' %}
 {% set activeTab = 'programs' %}
 
 {% block content %}
@@ -89,7 +89,7 @@
 		{# --- Přehled: every programme, by day --- #}
 		<div class="view view-overview" id="pg-view-overview" role="tabpanel" aria-labelledby="pg-tab-overview">
 			{% if overview is empty and not programmesUnavailable %}
-				<p class="empty">Program zatím není k dispozici.</p>
+				<p class="empty">Program tu zatím není. Objeví se, jakmile ho organizátoři zveřejní.</p>
 			{% endif %}
 			{{ pg.dayList('overview', overview) }}
 		</div>
@@ -97,7 +97,7 @@
 		{# --- timeline: every programme of the active day, from every section --- #}
 		<div class="view view-timeline" id="pg-view-timeline" role="tabpanel" aria-labelledby="pg-tab-timeline">
 			{% if pages is empty and not programmesUnavailable %}
-				<p class="empty">Program zatím není k dispozici.</p>
+				<p class="empty">Program tu zatím není. Objeví se, jakmile ho organizátoři zveřejní.</p>
 			{% endif %}
 			{% for page in pages %}
 				<section class="tl-page{{ page.key == activePage ? ' is-active' }}" data-morph-keep="class" data-pg-panel="timeline" data-key="{{ page.key }}" data-label="{{ page.label }}" data-axis-start="{{ page.axisStart }}" data-axis-end="{{ page.axisEnd }}">
@@ -145,11 +145,12 @@
 		{# --- Moje: only the programmes the logged-in participant is registered for --- #}
 		<div class="view view-list" id="pg-view-list" role="tabpanel" aria-labelledby="pg-tab-list">
 			{% if not isLogged %}
-				{% include '_pair_card.twig' with {eventName: event.shortName ?? event.name} %}
+				{% include '_pair_card.twig' %}
 			{% elseif not mineRead %}
 				{# the notice above says the personal list could not be read; "nothing registered" would be a guess #}
 			{% elseif days is empty %}
 				<p class="empty">Zatím nemáš zapsaný žádný program.</p>
+				<p class="empty-action"><a class="btn" href="{{ url_for('programs-overview') }}">Prohlédnout programy</a></p>
 			{% else %}
 				{{ pg.dayList('list', days) }}
 			{% endif %}

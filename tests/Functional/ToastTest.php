@@ -20,8 +20,8 @@ final class ToastTest extends AppTestCase
     public function testATitleAlone(): void
     {
         self::assertSame(
-            '<div class="toast" role="status" data-toast data-key="toast"><p><strong>Jsi přihlášen</strong></p><button type="button" class="toast-close" data-toast-close aria-label="Zavřít">✕</button></div>',
-            trim($this->render(['title' => 'Jsi přihlášen', 'line' => null])),
+            '<div class="toast" role="status" data-toast data-key="toast"><p><strong>Přihlášení se povedlo</strong></p><button type="button" class="toast-close" data-toast-close aria-label="Zavřít">✕</button></div>',
+            trim($this->render(['title' => 'Přihlášení se povedlo', 'line' => null])),
         );
     }
 

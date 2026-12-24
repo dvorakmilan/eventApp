@@ -49,7 +49,7 @@ final class PairingFlowTest extends BrowserTestCase
         try {
             self::visit('/korbo26/profil');
             self::waitFor('return document.readyState === "complete";');
-            self::assertStringContainsString('Nejsi přihlášen', (string) self::script('return document.querySelector(\'[data-screen="/korbo26/profil"]\').textContent;'));
+            self::assertStringContainsString('Přihlas se přes KissJ', (string) self::script('return document.querySelector(\'[data-screen="/korbo26/profil"]\').textContent;'));
             self::tap('[data-screen="/korbo26/profil"] form[action="/korbo26/profil/propojit"] button.btn');
 
             self::waitFor('const code = document.querySelector("[data-pairing-poll]"); return code !== null && code.textContent.trim() === "483 291";');
@@ -69,7 +69,7 @@ final class PairingFlowTest extends BrowserTestCase
             self::assertNull(self::script('return window.__beforeApproval === undefined ? null : window.__beforeApproval;'), 'the landing is a new document');
             self::waitFor('const a = document.querySelector(".tab-avatar"); return a !== null && a.textContent.trim() === "JN";');
             self::assertSame('list', self::script('return document.querySelector("[data-pg-root]").dataset.view;'));
-            self::assertTrue(self::script('const t = document.querySelector("[data-toast]"); return t !== null && t.textContent.includes("Jsi přihlášen");'), 'the login toast is on the landing');
+            self::assertTrue(self::script('const t = document.querySelector("[data-toast]"); return t !== null && t.textContent.includes("Přihlášení se povedlo");'), 'the login toast is on the landing');
         } finally {
             $devTools->execute('Page.removeScriptToEvaluateOnNewDocument', ['identifier' => $hold]);
         }
@@ -92,7 +92,7 @@ final class PairingFlowTest extends BrowserTestCase
 
             self::waitFor('return document.readyState === "complete" && location.pathname === "/korbo26/programy/prehled";', [], 20);
             self::assertSame('overview', self::script('return document.querySelector("[data-pg-root]").dataset.view;'));
-            self::assertTrue(self::script('const t = document.querySelector("[data-toast]"); return t !== null && t.textContent.includes("Jsi přihlášen");'), 'the login toast is on the landing');
+            self::assertTrue(self::script('const t = document.querySelector("[data-toast]"); return t !== null && t.textContent.includes("Přihlášení se povedlo");'), 'the login toast is on the landing');
         } finally {
             self::resetStubState();
         }
@@ -114,7 +114,7 @@ final class PairingFlowTest extends BrowserTestCase
 
         self::tap($start . ' button.btn');
         self::waitFor('return document.readyState === "complete" && location.pathname === "/korbo26/programy" && location.hash === "#section-1-program-1" && document.querySelector(\'.sheet.is-open .sheet-body.is-open[data-pg-detail="1"]\') !== null;', [], 20);
-        self::assertTrue(self::script('const t = document.querySelector("[data-toast]"); return t !== null && t.textContent.includes("Jsi přihlášen");'), 'the login toast is over the sheet');
+        self::assertTrue(self::script('const t = document.querySelector("[data-toast]"); return t !== null && t.textContent.includes("Přihlášení se povedlo");'), 'the login toast is over the sheet');
     }
 
     /**
@@ -209,7 +209,7 @@ final class PairingFlowTest extends BrowserTestCase
         self::assertNotNull(self::script('return document.querySelector(".tab-avatar");'), 'the first tap logged out');
 
         self::tap($button);
-        self::waitFor('return document.readyState === "complete" && document.querySelector(".tab-avatar") === null && document.body.textContent.includes("Nejsi přihlášen");');
+        self::waitFor('return document.readyState === "complete" && document.querySelector(".tab-avatar") === null && document.body.textContent.includes("Přihlas se přes KissJ");');
         self::waitFor('const t = document.querySelector("[data-toast]"); return t !== null && t.textContent.includes("Odhlášeno") && t.textContent.includes("Obsah teď můžeš jen prohlížet");');
     }
 }

@@ -43,7 +43,7 @@ final class NoJsPairingTest extends NoJsTestCase
 
         // the fixture participant has programmes: Moje
         self::assertSame('/' . self::SLUG . '/programy/moje', self::path(), 'the check lands on Moje');
-        self::assertSame('Jsi přihlášen', self::text('[data-toast] strong'), 'the login toast, on the landing');
+        self::assertSame('Přihlášení se povedlo', self::text('[data-toast] strong'), 'the login toast, on the landing');
         self::assertTrue(self::displayed('.tab-avatar'), 'the Profil tab names who is paired');
         self::assertSame('JN', self::text('.tab-avatar'));
     }
@@ -72,7 +72,7 @@ final class NoJsPairingTest extends NoJsTestCase
         self::assertTrue(self::displayed('.sheet-body:target'), 'the sheet is open');
         self::assertSame('1', self::attribute('.sheet-body:target', 'data-pg-detail'));
         self::assertTrue(self::displayed('[data-toast]'), 'the login toast');
-        self::assertSame('Jsi přihlášen', self::text('[data-toast] strong'));
+        self::assertSame('Přihlášení se povedlo', self::text('[data-toast] strong'));
     }
 
     public function testLogoutSubmitsOnTheFirstTap(): void
@@ -86,7 +86,7 @@ final class NoJsPairingTest extends NoJsTestCase
 
         self::assertSame('/' . self::SLUG . '/profil', self::path());
         self::assertFalse(self::present('.profile-who'), 'nobody is paired');
-        self::assertSame('Nejsi přihlášen', self::text('.login-box h2'));
+        self::assertSame('Přihlas se přes KissJ', self::text('.login-box h2'));
         self::assertTrue(self::displayed('[data-toast]'), 'the logout toast');
         self::assertStringContainsString('Odhlášeno', self::text('[data-toast]'));
     }

@@ -300,7 +300,7 @@ final class ProgramsTest extends AppTestCase
     {
         $html = (string) $this->request($this->createApp(), 'GET', '/programy')->getBody();
 
-        self::assertStringContainsString('Přihlas se údaji ze své registrace', $html);
+        self::assertStringContainsString('Přihlas se a vybírej si programy', $html);
         foreach (['Přihlaste', 'uvidíte', 'nemáte', 'Váš program', 'zkuste'] as $vy) {
             self::assertStringNotContainsString($vy, $html);
         }
@@ -463,7 +463,7 @@ final class ProgramsTest extends AppTestCase
         $app = $this->createApp('obrok19', [ProgramProviderInterface::class => new ThrowingProgramProvider(programsException: $down)]);
         $html = (string) $this->request($app, 'GET', '/programy')->getBody();
         self::assertStringContainsString('Programy se nepodařilo načíst', $html);
-        self::assertStringNotContainsString('Program zatím není k dispozici.', $html);
+        self::assertStringNotContainsString('Program tu zatím není. Objeví se, jakmile ho organizátoři zveřejní.', $html);
     }
 
     /**

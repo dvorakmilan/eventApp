@@ -34,11 +34,11 @@
 				<button type="submit" class="btn is-quiet">Začít znovu</button>
 			</form>
 		{% else %}
-			<h2>Nejsi přihlášen</h2>
+			<h2>Přihlas se přes KissJ</h2>
 			{% if outcome %}
 				<p class="notice">{{ outcome }}</p>
 			{% endif %}
-			<p>Obsah můžeš jen prohlížet. Pro výběr programů a další akce je třeba být registrovaným účastníkem této akce a přihlásit se:</p>
+			<p>Prohlížet můžeš i bez přihlášení. Po přihlášení si vybereš programy a uvidíš ty svoje.</p>
 			{# a sheet's login link brings ?program=<id>: the approval returns to that sheet #}
 			<form method="post" action="{{ url_for('pairing-start') }}" class="stacked-form" data-write>
 				{% if returnProgram %}<input type="hidden" name="program" value="{{ returnProgram }}">{% endif %}

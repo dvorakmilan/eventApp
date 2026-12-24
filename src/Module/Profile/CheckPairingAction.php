@@ -18,7 +18,7 @@ use Slim\Routing\RouteContext;
  * POST /profil/kontrola, `Zkontrolovat přihlášení`: the pairing wait without JavaScript.
  * The same check as the script's poll (`PairingCheck`). An approval redirects to its
  * landing (`next`: the sheet the reader started from, Moje, Přehled, or Profil on an event
- * without Program), which shows the `Jsi přihlášen` toast. Anything else goes back to
+ * without Program), which shows the `Přihlášení se povedlo` toast. Anything else goes back to
  * Profil, which shows the expired line or, still waiting, the code with
  * `PairingState::NOT_YET` for a minute (`PairingState::checked()`).
  * `SameOrigin` first (else a 403 page), as the start: a cross-site form must not collect

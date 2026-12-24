@@ -231,7 +231,7 @@ final class HomepageTest extends AppTestCase
         $html = (string) $this->request($this->fixture($slug), 'GET', '/')->getBody();
         $name = \App\EventConfig::load(dirname(__DIR__) . '/fixtures/events', $slug)->shortName ?? \App\EventConfig::load(dirname(__DIR__) . '/fixtures/events', $slug)->name;
 
-        self::assertStringContainsString(self::PAIR_CARD . '<h2>Už jsi registrovaný na ' . htmlspecialchars($name) . '?</h2><p>Přihlas se údaji ze své registrace, ať nepřijdeš o notifikace, výběr programů a upozornění v průběhu akce!</p><a class="btn" href="/' . $slug . '/profil">Přihlásit se</a></section>', $html);
+        self::assertStringContainsString(self::PAIR_CARD . '<h2>Máš registraci v KissJ?</h2><p>Přihlas se a vybírej si programy přímo v aplikaci.</p><a class="btn" href="/' . $slug . '/profil">Přihlásit se</a></section>', $html);
         // under the logo
         self::assertGreaterThan(strpos($html, 'mainLogo'), strpos($html, self::PAIR_CARD));
     }
@@ -253,8 +253,8 @@ final class HomepageTest extends AppTestCase
         $name = $config->shortName ?? $config->name;
 
         self::assertStringContainsString('<section class="install-card" aria-label="Instalace" data-install-card data-key="install-card" data-morph-keep="hidden" hidden>', $html);
-        self::assertStringContainsString('<h2>Ulož si ' . htmlspecialchars($name) . ' na plochu</h2>', $html);
-        self::assertStringContainsString('<button type="button" class="btn is-quiet install-btn">Uložit jako aplikaci</button>', $html);
+        self::assertStringContainsString('<h2>Přidej si aplikaci na plochu</h2>', $html);
+        self::assertStringContainsString('<button type="button" class="btn is-quiet install-btn">Přidat na plochu</button>', $html);
         self::assertStringNotContainsString('Aktivuj si notifikace', $html);
         // the notifications have a card of their own, right after the install card
         self::assertStringNotContainsString('Zapni si upozornění', $html);
@@ -448,7 +448,7 @@ final class HomepageTest extends AppTestCase
         self::assertStringContainsString('Propojení s KissJ už neplatí, přihlas se znovu.', $fragment);
         $profile = (string) $this->request($app, 'GET', '/profil')->getBody();
         self::assertStringContainsString('Propojení s KissJ už neplatí, přihlas se znovu.', $profile);
-        self::assertStringContainsString('Nejsi přihlášen', $profile);
+        self::assertStringContainsString('Přihlas se přes KissJ', $profile);
 
         // a new pairing start is the reader acting on it: the line goes
         $this->request($app, 'POST', '/profil/propojit');

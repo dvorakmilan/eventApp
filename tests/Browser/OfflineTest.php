@@ -325,7 +325,7 @@ final class OfflineTest extends BrowserTestCase
         // the landing replaced the entry the write was sent from
         self::assertSame($n, self::script('return history.length;'));
         self::assertSame('/korbo26/profil', self::script('return location.pathname;'));
-        self::assertStringContainsString('Nejsi přihlášen', (string) self::script('return document.querySelector(\'[data-screen="/korbo26/profil"]\').textContent;'));
+        self::assertStringContainsString('Přihlas se přes KissJ', (string) self::script('return document.querySelector(\'[data-screen="/korbo26/profil"]\').textContent;'));
 
         // the close button takes it away
         self::tap('[data-toast-close]');

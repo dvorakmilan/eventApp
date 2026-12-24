@@ -1126,3 +1126,8 @@
 .pl-meta {
 	color: var(--role-muted, inherit);
 }
+
+/* the way on from an empty Moje, close under its sentence */
+.empty + .empty-action {
+	margin-top: -16px;
+}

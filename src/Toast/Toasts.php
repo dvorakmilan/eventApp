@@ -68,7 +68,7 @@ final class Toasts
     private const int SECONDS = 60;
 
     /** The title on the first full document after the approval (the landing). */
-    private const string LOGGED_IN = 'Jsi přihlášen';
+    private const string LOGGED_IN = 'Přihlášení se povedlo';
 
     /** The title and line on the first full Profil after a logout. */
     private const string LOGGED_OUT = 'Odhlášeno';

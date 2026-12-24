@@ -1115,7 +1115,7 @@ final class ThemingTest extends AppTestCase
     {
         $html = (string) $this->request($this->createApp('obrok27'), 'GET', '/profil')->getBody();
 
-        self::assertStringContainsString('Nejsi přihlášen', $html);
+        self::assertStringContainsString('Přihlas se přes KissJ', $html);
         self::assertMatchesRegularExpression('#<fieldset class="mode-control" data-mode-control>\s*<legend>Vzhled</legend>#u', $html);
         self::assertGreaterThan(strpos($html, 'data-install-card'), strpos($html, 'data-mode-control'));
     }
