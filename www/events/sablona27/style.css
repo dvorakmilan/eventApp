@@ -25,9 +25,20 @@ div.news {
 	border-top: none;
 }
 
-/* Harmonogram: the stage column ends with the last stage, so a short day is no tall blue slab */
-.tl-fill .tl-stage {
-	background-color: transparent;
+/* Harmonogram stands on the page's own ground like the other two views, and its cards have
+   the cards' fill. No vertical lines: a card's left edge and the ruler's label under the
+   same hour say the time. The cards' outline is softer than the grid's hairline. */
+.tl-lines,
+.tl-tick::before {
+	display: none;
+}
+
+.tl-tick {
+	bottom: 14px;
+}
+
+.tl-card:not(.is-registered) {
+	border-color: color-mix(in srgb, var(--role-hairline, currentColor) 40%, transparent);
 }
 
 /* Domů opens with a small mark, so what awaits the reader starts high on the screen */
