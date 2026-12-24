@@ -56,7 +56,7 @@
    the same value, so that event is unchanged and stays faithful to Figma; on
    obrok19 it turns a flat green wash into the neutral grid the design draws,
    and leaves --color-primary free to be the one colour on the screen, marking
-   the programmes you are registered for. "Not registered" stays opacity.
+   the programmes you are registered for. Nothing else on it is faded.
    --------------------------------------------------------------------------- */
 
 .screen[data-tab="programs"] {
@@ -557,15 +557,6 @@
 	font-weight: 700;
 }
 
-/* logged in, everything you are not registered for steps back — opacity, never a colour;
-   Přehled's rows the same way, and only there. Stepping back is not fading out: 0.75 keeps
-   body ink at AA on its ground in every shipped set (obrok19's light grey ink is the
-   tightest, 4.6:1 composited; ThemingTest measures it), where 0.45 left it at 2.3:1. */
-.tl-card.is-dimmed,
-.pl-item.is-dimmed {
-	opacity: 0.75;
-}
-
 .tl-card:focus-visible {
 	outline-offset: -3px;
 	box-shadow: inset 0 0 0 5px var(--ground);
@@ -683,7 +674,7 @@
    — the same pair as the timeline's label, AA by construction (ThemingTest) — and
    neither is ink of --now on the ground: --now is the action FILL, which as text on
    a pale ground falls to 2.8:1. The running chip hangs off the card itself, top
-   right, so it is outside .pl-time's 0.75 opacity; the name beside it leaves room. */
+   right; the name beside it leaves room. */
 .pl-item[data-now] {
 	position: relative;
 }
@@ -1085,11 +1076,10 @@
 	overflow-wrap: anywhere;
 }
 
-/* the section's description under the chip: muted, its line breaks kept */
+/* the section's description under the chip, its line breaks kept */
 .sheet-section-description {
 	margin: 4px 0 0;
 	font-size: var(--fs-sm);
-	opacity: 0.75;
 	white-space: pre-line;
 }
 
@@ -1206,10 +1196,4 @@
 .pl-until,
 .pl-meta {
 	color: var(--role-muted, inherit);
-}
-
-/* a row that steps back is dimmed once, by its opacity: the muted ink on top of it fell to
-   4.1:1 on sablona27's pale ground */
-.pl-item.is-dimmed :is(.pl-until, .pl-meta) {
-	color: inherit;
 }

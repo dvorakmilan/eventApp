@@ -117,7 +117,7 @@ final class NowLineTest extends BrowserTestCase
         self::assertSame('day-20260919', self::script('return document.querySelector(\'.pl-item[data-now="next"]\').closest(".pl-day").dataset.key;'));
         self::assertSame('50', self::script('return document.querySelector(\'.pl-item[data-now="next"]\').dataset.key;'));
         self::assertSame(['45'], self::script('return Array.from(document.querySelectorAll(\'.pl-item[data-now="running"]\')).map(function (i) { return i.dataset.key; });'));
-        // "probíhá" is a chip on the card, not ink inside .pl-time's fade
+        // "probíhá" is a chip on the card, not ink inside .pl-time
         $chip = self::script(<<<'JS'
             var item = document.querySelector('.pl-item[data-now="running"]');
             var after = getComputedStyle(item, '::after');

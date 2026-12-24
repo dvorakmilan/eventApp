@@ -128,7 +128,6 @@
 .inbox-optional {
 	font-size: var(--fs-sm);
 	font-weight: 400;
-	opacity: 0.8;
 }
 
 .inbox-form textarea {

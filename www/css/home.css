@@ -202,10 +202,6 @@ article.link-card .btn {
 	font-weight: 400;
 }
 
-.next-section {
-	opacity: 0.8;
-}
-
 .link-card,
 .link-card:visited {
 	display: flex;
@@ -250,13 +246,11 @@ article.link-card .btn {
 	display: block;
 	font-size: var(--fs-sm);
 	font-weight: 400;
-	opacity: 0.8;
 }
 
 .link-card-out {
 	flex: 0 0 auto;
 	font-size: var(--fs-sm);
-	opacity: 0.7;
 }
 
 /* --- screens ------------------------------------------------------------- */
@@ -344,13 +338,8 @@ img.mainLogo {
 	margin: 4px 0;
 }
 
-/* The one line of text in the app that is a link and nothing else, so the ink being
-   faded here is --action-link rather than body copy. At 0.75 obrok27's purple came
-   out at 4.24:1 on the pale ground — the line still reads as a credit at 0.8, and
-   the worst pairing in either event is then 4.68:1. */
 .credit {
 	font-size: var(--fs-xs);
-	opacity: 0.8;
 }
 
 /* dates and other secondary facts step back where the event gives them an ink of their own */

@@ -876,51 +876,33 @@ final class ThemingTest extends AppTestCase
             self::assertStringContainsString('background-color: var(--now)', $rules, $chip);
             self::assertStringContainsString('color: var(--on-action)', $rules, $chip);
         }
-        // the running label hangs off the card, outside .pl-time's opacity
+        // the running label hangs off the card, not off .pl-time
         self::assertStringNotContainsString('.pl-time::after', $css);
         self::assertDoesNotMatchRegularExpression('/(?<![-\w])color:\s*var\(--now\)/', $css);
     }
 
-    /**
-     * A dimmed programme steps back but stays readable: Přehled's row is on-ground ink on
-     * the ground, and the timeline's card is its own ink on its own fill over the grid,
-     * both seen through the dimming's opacity. Composited the way the browser blends a
-     * group, each owes AA in every set; at 0.45 obrok19's light row was 2.3:1.
-     */
-    public function testADimmedProgrammeKeepsItsInkAtAA(): void
+    /** No text is faded: only disabled or waiting controls, lines, dots, photos on their way and the sheet's scrim may be. */
+    public function testNoTextIsFaded(): void
     {
-        $css = $this->css();
-        $opacities = [];
-        foreach (['.pl-item.is-dimmed', '.tl-card.is-dimmed'] as $selector) {
-            self::assertSame(1, preg_match('/opacity:\s*([0-9.]+)/', self::declarationsFor($css, $selector), $m), $selector);
-            $opacities[$selector] = (float) $m[1];
-        }
-
-        $checked = 0;
-        foreach (glob($this->eventsDir() . '/*/config.php') ?: [] as $path) {
-            $slug = basename(dirname($path));
-            foreach (\App\EventConfig::load($this->eventsDir(), $slug)->roles->toArray() as $mode => $set) {
-                $alpha = $opacities['.pl-item.is-dimmed'];
-                $checked++;
-                self::assertGreaterThanOrEqual(
-                    4.5,
-                    self::contrast(self::blend($set['on-ground'], $set['ground'], $alpha), $set['ground']),
-                    sprintf('%s/%s: a dimmed Přehled row at %s', $slug, $mode, $alpha),
-                );
-                if (isset($set['grid'], $set['grid-structure'], $set['on-grid-structure'])) {
-                    $alpha = $opacities['.tl-card.is-dimmed'];
-                    self::assertGreaterThanOrEqual(
-                        4.5,
-                        self::contrast(
-                            self::blend($set['on-grid-structure'], $set['grid'], $alpha),
-                            self::blend($set['grid-structure'], $set['grid'], $alpha),
-                        ),
-                        sprintf('%s/%s: a dimmed timeline card at %s', $slug, $mode, $alpha),
-                    );
-                }
-            }
-        }
-        self::assertSame(11, $checked, 'six events, eleven role sets');
+        $css = (string) preg_replace('#/\*.*?\*/#s', '', $this->css());
+        $css = (string) preg_replace('/@keyframes[^{]+\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/', '', $css);
+        preg_match_all('/([^{}]+)\{[^{}]*(?<![-\w])opacity:\s*0(?:\.\d+)?\s*[;}]/', $css, $rules);
+        $faded = array_values(array_unique(array_map(trim(...), $rules[1])));
+        sort($faded);
+        $allowed = [
+            '.btn[aria-busy="true"]',
+            '.gallery-dot',
+            '.mode-control input',
+            '.pager-zoom-btn[disabled]',
+            '.plan-zoom-btn[disabled]',
+            '.sheet-backdrop',
+            '.sheet.is-open .sheet-backdrop',
+            '.tl-lines',
+            ':root.js [data-photo]:not(.is-loaded)',
+            ':root:not(.js) .sheet:has(.sheet-body:target) .sheet-backdrop',
+        ];
+        sort($allowed);
+        self::assertSame($allowed, $faded);
     }
 
     /** The wash under what the reader is enrolled in keeps the row's inks at AA in every set, named or mixed. */

@@ -101,7 +101,6 @@ div.news {
 	position: relative;
 	isolation: isolate;
 	color: var(--role-muted, var(--on-structure));
-	opacity: 1;
 }
 
 .tab.is-active, .tab.is-active:visited {
@@ -137,7 +136,6 @@ div.news {
 
 .tabs-tab, .tabs-tab:visited {
 	color: var(--role-muted, var(--on-structure));
-	opacity: 1;
 }
 
 .tabs-tab[aria-selected="true"], .tabs-tab[aria-selected="true"]:visited {
