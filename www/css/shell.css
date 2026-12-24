@@ -376,33 +376,46 @@ main > .screen[hidden] {
 	text-overflow: ellipsis;
 }
 
-/* The one place in the shell that carries `state`: which screen you are on. A pill in the
-   event's colour behind the glyph alone, with the label under it in the bar's own ink and
-   bold: a fill is the only shape a bright accent survives in light mode, and a small one
-   does the job of a whole-tab block, so the bar does not fuse with the view switcher
-   docked on it. The glyph takes the fill's own ink (one colour, one role, one ink); the
-   label never sits on the fill, so it needs none of it. */
+/* The one place in the shell that carries `state`: which screen you are on. One pill in the
+   event's colour behind the glyph and its label together, both in the fill's own ink (one
+   colour, one role, one ink). It is a layer inside the tab, so the whole column stays the
+   target; its corners are capped, or a full round would cut into the label's ends. */
+.tab {
+	position: relative;
+	isolation: isolate;
+}
+
 .tab.is-active,
 .tab.is-active:visited {
 	opacity: 1;
+	color: var(--on-state);
 	font-weight: 700;
 }
 
-.tab.is-active i,
-.tab.is-active .tab-logo,
-.tab.is-active .tab-avatar {
+.tab.is-active::before {
+	content: "";
+	position: absolute;
+	inset: 4px 1px;
+	z-index: -1;
+	border-radius: min(var(--radius-pill), 18px);
 	background-color: var(--state);
-	color: var(--on-state);
-	border-radius: var(--radius-pill);
 }
 
-/* every glyph stands in the same box, chosen or not, so nothing moves on a switch */
+/* a fifth of the narrowest phones is as wide as "Informace" in bold, which would touch the
+   pill's edges: the fill says it alone there */
+@media (max-width: 359px) {
+	.tab.is-active,
+	.tab.is-active:visited {
+		font-weight: 400;
+	}
+}
+
+/* every glyph stands in a box of the same height, chosen or not, so nothing moves on a switch */
 .tab i,
 .tab .tab-logo,
 .tab .tab-avatar {
 	box-sizing: border-box;
-	width: 52px;
-	height: 28px;
+	height: 24px;
 }
 
 .tab i {
@@ -412,21 +425,14 @@ main > .screen[hidden] {
 }
 
 .tab .tab-logo {
-	/* a wide drawing keeps its size; a narrow one stands in the middle of the same box */
 	width: auto;
-	min-width: 52px;
 	max-width: 100%;
-	padding: 4px 8px;
+	padding: 2px 0;
 	object-fit: contain;
 }
 
-/* the ring round the initials gives way to the pill; off the pill it is a ring again */
-.tab:not(.is-active) .tab-avatar {
-	width: 28px;
-}
-
-.tab.is-active .tab-avatar {
-	border-color: transparent;
+.tab .tab-avatar {
+	width: 24px;
 }
 
 /* A glyph takes the active tab's ink; a LOGO cannot, and a drawing in the event's

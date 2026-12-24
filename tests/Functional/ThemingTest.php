@@ -448,8 +448,8 @@ final class ThemingTest extends AppTestCase
     }
 
     /**
-     * The active tab is a filled chip in the event's colour with the glyph on top of
-     * it, in both modes — the only shape an identity colour survives in light mode,
+     * The active tab is a filled chip in the event's colour with the glyph and the
+     * label on top of it, in both modes — the only shape an identity colour survives in light mode,
      * where a bright accent is far under 3:1 as ink on white. So the chip's ink owes AA on
      * the chip in every event that declares one.
      *
@@ -462,7 +462,8 @@ final class ThemingTest extends AppTestCase
     public function testTheActiveTabChipCarriesItsGlyphAtAA(): void
     {
         $css = CoreStylesheet::read();
-        $chip = self::declarationsFor($css, '.tab.is-active i');
+        $chip = self::declarationsFor($css, '.tab.is-active::before');
+        $tab = self::declarationsFor($css, '.tab.is-active');
 
         self::assertNotSame('', $chip, 'the active tab has no rule of its own');
         self::assertMatchesRegularExpression(
@@ -472,7 +473,7 @@ final class ThemingTest extends AppTestCase
         );
         self::assertMatchesRegularExpression(
             '/(?<![-a-z])color:\s*var\(--on-state[,)]/',
-            $chip,
+            $tab,
             'the active tab carries the chip fill but not the ink that owes AA on it',
         );
 

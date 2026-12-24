@@ -143,10 +143,8 @@ textarea,
 	font-weight: inherit;
 }
 
-.tab.is-active i,
-.tab.is-active .tab-avatar {
-	background-color: transparent;
-	color: inherit;
+.tab.is-active::before {
+	content: none;
 }
 
 /* --- view switcher: docked one step lower, so it meets the tab bar with nothing between them ---
