@@ -398,7 +398,7 @@
 	top: 3px;
 	left: 4px;
 	padding: 1px 4px;
-	border-radius: var(--radius-card);
+	border-radius: min(var(--radius-card), 4px);
 	background-color: var(--now);
 	color: var(--on-action);
 	/* px on purpose: grid instrument, see --fs-* in :root */
@@ -412,7 +412,8 @@
 	display: flex;
 	flex: 0 0 auto;
 	align-items: stretch;
-	border-bottom: 1px solid var(--edge);
+	/* a row's line is a guide, not an outline: the cards' own hairline has to win */
+	border-bottom: 1px solid color-mix(in srgb, var(--edge) 45%, transparent);
 }
 
 /* the stage names stay put while the hours scroll under them */
@@ -486,7 +487,8 @@
 	/* a hairline in the grid's line colour, so the card edge stays crisp where the
 	   ink and the ground are closest — obrok19's pair is 3.1:1 */
 	border: 1px solid var(--hairline);
-	border-radius: var(--radius-card);
+	/* a 36px card with a content block's rounding would be a pill */
+	border-radius: min(var(--radius-card), 8px);
 	background-color: var(--structure);
 	color: var(--on-structure);
 	font-family: inherit;

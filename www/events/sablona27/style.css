@@ -25,6 +25,11 @@ div.news {
 	border-top: none;
 }
 
+/* Harmonogram: the stage column ends with the last stage, so a short day is no tall blue slab */
+.tl-fill .tl-stage {
+	background-color: transparent;
+}
+
 /* Domů opens with a small mark, so the countdown is the first thing read */
 .screen[data-tab="homepage"] {
 	justify-content: flex-start;
