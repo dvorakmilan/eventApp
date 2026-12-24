@@ -573,8 +573,8 @@
 	text-transform: uppercase;
 }
 
-/* A start-time column, then the name, "do HH:MM · place" and the tag in the second.
-   Every line but the time is placed in the second column; each takes the next row. */
+/* A start-time column, then the name and "type · place" in the second. A registered row
+   has a third column for its tag, in the top right corner. */
 .pl-item {
 	display: grid;
 	grid-template-columns: 4em minmax(0, 1fr);
@@ -598,6 +598,7 @@
 	/* a shadow, not a layer: both pseudo-elements belong to the now marks in Moje */
 	box-shadow: inset 4px 0 0 var(--emphasis);
 	background-color: color-mix(in srgb, var(--state) 10%, transparent);
+	grid-template-columns: 4em minmax(0, 1fr) auto;
 }
 
 .pl-item > * {
@@ -609,6 +610,25 @@
 	grid-row: 1 / span 4;
 }
 
+.pl-item > .pl-name {
+	grid-row: 1;
+}
+
+.pl-item > .pl-meta {
+	grid-row: 2;
+}
+
+/* only the name stops at the tag */
+.pl-item.is-registered:not(.has-thumb) > .pl-meta {
+	grid-column: 2 / -1;
+}
+
+.pl-item > .pl-tag {
+	grid-column: 3;
+	grid-row: 1;
+	justify-self: end;
+}
+
 /* A programme with photos shows the first one's thumbnail in a third column, top right,
    so the time and the name stay in the first two exactly as in every other row. The frame
    is `tonal` with the event's logo in it (_photo_mark.twig), which the thumbnail covers once
@@ -617,6 +637,11 @@
    gallery.js marks it is-loaded (the `[data-photo]` rule by the gallery's, below). */
 .pl-item.has-thumb {
 	grid-template-columns: 4em minmax(0, 1fr) 56px;
+}
+
+/* under the tag in the corner; the tag is wider than the frame, so the column is its */
+.pl-item.is-registered.has-thumb {
+	grid-template-columns: 4em minmax(0, 1fr) auto;
 }
 
 .pl-item > .pl-thumb-frame {
@@ -633,6 +658,12 @@
 	background-color: var(--tonal);
 }
 
+.pl-item.is-registered > .pl-thumb-frame {
+	justify-self: end;
+	/* the tag's line and a gap: a row of its own would start under a long name */
+	margin-top: calc(1.6 * var(--fs-xs) + 8px);
+}
+
 .pl-thumb {
 	position: absolute;
 	inset: 0;
@@ -646,19 +677,14 @@
    above it with a "teď" chip. Both chips are small fills of --now under on-action ink
    — the same pair as the timeline's label, AA by construction (ThemingTest) — and
    neither is ink of --now on the ground: --now is the action FILL, which as text on
-   a pale ground falls to 2.8:1. The running chip hangs off the card itself, top
-   right; the name beside it leaves room. */
+   a pale ground falls to 2.8:1. The running chip is a line of the row's own,
+   under the type and the place: the top right corner is the tag's and the photo's. */
 .pl-item[data-now] {
 	position: relative;
 }
 
-.pl-item[data-now="running"] .pl-name {
-	padding-right: 5.5em;
-}
-
 .pl-item[data-now="running"]::after,
 .pl-item[data-now="next"]::before {
-	position: absolute;
 	padding: 0 6px;
 	border-radius: var(--radius-card);
 	background-color: var(--now);
@@ -670,14 +696,9 @@
 
 .pl-item[data-now="running"]::after {
 	content: "probíhá";
-	top: 12px;
-	right: var(--gutter);
-}
-
-/* the chip and a thumbnail both sit at the row's top right: the chip moves to the
-   frame's left, past the row's padding, the frame and the column gap */
-.pl-item.has-thumb[data-now="running"]::after {
-	right: calc(var(--gutter) + 56px + 10px);
+	grid-column: 2;
+	grid-row: 3;
+	justify-self: start;
 }
 
 .pl-item[data-now="next"] {
@@ -686,6 +707,7 @@
 
 .pl-item[data-now="next"]::before {
 	content: "teď";
+	position: absolute;
 	top: -0.7em;
 	left: var(--gutter);
 }
@@ -744,9 +766,6 @@
    the ground's hairline round it — obrok27's light state is 1.01:1 on its pale ground,
    and the pill had no edge at all there */
 .pl-tag {
-	/* on the line of the type and the place */
-	display: inline-block;
-	margin-left: 4px;
 	padding: 0 8px;
 	border: var(--edge-width) solid var(--edge);
 	border-radius: var(--radius-pill);

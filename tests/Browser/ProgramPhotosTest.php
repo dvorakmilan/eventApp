@@ -207,8 +207,8 @@ final class ProgramPhotosTest extends BrowserTestCase
 
     /**
      * Review Focus 3: Speed dating (programme 5) running on the reader's own list. The
-     * `probíhá` chip and the thumbnail both sit at the row's top right, so the chip moves
-     * left of the frame.
+     * tag takes the row's top right corner, the thumbnail stands under it, and the `probíhá`
+     * chip is a line of its own in the name's column, clear of both.
      */
     public function testTheRunningChipClearsTheThumbnail(): void
     {
@@ -221,20 +221,29 @@ final class ProgramPhotosTest extends BrowserTestCase
         $geometry = self::script(<<<'JS'
             const row = document.querySelector(arguments[0]);
             const frame = row.querySelector('.pl-thumb-frame').getBoundingClientRect();
+            const tag = row.querySelector('.pl-tag').getBoundingClientRect();
+            const after = getComputedStyle(row, '::after');
             return {
-                right: parseFloat(getComputedStyle(row, '::after').right),
-                content: getComputedStyle(row, '::after').content,
-                rowRight: row.getBoundingClientRect().right,
-                frameLeft: frame.left,
+                content: after.content,
+                position: after.position,
+                column: after.gridColumnStart,
+                line: after.gridRowStart,
+                corner: row.getBoundingClientRect().right - parseFloat(getComputedStyle(row).paddingRight) - tag.right,
+                tagTop: tag.top - row.getBoundingClientRect().top,
+                gap: frame.top - tag.bottom,
+                nameGap: tag.left - row.querySelector('.pl-name').getBoundingClientRect().right,
                 frameWidth: frame.width,
             };
             JS, [$row]);
         self::assertIsArray($geometry);
 
         self::assertSame('"probíhá"', $geometry['content']);
-        self::assertGreaterThanOrEqual($geometry['frameWidth'] + 10, $geometry['right']);
-        // the chip's right edge is left of the frame's left edge
-        self::assertLessThanOrEqual($geometry['frameLeft'], $geometry['rowRight'] - $geometry['right']);
+        self::assertSame(['static', '2', '3'], [$geometry['position'], $geometry['column'], $geometry['line']]);
+        self::assertEqualsWithDelta(0, $geometry['corner'], 0.5, 'the tag ends at the row\'s right edge');
+        self::assertLessThan(20, $geometry['tagTop'], 'and stands at its top');
+        self::assertGreaterThan(0, $geometry['gap'], 'the thumbnail is under the tag');
+        self::assertGreaterThan(0, $geometry['nameGap'], 'the name ends before the tag');
+        self::assertEqualsWithDelta(56, $geometry['frameWidth'], 0.5);
     }
 
     /**

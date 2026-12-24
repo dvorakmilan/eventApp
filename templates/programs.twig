@@ -25,7 +25,8 @@
 					<p class="pl-time">{{ item.time }} <span class="pl-until">{{ item.until }}</span></p>
 					<h3 class="pl-name"><a class="pl-open" href="{{ pageAddress }}#section-{{ item.sectionId }}-program-{{ item.id }}" data-pg-open="{{ item.id }}">{{ item.name }}</a></h3>
 					{% set meta = [item.section, item.location]|filter(part => part) %}
-					{% if meta or item.registered %}<p class="pl-meta">{{ meta|join(' · ') }}{% if item.registered %} <span class="pl-tag">Zapsáno</span>{% endif %}</p>{% endif %}
+					{% if meta %}<p class="pl-meta">{{ meta|join(' · ') }}</p>{% endif %}
+					{% if item.registered %}<span class="pl-tag">Zapsáno</span>{% endif %}
 					{# The first photo's thumbnail, in a third column beside the name, over the event's
 					   placeholder (_photo_mark.twig); a row without photos has no frame. Decorative:
 					   the sheet carries the photos. The frame is keyed for the morph, and the thumb's
