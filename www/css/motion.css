@@ -35,6 +35,11 @@
 		animation: btn-busy-spin 0.8s linear infinite;
 	}
 
+	/* and the one beside Profil's waiting line, at an unhurried pace: the wait is the reader's */
+	.pairing-status::before {
+		animation: btn-busy-spin 1.6s linear infinite;
+	}
+
 	@keyframes btn-busy-spin {
 		to {
 			transform: rotate(360deg);

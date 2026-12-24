@@ -38,7 +38,13 @@
 			{% if outcome %}
 				<p class="notice">{{ outcome }}</p>
 			{% endif %}
-			<p>Obsah můžeš jen prohlížet. Pro výběr programů a další akce je třeba být registrovaným účastníkem této akce a přihlásit se:</p>
+			<p>Program, místa a informace si prohlédneš i tak. Po přihlášení se můžeš zapisovat na programy a uvidíš tu svůj program.</p>
+			{# what the pairing asks of the reader, said before the tap that starts it #}
+			<ol class="pairing-steps">
+				<li>Klepni na tlačítko a dostaneš kód.</li>
+				<li>Otevři KissJ, kde máš registraci, a kód potvrď.</li>
+				<li>Vrať se sem a je hotovo.</li>
+			</ol>
 			{# a sheet's login link brings ?program=<id>: the approval returns to that sheet #}
 			<form method="post" action="{{ url_for('pairing-start') }}" class="stacked-form" data-write>
 				{% if returnProgram %}<input type="hidden" name="program" value="{{ returnProgram }}">{% endif %}
@@ -52,6 +58,7 @@
 		{# Logged in or not: the look is the browser's, not the participant's. The choice
 		   lives in localStorage, so nothing is checked here: www/js/profile/mode.js checks the stored
 		   one, or "system". #}
+		<h2 class="mode-title" id="mode-title" data-mode-title>Vzhled</h2>
 		<fieldset class="mode-control" data-mode-control>
 			<legend>Vzhled</legend>
 			<label><input type="radio" name="mode" value="light"> Světlý</label>

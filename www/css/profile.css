@@ -3,11 +3,53 @@
 
 /* --- Profil ---------------------------------------------------------------- */
 
+/* Everything on the screen keeps one left edge: the reader, the way in, the settings. */
+div.login-box {
+	margin: 0 var(--gutter) 16px;
+	text-align: left;
+}
+
+.login-box > h2 {
+	margin: 0 0 8px;
+	text-align: left;
+}
+
+.login-box > p,
+.login-box .btn {
+	margin-left: 0;
+	margin-right: 0;
+}
+
+.login-box .btn {
+	max-width: 100%;
+	align-self: flex-start;
+}
+
+/* signed out, and while the code waits, the way in is the screen's one tinted box, as
+   Domů's login card is */
+.login-box.is-signed-out {
+	padding: 16px var(--box-pad);
+	border-radius: var(--radius);
+	background-color: var(--tonal);
+	color: var(--on-tonal);
+}
+
+.login-box.is-signed-out > h2 {
+	color: inherit;
+	font-size: var(--fs-lg);
+	text-transform: none;
+}
+
+/* on the tinted box the quiet button's own tint would vanish */
+.login-box.is-signed-out .btn.is-quiet {
+	background-color: var(--surface);
+	color: var(--on-surface);
+}
+
 /* the paired reader: the avatar ring and the name, on one line */
 .profile-who {
 	display: flex;
 	align-items: center;
-	justify-content: center;
 	gap: 12px;
 }
 
@@ -17,14 +59,51 @@
 	font-size: var(--fs-lg);
 }
 
-/* the code the reader types into KissJ: large, spaced, and never broken across lines */
-.pairing-code {
-	margin: 16px 0 8px;
-	font-size: var(--fs-2xl);
+/* the three steps of the pairing, before the button that starts it */
+.pairing-steps {
+	margin: 12px 0;
+	padding-left: 1.4em;
+}
+
+.pairing-steps li + li {
+	margin-top: 4px;
+}
+
+.pairing-steps li::marker {
 	font-weight: 700;
-	letter-spacing: 0.12em;
+}
+
+/* the code the reader types into KissJ: read from this phone and typed into another
+   window, so it is the largest thing on the screen, spaced and never broken across lines */
+.pairing-code {
+	margin: 0 0 8px;
+	font-size: var(--fs-3xl);
+	font-weight: 700;
+	line-height: 1.1;
+	letter-spacing: 0.04em;
 	white-space: nowrap;
 	font-variant-numeric: tabular-nums;
+}
+
+/* still asking KissJ: the ring of a busy button beside the line, turning in motion.css.
+   Without a script nothing asks, so there is no ring */
+p.pairing-status {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 12px 0;
+	text-align: left;
+}
+
+:root.js .pairing-status::before {
+	content: "";
+	flex: 0 0 auto;
+	box-sizing: border-box;
+	width: 1em;
+	height: 1em;
+	border: 2px solid currentColor;
+	border-right-color: transparent;
+	border-radius: 50%;
 }
 
 /* Zkontrolovat přihlášení: the pairing wait without a script; with one the poll checks */
@@ -39,7 +118,6 @@
 /* Notifikace máš zapnuté.: Profil's quiet line in place of the notifications card */
 .push-on {
 	margin: 16px var(--gutter);
-	text-align: center;
 }
 
 /* Světlý / Tmavý / Podle systému as one segmented bar. The radios stay real radios
@@ -57,8 +135,8 @@
 }
 
 .mode-control legend {
-	/* a fieldset's legend sits in its border; the bar names itself to assistive tech
-	   and the three labels say the rest */
+	/* a fieldset's legend sits in its border; the heading over the bar says the same
+	   to the eye, and the legend names the group to assistive tech */
 	position: absolute;
 	width: 1px;
 	height: 1px;
@@ -69,7 +147,8 @@
 
 .mode-control label {
 	position: relative;
-	flex: 1 1 0;
+	/* by its label, so the longest one keeps to one line on a phone */
+	flex: 1 1 auto;
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -102,6 +181,7 @@
 
 /* the choice is stored and applied by a script (www/js/profile/mode.js and the head
    script), so without one the device's own setting decides and there is nothing to offer */
+:root:not(.js) [data-mode-title],
 :root:not(.js) [data-mode-control] {
 	display: none;
 }

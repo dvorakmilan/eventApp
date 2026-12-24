@@ -86,7 +86,7 @@ final class NoJsPairingTest extends NoJsTestCase
 
         self::assertSame('/' . self::SLUG . '/profil', self::path());
         self::assertFalse(self::present('.profile-who'), 'nobody is paired');
-        self::assertSame('NEJSI PŘIHLÁŠEN', self::text('.login-box h2'));
+        self::assertSame('Nejsi přihlášen', self::text('.login-box h2'));
         self::assertTrue(self::displayed('[data-toast]'), 'the logout toast');
         self::assertStringContainsString('Odhlášeno', self::text('[data-toast]'));
     }

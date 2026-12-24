@@ -99,12 +99,13 @@ p {
 .link-card, .link-card:visited,
 .install-card, .push-card,
 .emergency,
+.login-box.is-signed-out,
 div.news {
 	border: none;
 	border-radius: 16px;
 }
 
-:is(.link-card, .install-card, .push-card, .emergency, div.news):not(:focus-visible) {
+:is(.link-card, .install-card, .push-card, .emergency, div.news, .login-box.is-signed-out):not(:focus-visible) {
 	box-shadow: var(--lift);
 }
 

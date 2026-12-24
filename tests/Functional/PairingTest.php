@@ -97,7 +97,7 @@ final class PairingTest extends AppTestCase
         $html = $this->html($this->korbo(), '/profil');
 
         self::assertStringContainsString('<h2>Nejsi přihlášen</h2>', $html);
-        self::assertStringContainsString('Obsah můžeš jen prohlížet. Pro výběr programů a další akce je třeba být registrovaným účastníkem této akce a přihlásit se:', $html);
+        self::assertStringContainsString('<li>Klepni na tlačítko a dostaneš kód.</li>', $html);
         self::assertMatchesRegularExpression('#<form method="post" action="/korbo26/profil/propojit"[^>]*>\s*<button type="submit" class="btn">Přihlásit kódem z KissJ</button>#u', $html);
         self::assertStringContainsString('<title>Profil · ', $html);
     }
