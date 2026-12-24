@@ -51,22 +51,21 @@
 
 	{% if 'handbook' in event.features or links %}
 	<h2>Rychlé odkazy</h2>
-	{# one button per link: a list, so a screen reader announces how many there are #}
+	{# one row per link: a list, so a screen reader announces how many there are #}
 	<ul class="link-list">
 		{% if 'handbook' in event.features %}
 			<li>
-				<a class="btn" href="{{ url_for('handbook-download') }}"><i class="fas fa-book" aria-hidden="true"></i> Handbook (PDF)</a>
+				<a class="link-row" href="{{ url_for('handbook-download') }}"><i class="fas fa-book" aria-hidden="true"></i> <span class="link-text">Handbook (PDF)</span></a>
 			</li>
 		{% endif %}
 		{% for link in links %}
 			{% set external = link.href starts with 'http://' or link.href starts with 'https://' %}
 			<li>
 				{# a link out of the app opens in a new tab, so the app stays where it was #}
-				<a class="btn" href="{{ link.href }}"{% if external %} target="_blank" rel="noopener"{% endif %}>
+				<a class="link-row" href="{{ link.href }}"{% if external %} target="_blank" rel="noopener"{% endif %}>
 					{% if link.icon ?? false %}<i class="{{ link.icon }}" aria-hidden="true"></i>{% endif %}
-					{{ link.label }}{% if link.suffix ?? false %} {{ link.suffix }}{% endif %}
+					<span class="link-text">{{ link.label }}{% if link.suffix ?? false %} {{ link.suffix }}{% endif %}{% if link.note ?? false %}<span class="link-note">{{ link.note }}</span>{% endif %}</span>
 					{% if external %}<i class="link-out fas fa-external-link-alt" aria-hidden="true"></i><span class="sr-only"> (otevře se v nové záložce)</span>{% endif %}
-					{% if link.note ?? false %}<span class="link-note">{{ link.note }}</span>{% endif %}
 				</a>
 			</li>
 		{% endfor %}

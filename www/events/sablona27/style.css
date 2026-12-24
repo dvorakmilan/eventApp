@@ -11,6 +11,7 @@
 /* the content blocks carry no outline: their fill alone sets them apart */
 .link-card, .link-card:visited,
 .install-card, .push-card,
+.link-row, .link-row:visited,
 div.news {
 	border: none;
 }

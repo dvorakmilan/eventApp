@@ -4,8 +4,8 @@
 /* --- the crisis contact (Informace, and the call buttons above the Zprávy form) */
 
 /* Tonal like a notice, because there is no alarm colour yet (that waits for
-   the 2027 palette). Each number carries its own full-width Zavolat button:
-   one tap dials. */
+   the 2027 palette). Each number carries its own Zavolat button, beside it under the
+   thumb: one tap dials. */
 .emergency {
 	margin: 0 var(--gutter) 16px;
 	padding: 16px var(--box-pad);
@@ -35,47 +35,58 @@
 }
 
 .emergency-contact {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: baseline;
-	column-gap: 8px;
-	padding: 8px 0;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: center;
+	column-gap: 16px;
+	padding: 10px 0;
 	overflow-wrap: anywhere;
 }
 
-.emergency-list li + li {
-	border-top: 1px solid currentColor;
+.emergency-contact:last-child {
+	padding-bottom: 0;
 }
 
-.emergency-label {
-	flex: 1 1 auto;
-	font-weight: 700;
+.emergency-list li + li {
+	border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+}
+
+.emergency-label,
+.emergency-number,
+.emergency-note {
+	grid-column: 1;
 }
 
 .emergency-number {
-	font-size: var(--fs-xl);
+	font-size: var(--fs-2xl);
 	font-weight: 700;
+	line-height: 1.2;
 	font-variant-numeric: tabular-nums;
-	white-space: nowrap;
 }
 
 .emergency-note {
-	flex: 1 0 100%;
 	font-size: var(--fs-sm);
 }
 
-/* the button fills its row inside the box rather than the column's gutter */
+/* the button beside all of the contact's lines */
 .emergency-call,
 .emergency-call:visited {
-	order: 2;
-	margin-top: 8px;
+	grid-column: 2;
+	grid-row: 1 / span 3;
+	align-self: center;
 }
 
-/* the button takes a line of its own without stretching across it */
-.emergency-contact::after {
-	content: "";
-	flex-basis: 100%;
-	order: 1;
+/* at 200% zoom of a phone the number needs the whole line */
+@media (max-width: 249px) {
+	.emergency-contact {
+		display: block;
+	}
+
+	.emergency-label,
+	.emergency-number,
+	.emergency-note {
+		display: block;
+	}
 }
 
 .emergency-info {
@@ -83,22 +94,61 @@
 	font-size: var(--fs-sm);
 }
 
-/* --- the quick links (Informace): one button per link ----------------------- */
+/* --- the quick links (Informace): one row per link --------------------------- */
 
+/* Places to go, not things to do: rows the width of the column, so the filled button stays
+   with Zavolat. The icon and the words start on one line down the list. */
 .link-list {
-	/* no side margin: each button keeps the gutter itself */
-	margin: 0;
+	margin: 0 var(--gutter);
 	padding: 0;
 	list-style: none;
-	text-align: center;
 }
 
 .link-list li + li {
-	margin-top: var(--box-gap);
+	margin-top: 4px;
+}
+
+.link-row,
+.link-row:visited {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	min-height: 56px;
+	padding: 10px var(--box-pad);
+	border: var(--edge-width) solid var(--edge);
+	border-radius: var(--radius);
+	background-color: var(--surface);
+	color: var(--on-surface);
+	font-weight: 700;
+	text-align: left;
+	text-decoration: none;
+}
+
+.link-row > i {
+	flex: 0 0 22px;
+	color: var(--action-link);
+	text-align: center;
+}
+
+.link-row > .link-out {
+	font-size: var(--fs-sm);
+}
+
+.link-text {
+	flex: 1 1 auto;
+	min-width: 0;
+	overflow-wrap: anywhere;
 }
 
 .link-note {
 	display: block;
 	font-size: var(--fs-sm);
 	font-weight: 400;
+}
+
+/* nothing sent yet: a line where the first notification will stand, not a hole */
+.info-pane > .empty {
+	margin: 0 var(--gutter);
+	padding: 0;
+	text-align: left;
 }

@@ -86,7 +86,7 @@ final class InfoModuleTest extends AppTestCase
         $html = (string) $this->request($this->app(), 'GET', '/informace')->getBody();
 
         self::assertStringContainsString('<h2>Rychlé odkazy</h2>', $html);
-        self::assertMatchesRegularExpression('#<ul class="link-list">\s*<li>\s*<a class="btn" href="/obrok27/handbook/download"#', $html);
+        self::assertMatchesRegularExpression('#<ul class="link-list">\s*<li>\s*<a class="link-row" href="/obrok27/handbook/download"#', $html);
         // an external link opens in a new tab and carries the outward mark, hidden from the accessibility tree
         self::assertStringContainsString('href="https://obrok.skaut.cz/" target="_blank" rel="noopener"', $html);
         self::assertStringContainsString('obrok.skaut.cz', $html);
