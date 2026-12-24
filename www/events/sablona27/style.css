@@ -41,6 +41,11 @@ div.news {
 	border-color: color-mix(in srgb, var(--role-hairline, currentColor) 40%, transparent);
 }
 
+/* the reader's own programmes wear the registered card's fill in the lists too */
+.pl-item.is-registered {
+	background-color: var(--role-registered-bg, var(--tonal));
+}
+
 /* Domů opens with a small mark, so what awaits the reader starts high on the screen */
 .screen[data-tab="homepage"] {
 	justify-content: flex-start;

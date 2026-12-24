@@ -925,6 +925,30 @@ final class ThemingTest extends AppTestCase
     }
 
     /**
+     * The reader's own rows stand on a wash of the state's colour (sablona27: on the registered
+     * card's fill), and their ink and muted ink owe AA there as on the bare ground.
+     */
+    public function testARegisteredRowKeepsItsInkAtAA(): void
+    {
+        self::assertSame(1, preg_match('/background-color: color-mix\(in srgb, var\(--state\) (\d+)%, transparent\)/', self::declarationsFor($this->css(), '.pl-item.is-registered'), $m));
+        $checked = 0;
+        foreach (glob($this->eventsDir() . '/*/config.php') ?: [] as $path) {
+            $slug = basename(dirname($path));
+            foreach (\App\EventConfig::load($this->eventsDir(), $slug)->roles->toArray() as $mode => $set) {
+                $fill = $slug === 'sablona27' ? $set['registered-bg'] : self::blend($set['state'], $set['ground'], (int) $m[1] / 100);
+                foreach (['on-ground', 'muted'] as $ink) {
+                    if (!isset($set[$ink])) {
+                        continue;
+                    }
+                    $checked++;
+                    self::assertGreaterThanOrEqual(4.5, self::contrast($set[$ink], $fill), sprintf('%s/%s: %s on a registered row %s', $slug, $mode, $ink, $fill));
+                }
+            }
+        }
+        self::assertGreaterThanOrEqual(11, $checked, 'six events, eleven role sets');
+    }
+
+    /**
      * The "Zapsáno" tag is a small state fill on the ground, and obrok27's light state is
      * 1.01:1 on its pale ground: the pill needs the ground's hairline to exist at all.
      */

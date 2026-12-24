@@ -605,19 +605,13 @@
 	border-bottom: none;
 }
 
-/* the reader's own programmes carry a bar down the left edge, so a long Přehled can be
-   scanned for them; the tag still says it in words */
-.view-overview .pl-item.is-registered {
-	position: relative;
-}
-
-.view-overview .pl-item.is-registered::before {
-	content: "";
-	position: absolute;
-	inset: 10px auto 10px 0;
-	width: 4px;
-	border-radius: 0 4px 4px 0;
-	background-color: var(--emphasis);
+/* the reader's own programmes stand on a light wash of the state's colour with a bar down
+   the left edge, in Přehled and Moje alike, as the registered card does in Harmonogram; the
+   tag still says it in words. A wash this thin leaves the row's ink at AA (ThemingTest). */
+.pl-item.is-registered {
+	/* a shadow, not a layer: both pseudo-elements belong to the now marks in Moje */
+	box-shadow: inset 4px 0 0 var(--emphasis);
+	background-color: color-mix(in srgb, var(--state) 10%, transparent);
 }
 
 .pl-item > * {
