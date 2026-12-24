@@ -208,8 +208,28 @@ div.news {
 	background-color: transparent;
 }
 
+/* No vertical rules: an hour's label starts where its programmes do, and the cards' own
+   edges carry the time. The line at the present moment stays. */
+.tl-lines, .tl-tick::before {
+	display: none;
+}
+
+.tl-tick {
+	bottom: 10px;
+	padding-left: 2px;
+}
+
+.tl-stage {
+	padding-left: var(--gutter);
+}
+
+/* the list's box, on the axis */
 .tl-card {
-	border-color: var(--rule);
+	border-color: transparent;
+}
+
+.tl-card:not(:focus-visible) {
+	box-shadow: var(--lift);
 }
 
 .sheet-card {
