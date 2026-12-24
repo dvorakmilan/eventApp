@@ -141,7 +141,7 @@ final class OfflineTest extends BrowserTestCase
         self::stopServer();
         self::$browser->reload();
         self::waitFor('const s = document.querySelector(\'[data-screen="/obrok27/informace"]\'); return s && !s.hidden;');
-        self::waitFor('return !!document.querySelector(".info-contact a.emergency-call[href=\'tel:+420704444015\']");');
+        self::waitFor('return !!document.querySelector("#info-view-info a.emergency-call[href=\'tel:+420704444015\']");');
     }
 
     /**

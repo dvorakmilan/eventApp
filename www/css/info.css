@@ -15,14 +15,6 @@
 	text-align: left;
 }
 
-/* the box's own ink: the page's heading colour is chosen for the ground, not the wash */
-.info-contact h2 {
-	margin: 0 0 4px;
-	font-size: var(--fs-lg);
-	text-transform: none;
-	color: inherit;
-}
-
 /* the pane's sign-in card keeps the same edge as every other box */
 .info-pane > .pair-card {
 	margin-inline: var(--gutter);
