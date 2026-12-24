@@ -137,13 +137,29 @@ div.news {
 
 /* --- Domů ------------------------------------------------------------------ */
 
+/* KissJ's mosaic lies behind the mark and runs out into the ground before the first heading.
+   Its shapes are the brand's colours at a tenth, so one drawing sits on both grounds. */
 .screen[data-tab="homepage"] {
 	justify-content: flex-start;
+	background-color: var(--role-ground, var(--ground));
+	background-image:
+		linear-gradient(to bottom, var(--role-ground, var(--ground)), transparent 24px 80px, var(--role-ground, var(--ground)) 136px),
+		linear-gradient(to right, var(--role-ground, var(--ground)), transparent var(--mosaic-side, 0px) calc(100% - var(--mosaic-side, 0px)), var(--role-ground, var(--ground))),
+		url("mosaic-68d1066c.svg");
+	background-position: top center;
+	background-size: auto, auto, 280px;
+}
+
+/* wider than the column there is ground beside it, so the mosaic runs out sideways too */
+@media (min-width: 481px) {
+	.screen[data-tab="homepage"] {
+		--mosaic-side: 40px;
+	}
 }
 
 .screen[data-tab="homepage"] > img.mainLogo {
 	width: 168px;
-	margin-block: 4px 8px;
+	margin-block: 24px 28px;
 }
 
 /* the programme under way is the screen's one filled card */
