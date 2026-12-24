@@ -967,7 +967,7 @@
 	gap: 8px;
 	margin-bottom: 12px;
 	/* the name wraps before it reaches the cross */
-	padding-right: 40px;
+	padding-right: 44px;
 }
 
 /* the sheet's own heading colour: everywhere else an h2 is --color-darker, but
@@ -1009,7 +1009,9 @@
 .sheet-facts {
 	display: grid;
 	grid-template-columns: auto minmax(0, 1fr);
-	gap: 4px 12px;
+	/* on one baseline: Kde's 44px pin stood lower than its label */
+	align-items: baseline;
+	gap: 4px 16px;
 	margin: 0 0 12px;
 	font-size: var(--fs-md);
 }
@@ -1055,10 +1057,21 @@
 	margin: 0 0 8px;
 }
 
-/* What the reader can do about the programme: one line, one button, or nothing. The
-   buttons take the sheet's width, like its close row under them. */
+/* What the reader can do about the programme: one line, one button, or nothing. It stays
+   at the foot of the sheet while a long description scrolls behind it, so signing up never
+   needs a scroll; the button takes the sheet's width, under the thumb of either hand. */
 .sheet-footer {
-	margin: 16px 0 0;
+	position: sticky;
+	bottom: calc(-16px - env(safe-area-inset-bottom, 0px));
+	/* over the scroll box's own padding, so the text is cut by a full-width band */
+	margin: 16px -18px calc(-16px - env(safe-area-inset-bottom, 0px));
+	padding: 12px 18px calc(16px + env(safe-area-inset-bottom, 0px));
+	background-color: var(--surface);
+	border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+}
+
+.sheet-footer .btn {
+	width: 100%;
 }
 
 .sheet-footer:empty {
@@ -1084,9 +1097,13 @@
 	place-items: center;
 	width: 44px;
 	height: 44px;
-	background-color: var(--surface);
-	color: var(--on-surface);
-	font-size: var(--fs-xl);
+	/* a 36px disc in a 44px target */
+	padding: 4px;
+	border-radius: 50%;
+	background-color: var(--tonal);
+	background-clip: content-box;
+	color: var(--on-tonal);
+	font-size: var(--fs-md);
 	font-weight: 700;
 	text-decoration: none;
 	cursor: pointer;
@@ -1095,7 +1112,7 @@
 /* a link to #zavrit, which closes the :target sheet without JavaScript: a:visited
    outranks .sheet-close, so the ink is said again */
 .sheet-close:visited {
-	color: var(--on-surface);
+	color: var(--on-tonal);
 }
 
 /* inset like .tabs-tab and .tl-card: .sheet-card clips (overflow: hidden) */
