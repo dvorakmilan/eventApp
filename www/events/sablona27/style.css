@@ -30,7 +30,7 @@ div.news {
 	background-color: transparent;
 }
 
-/* Domů opens with a small mark, so the countdown is the first thing read */
+/* Domů opens with a small mark, so what awaits the reader starts high on the screen */
 .screen[data-tab="homepage"] {
 	justify-content: flex-start;
 }

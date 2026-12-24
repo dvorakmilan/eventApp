@@ -77,14 +77,16 @@ final class HomepageTest extends AppTestCase
 
         self::assertStringContainsString('<h2 class="home-kicker">Co tě čeká</h2>', $html);
         self::assertStringContainsString('<article class="link-card"><h3>Přihlašování na programy</h3><p class="card-date">15. 3. 2097 · 18:00</p></article>', $html);
-        self::assertMatchesRegularExpression('#<a class="link-card is-highlight countdown" data-countdown data-start="2098-06-02" href="/window-before/programy"><h3>Potkáme se už za <span data-countdown-days>\d+</span> <span data-countdown-unit>(den|dny|dní)</span></h3><p class="card-date">2\.–5\. 6\. 2098</p></a>#u', $html);
+        self::assertMatchesRegularExpression('#<a class="link-card countdown" data-countdown data-start="2098-06-02" href="/window-before/programy"><h3>Potkáme se už za <span data-countdown-days>\d+</span> <span data-countdown-unit>(den|dny|dní)</span></h3><p class="card-date">2\.–5\. 6\. 2098</p></a>#u', $html);
         self::assertStringNotContainsString('home-date', $html);
         self::assertStringNotContainsString('Starší notifikace', $html);
         self::assertStringNotContainsString('data-next-up', $html);
-        // the countdown opens the screen: before the login card, the window card and the phone's setup
-        self::assertLessThan(strpos($html, self::PAIR_CARD), strpos($html, 'data-countdown'));
-        self::assertLessThan(strpos($html, 'Přihlašování na programy'), strpos($html, 'data-countdown'));
-        self::assertLessThan(strpos($html, 'data-install-card'), strpos($html, 'Přihlašování na programy'));
+        // Co tě čeká opens the screen: the window, the login card, the countdown, then the phone's setup
+        $order = array_map(static fn(string $part): int|false => strpos($html, $part), ['Co tě čeká', 'Přihlašování na programy', self::PAIR_CARD, 'data-countdown', 'data-install-card']);
+        self::assertNotContains(false, $order);
+        $sorted = $order;
+        sort($sorted);
+        self::assertSame($sorted, $order);
     }
 
     public function testWhileTheWindowIsOpenALoggedOutReaderIsToldWhereToLook(): void

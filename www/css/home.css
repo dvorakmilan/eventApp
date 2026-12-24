@@ -51,55 +51,6 @@ article.link-card .btn {
 	display: none;
 }
 
-/* The countdown opens Domů before the start: a lead line, the number, the dates. The number
-   is the one thing on the screen in the largest step, on the wash of .is-highlight; the
-   markup stays one sentence, so a screen reader hears it as one. */
-.link-card.countdown,
-.link-card.countdown:visited {
-	position: relative;
-	padding-block: 18px;
-}
-
-.countdown h3 {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: baseline;
-	column-gap: 8px;
-	font-size: var(--fs-md);
-	font-weight: 400;
-}
-
-/* the line break between the lead and the number */
-.countdown h3::after {
-	content: "";
-	order: 1;
-	flex-basis: 100%;
-}
-
-.countdown h3 > span {
-	order: 2;
-}
-
-.countdown [data-countdown-days],
-.countdown [data-countdown-unit] {
-	font-weight: 700;
-	line-height: 1.15;
-}
-
-.countdown [data-countdown-days] {
-	font-size: var(--fs-3xl);
-	font-variant-numeric: tabular-nums;
-}
-
-.countdown [data-countdown-unit] {
-	font-size: var(--fs-xl);
-}
-
-.link-card.countdown .card-date {
-	font-size: var(--fs-md);
-	color: inherit;
-}
-
 /* a card that is a link says so: a chevron in its own ink, on the right */
 a.link-card::after {
 	content: "";
@@ -109,6 +60,10 @@ a.link-card::after {
 	border-top: 2px solid currentColor;
 	border-right: 2px solid currentColor;
 	transform: rotate(45deg);
+}
+
+a.link-card.countdown {
+	position: relative;
 }
 
 a.link-card.countdown::after {
