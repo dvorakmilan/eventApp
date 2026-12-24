@@ -756,6 +756,53 @@
 	background-color: var(--state);
 }
 
+/* --- Moje: the reader's own way through the event ------------------------- */
+
+/* The programmes follow one another down a line, a mark at each start, instead of standing
+   between rules as in Přehled: here every row is the reader's, and their order is the point. */
+.view-list .pl-item {
+	column-gap: 34px;
+	border-bottom: none;
+	background-image: linear-gradient(var(--tonal), var(--tonal));
+	background-repeat: no-repeat;
+	background-position: calc(4em + 16px) 0;
+	background-size: 2px 100%;
+}
+
+/* the line starts at the day's first mark and ends at its last */
+.view-list .pl-head + .pl-item {
+	background-position-y: 22px;
+}
+
+.view-list .pl-item:last-child {
+	background-size: 2px 22px;
+}
+
+.view-list .pl-head + .pl-item:last-child {
+	background-size: 0 0;
+}
+
+.view-list .pl-time {
+	position: relative;
+}
+
+.view-list .pl-time::before {
+	content: "";
+	position: absolute;
+	top: 4px;
+	right: -24px;
+	width: 15px;
+	height: 15px;
+	border: var(--edge-width) solid var(--edge);
+	border-radius: var(--radius-card);
+	background-color: var(--state);
+}
+
+/* every row of Moje is one the reader has, so the word would repeat on each */
+.view-list .pl-tag {
+	display: none;
+}
+
 /* a description is plain text whose line breaks are meant (kissj's API contract 3.0) */
 .pl-perex {
 	margin: 0;

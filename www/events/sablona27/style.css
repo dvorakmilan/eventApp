@@ -172,7 +172,8 @@ div.news {
 /* --- a marked way -----------------------------------------------------------------------
    The programmes the reader is enrolled in carry the same sign, small */
 .pl-tag::before,
-.sheet-mine::before {
+.sheet-mine::before,
+.view-list .pl-time::before {
 	border: none;
 	background-color: transparent;
 	background-image: linear-gradient(
