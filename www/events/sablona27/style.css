@@ -195,7 +195,7 @@ div.news {
 	box-shadow: var(--lift);
 }
 
-/* What is yours is tinted, with the state colour down its edge, alike in all three views;
+/* What is yours is tinted, alike in all three views;
    what you can still pick must not look switched off beside it. */
 .pl-item.is-dimmed, .tl-card.is-dimmed {
 	opacity: 1;
@@ -206,9 +206,34 @@ div.news {
 	color: var(--role-on-registered, var(--on-tonal));
 }
 
-.pl-item.is-registered:not(:focus-visible),
-.tl-card.is-registered:not(:focus-visible) {
-	box-shadow: inset 4px 0 0 var(--role-registered-line, var(--state)), var(--lift);
+/* The label sits in the box's top right corner and the name leaves it room. A thumbnail
+   has that corner already, so there the label stands to its left. */
+.pl-item.is-registered {
+	position: relative;
+}
+
+.pl-tag {
+	position: absolute;
+	top: 12px;
+	right: 14px;
+	margin: 0;
+}
+
+.pl-item.has-thumb .pl-tag {
+	right: 80px;
+}
+
+.pl-item.is-registered .pl-name {
+	padding-right: 5rem;
+}
+
+/* under way as well: that chip goes one line lower */
+.pl-item.is-registered[data-now="running"]::after {
+	top: 40px;
+}
+
+.pl-item.is-registered[data-now="running"] .pl-meta {
+	padding-right: 5rem;
 }
 
 /* under the last row the grid is just the page */
@@ -246,7 +271,6 @@ div.news {
 
 .tl-card.is-registered {
 	border-color: transparent;
-	padding-left: 10px;
 }
 
 .sheet-card {
