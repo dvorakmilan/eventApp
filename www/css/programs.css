@@ -575,6 +575,11 @@
 	line-height: 1.2;
 }
 
+/* the day's label starts lower case ("pá 11. 6."), as a chip; a heading starts with a capital */
+.pl-head::first-letter {
+	text-transform: uppercase;
+}
+
 /* A start-time column, then the name, "do HH:MM · place" and the tag in the second.
    Every line but the time is placed in the second column; each takes the next row. */
 .pl-item {
