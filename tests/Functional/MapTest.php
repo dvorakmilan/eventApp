@@ -113,6 +113,17 @@ final class MapTest extends AppTestCase
         self::assertMatchesRegularExpression('#<div class="plan" data-plan>\s*<div class="plan-canvas" data-plan-canvas>\s*<img class="plan-img" src="/events/obrok19/plan-example\.png" alt="Plán areálu" data-plan-img>\s*<span class="plan-marker" id="misto-1"#', $html);
     }
 
+    /** The places on the plan are listed under it by name, each a link to its own address; the named one is current. */
+    public function testThePlacesOnThePlanAreListedUnderIt(): void
+    {
+        $html = $this->mapPlaces('/mapa/plan?misto=1');
+
+        self::assertSame(substr_count($html, 'class="plan-marker"'), substr_count($html, 'class="place-row"'), 'a row per marker');
+        self::assertStringContainsString('<a class="place-row" href="/map-places/mapa/plan?misto=1#misto-1" data-place-row="1" aria-current="true" data-morph-keep="aria-current">', $html);
+        self::assertStringContainsString('<a class="place-row" href="/map-places/mapa/plan?misto=4#misto-4" data-place-row="4" data-morph-keep="aria-current">', $html);
+        self::assertStringNotContainsString('class="places"', (string) $this->request($this->createApp('obrok19'), 'GET', '/obrok19/mapa/plan')->getBody(), 'no places, no list');
+    }
+
     public function testMistoShowsItsMarkerAndCentresTheEmbed(): void
     {
         $html = $this->mapPlaces('/mapa/plan?misto=1');

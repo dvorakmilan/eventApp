@@ -85,6 +85,18 @@ final class NoJsMapTest extends NoJsTestCase
         self::assertLessThanOrEqual($boxAt->getY() + $boxSize->getHeight(), $at->getY() + $size->getHeight(), 'bottom');
     }
 
+    /** Without a script a row of the list is a page load of its place's address. */
+    public function testAPlaceIsPickedFromTheList(): void
+    {
+        self::visit('/obrok27/mapa/plan');
+        $id = self::attribute('.place-row', 'data-place-row');
+        self::follow('.place-row');
+
+        self::assertSame('/obrok27/mapa/plan?misto=' . $id . '#misto-' . $id, self::path());
+        self::assertTrue(self::displayed('#misto-' . $id), 'the place\'s marker');
+        self::assertSame('true', self::attribute('.place-row[data-place-row="' . $id . '"]', 'aria-current'));
+    }
+
     /** Mapa opened on a place is centred on it; its Plán pill keeps the place and jumps to the marker. */
     public function testMapaIsCentredOnThePlace(): void
     {

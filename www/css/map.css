@@ -78,6 +78,91 @@ div.map iframe {
 	height: var(--screen-height);
 }
 
+/* the zoom pair sits on the drawing's corner, not on the pane's */
+.plan-frame {
+	position: relative;
+}
+
+/* With a list of places under it the plan is as tall as its drawing, up to half the
+   screen, and stays in sight while the list scrolls: the reader picks a name and sees the
+   marker without scrolling back. The second selector outranks the full-height plan above. */
+.plan-frame:has(+ .places) {
+	position: sticky;
+	top: calc(var(--appbar-height) + var(--appbar-inset));
+	z-index: 1;
+	border-bottom: var(--edge-width) solid var(--edge);
+}
+
+.map-pane .plan-frame:has(+ .places) .plan {
+	height: auto;
+	min-height: calc(var(--screen-height) * 0.3);
+	max-height: calc(var(--screen-height) * 0.5);
+}
+
+/* a phone on its side has no height to hold the plan still */
+@media (max-height: 480px) {
+	.plan-frame:has(+ .places) {
+		position: relative;
+		top: auto;
+	}
+}
+
+.places {
+	padding: 16px 0;
+	text-align: left;
+}
+
+.places-title {
+	margin: 0 var(--gutter) 4px;
+	font-size: var(--fs-lg);
+}
+
+.places-list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.places-list > li + li {
+	border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+}
+
+.place-row,
+.place-row:visited {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	min-height: 48px;
+	padding: 8px var(--gutter);
+	color: inherit;
+	text-decoration: none;
+	overflow-wrap: anywhere;
+	/* a row reached by the keyboard stops below the plan that is held in sight */
+	scroll-margin-top: calc(var(--appbar-height) + var(--appbar-inset) + var(--screen-height) * 0.5);
+}
+
+.place-row > i {
+	flex: 0 0 24px;
+	text-align: center;
+	color: var(--action-link);
+}
+
+.place-row:active {
+	background-color: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+/* the row runs edge to edge, so the ring goes inside it */
+.place-row:focus-visible {
+	outline-offset: -4px;
+	box-shadow: none;
+}
+
+/* the place on show: the bar the registered programmes carry, and a bold name */
+.place-row[aria-current="true"] {
+	box-shadow: inset 4px 0 0 var(--action);
+	font-weight: 700;
+}
+
 /* the full width of its canvas, which www/js/map/plan.js zooms by its width, never by a
    transform, so the box's own scrolling pans it and the browser knows how large it is */
 .plan-img {

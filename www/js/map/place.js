@@ -83,7 +83,34 @@ export function setupPlace(root, plan) {
 			}
 		});
 
+		// the same place's row in the list under the plan
+		root.querySelectorAll('[data-place-row]').forEach(row => {
+			if (Number(row.dataset.placeRow) === id) {
+				row.setAttribute('aria-current', 'true');
+			} else {
+				row.removeAttribute('aria-current');
+			}
+		});
+
 		return shown;
+	}
+
+	/**
+	 * A plain click on a row shows its place at once, from the marker already in the page, so
+	 * it answers offline too. The first place is a step for Back; the next ones replace it,
+	 * so trying five names is not five Backs. A tap on the current row centres it again.
+	 */
+	function pick(event) {
+		const row = event.target.closest('[data-place-row]');
+		if (!row || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+			return;
+		}
+		event.preventDefault();
+		const url = new URL(row.href);
+		const write = placeFromSearch(location.search) === null ? 'pushState' : 'replaceState';
+		history[write]({screen, mapView: 'plan'}, '', url.pathname + url.search);
+		centred = null;
+		sync();
 	}
 
 	function centreIframe(id) {
@@ -170,6 +197,7 @@ export function setupPlace(root, plan) {
 	}
 
 	function listen() {
+		root.addEventListener('click', pick);
 		onScreenShown(target => {
 			if (target.contains && target.contains(root)) {
 				sync();

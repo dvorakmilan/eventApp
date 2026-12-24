@@ -28,6 +28,7 @@
 {% endmacro %}
 
 {% macro plan(image, imageAlt, markers) %}
+	<div class="plan-frame">
 	{# the plan scrolls both ways inside its box; www/js/map/plan.js zooms it by its width,
 	   and without a script the zoom pair is hidden (map.css). The markers sit on the
 	   image's canvas at their share of its width and height, every one hidden but the
@@ -42,6 +43,18 @@
 		<button type="button" class="plan-zoom-btn" data-plan-zoom="out" aria-label="Oddálit">−</button>
 		<button type="button" class="plan-zoom-btn" data-plan-zoom="in" aria-label="Přiblížit">+</button>
 	</span>
+	</div>
+	{# every place on the plan by name: a link to the place's own address, so it works without
+	   a script; map/place.js answers a plain click in place. The current row is the reader's
+	   once the script runs (data-morph-keep). #}
+	{% if markers is not empty %}
+	<nav class="places" data-key="places" aria-labelledby="places-title">
+		<h2 class="places-title" id="places-title">Najdi místo na plánu</h2>
+		<ul class="places-list">
+			{% for marker in markers %}<li data-key="row-{{ marker.id }}"><a class="place-row" href="{{ url_for('map-plan', {}, {misto: marker.id}) }}#misto-{{ marker.id }}" data-place-row="{{ marker.id }}"{% if marker.shown %} aria-current="true"{% endif %} data-morph-keep="aria-current"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> <span>{{ marker.name }}</span></a></li>{% endfor %}
+		</ul>
+	</nav>
+	{% endif %}
 {% endmacro %}
 
 {% block content %}

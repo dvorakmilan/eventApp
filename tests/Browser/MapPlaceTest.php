@@ -306,6 +306,31 @@ final class MapPlaceTest extends BrowserTestCase
     }
 
     /**
+     * A row under the plan shows its place without a load: the first one is a step for Back,
+     * the next replaces it, and Back leaves no place on show.
+     */
+    public function testARowUnderThePlanShowsItsPlaceInPlace(): void
+    {
+        self::visit('/obrok27/mapa/plan');
+        self::waitFor('return document.querySelector(\'' . self::MAP . ' [data-map-ready="1"]\') !== null;');
+        self::script('window.stillHere = true;');
+        $places = self::script('return Array.from(document.querySelectorAll(\'' . self::MAP . ' [data-place-row]\')).slice(0, 2).map(el => el.dataset.placeRow);');
+        self::assertIsArray($places);
+        self::assertCount(2, $places);
+
+        foreach ($places as $place) {
+            self::script('document.querySelector(\'' . self::MAP . ' [data-place-row="\' + arguments[0] + \'"]\').click();', [$place]);
+            self::waitFor(self::ON_THE_PLACE, [$place]);
+            self::assertCentred($place);
+            self::assertSame([$place], self::script('return Array.from(document.querySelectorAll(\'' . self::MAP . ' [data-place-row][aria-current="true"]\')).map(el => el.dataset.placeRow);'));
+        }
+
+        self::script('history.back();');
+        self::waitFor('return location.pathname === "/obrok27/mapa/plan" && location.search === "" && document.querySelector(\'' . self::MAP . ' [data-place-row][aria-current]\') === null;');
+        self::assertTrue(self::script('return window.stillHere === true;'), 'the page was never reloaded');
+    }
+
+    /**
      * From Task 7: the zoom widens the canvas, not the image alone, so a marker positioned in
      * % of the canvas stays over the same point of the drawing at every scale.
      */
