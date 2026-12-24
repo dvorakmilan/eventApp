@@ -80,13 +80,13 @@
 	/* One hour of programme, in pixels, and the only thing the zoom changes —
 	   everything on the grid is positioned as a multiple of it, so setting the
 	   property IS the zoom. Figma's literal 40px leaves a 45-minute card 30px
-	   wide, too narrow for any name; 80px keeps a short name readable and still
-	   fits a 12-hour day in three screenfuls of sideways scrolling, which is why
+	   wide, too narrow for any name; 92px keeps a word like Snídaně whole on its
+	   45 minutes and still fits a 12-hour day in four screenfuls of sideways scrolling, which is why
 	   it is where the screen opens. The bounds are declared here rather than in
 	   the script, so the range lives in one place: 40px is the Figma scale, where
 	   a card is a bar to be read against the ruler, and 200px is roughly where a
 	   half-hour programme's full name fits on one line. */
-	--hour-width: 80px;
+	--hour-width: 92px;
 	--hour-width-min: 40px;
 	--hour-width-max: 200px;
 	--tl-stage-width: 104px;
@@ -412,7 +412,7 @@
 	display: flex;
 	flex: 0 0 auto;
 	align-items: stretch;
-	border-bottom: 1px solid var(--edge);
+	border-bottom: 1px solid color-mix(in srgb, var(--edge) 45%, transparent);
 }
 
 /* the stage names stay put while the hours scroll under them */
@@ -478,7 +478,7 @@
 	position: absolute;
 	top: 4px;
 	bottom: 4px;
-	/* a half-hour programme is 40px at this scale — still worth a thumb */
+	/* a half-hour programme is 46px at this scale — still worth a thumb */
 	min-width: 46px;
 	display: flex;
 	align-items: center;
@@ -510,7 +510,43 @@
 	display: -webkit-box;
 	-webkit-line-clamp: 2;
 	-webkit-box-orient: vertical;
+	max-width: 100%;
 	overflow: hidden;
+}
+
+.tl-card-time {
+	display: none;
+	font-size: var(--fs-xs);
+	font-weight: 400;
+	white-space: nowrap;
+	font-variant-numeric: tabular-nums;
+}
+
+/* A day of seven places or fewer leaves most of the screen empty at 44px a row, so its rows
+   are taller, and a card wide enough for its time says it under the name. A browser without
+   :has() keeps the 44px rows. */
+.tl-inner:not(:has(> .tl-row:nth-child(9))) {
+	--tl-row-height: 64px;
+	--tl-name-lines: 1;
+}
+
+.tl-inner:not(:has(> .tl-row:nth-child(9))) .tl-card {
+	flex-direction: column;
+	align-items: flex-start;
+	justify-content: center;
+	gap: 3px;
+	container-type: inline-size;
+}
+
+@container (min-width: 84px) {
+	.tl-card-time {
+		display: block;
+	}
+
+	/* two lines of name and the time are more than the card's 56px */
+	.tl-card-name {
+		-webkit-line-clamp: var(--tl-name-lines, 2);
+	}
 }
 
 .tl-card.is-registered {

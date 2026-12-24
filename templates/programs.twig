@@ -125,6 +125,8 @@
 													{# a link to the sheet's hash on this address, as a list row's name is #}
 													<a class="tl-card{{ card.registered ? ' is-registered' }}{{ card.dimmed ? ' is-dimmed' }}" href="{{ pageAddress }}#section-{{ card.sectionId }}-program-{{ card.id }}" data-key="{{ card.id }}" style="left: calc(var(--hour-width) * {{ card.offset }}); width: calc(var(--hour-width) * {{ card.span }})" data-pg-open="{{ card.id }}" aria-label="{{ card.name }}, {{ card.time }}{% if card.registered %}, zapsáno{% endif %}">
 														<span class="tl-card-name">{{ card.name }}</span>
+														{# shown where the row and the card have the room; the label says it anyway #}
+														<span class="tl-card-time">{{ card.time }}</span>
 													</a>
 												{% endfor %}
 											</div>
