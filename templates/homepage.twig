@@ -17,26 +17,8 @@
 		<img class="logo mainLogo" src="{{ event.assets.mainLogo }}" alt="{{ event.name }}">
 	{% endif %}
 
-	{% if home.countdown %}
-		{# www/js/home/countdown.js redraws the days from the device clock, and hides the card once the
-		   start has come: a copy cached the day before still counts right #}
-		{% set days = home.countdown.days %}
-		{% set unit = days == 1 ? 'den' : (days >= 2 and days <= 4 ? 'dny' : 'dní') %}
-		{% set countdown %}<h3><span class="countdown-lead">Potkáme se už za</span> <span data-countdown-days>{{ days }}</span> <span data-countdown-unit>{{ unit }}</span></h3><p class="card-date">{{ home.countdown.range }}</p>{% endset %}
-		{% if 'programs' in event.features %}
-			<a class="link-card countdown" data-countdown data-start="{{ home.countdown.start }}" href="{{ url_for('programs') }}">{{ countdown }}</a>
-		{% else %}
-			<div class="link-card countdown" data-countdown data-start="{{ home.countdown.start }}">{{ countdown }}</div>
-		{% endif %}
-	{% endif %}
-
-	{# logged out, in every phase: the way in #}
-	{% if not home.paired %}
-		{% include '_pair_card.twig' %}
-	{% endif %}
-
 	{% if home.phase == 'before' %}
-		{% if home.window %}<h2 class="home-kicker">Co tě čeká</h2>{% endif %}
+		{% if home.window or home.countdown %}<h2 class="home-kicker">Co tě čeká</h2>{% endif %}
 		{% if home.window and home.window.state == 'before' %}
 			<article class="link-card"><h3>Přihlašování na programy</h3><p class="card-date">{{ home.window.label }}</p></article>
 		{% elseif home.window and home.window.state == 'open' %}
@@ -46,9 +28,24 @@
 				<article class="link-card"><h3>Výběr programů</h3><p class="card-date">{{ home.window.label }}</p><p>Výběr programů je otevřený. Programy si můžeš prohlédnout v sekci Program.</p></article>
 			{% endif %}
 		{% endif %}
+		{% if home.countdown %}
+			{# www/js/home/countdown.js redraws the days from the device clock, and hides the card once the
+			   start has come: a copy cached the day before still counts right #}
+			{% set days = home.countdown.days %}
+			{% set unit = days == 1 ? 'den' : (days >= 2 and days <= 4 ? 'dny' : 'dní') %}
+			{% set countdown %}<h3>Potkáme se už za <span data-countdown-days>{{ days }}</span> <span data-countdown-unit>{{ unit }}</span></h3><p class="card-date">{{ home.countdown.range }}</p>{% endset %}
+			{% if 'programs' in event.features %}
+				<a class="link-card countdown" data-countdown data-start="{{ home.countdown.start }}" href="{{ url_for('programs') }}">{{ countdown }}</a>
+			{% else %}
+				<div class="link-card countdown" data-countdown data-start="{{ home.countdown.start }}">{{ countdown }}</div>
+			{% endif %}
+		{% endif %}
+		{% if not home.paired %}{% include '_pair_card.twig' %}{% endif %}
 		{% include '_install.twig' %}
 		{% include '_notifications.twig' %}
 	{% else %}
+		{# logged out: the way in #}
+		{% if not home.paired %}{% include '_pair_card.twig' %}{% endif %}
 		{# www/js/home/ and www/js/ui/reltime.js redraw the day and each relative time from the device clock, so a
 		   copy cached yesterday names today. Which notifications count as today's stays the
 		   server's choice: a copy read the next day still lists the day it was fetched on,

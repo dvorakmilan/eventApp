@@ -1,7 +1,7 @@
 /* Šablona akce: shapes and type of this event only. Colour comes only from roles (events/sablona27/config.php). */
 
 /* Two depths and no outlines: a box is a lighter block on the tinted ground with a soft
-   shadow under it, and one hero per screen (the countdown, the running programme) carries
+   shadow under it, and the programme under way carries
    the event's own colour. */
 :root {
 	--lift: 0 1px 2px color-mix(in srgb, var(--role-scrim, var(--scrim)) 8%, transparent),
@@ -132,18 +132,7 @@ div.news {
 	margin-block: 4px 8px;
 }
 
-/* the countdown is the screen's opening picture before the event */
-.link-card.countdown, .link-card.countdown:visited {
-	padding: 20px 22px;
-	background-color: var(--role-hero, var(--state));
-	color: var(--role-on-hero, var(--on-state));
-}
-
-.link-card.countdown .card-date {
-	color: inherit;
-}
-
-/* during it, the programme under way is */
+/* the programme under way is the screen's one filled card */
 .link-card.next-card[data-running], .link-card.next-card[data-running]:visited {
 	padding: 18px 20px;
 	background-color: var(--role-hero, var(--state));

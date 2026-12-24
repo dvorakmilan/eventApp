@@ -47,30 +47,6 @@ article.link-card .btn {
 	margin-top: 8px;
 }
 
-/* the days are the message, so they are what is large */
-.link-card.countdown h3 {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: baseline;
-	column-gap: 8px;
-}
-
-.countdown-lead {
-	flex: 1 0 100%;
-	font-size: var(--fs-md);
-	font-weight: 400;
-}
-
-.link-card.countdown [data-countdown-days] {
-	font-size: var(--fs-3xl);
-	line-height: 1.05;
-	font-variant-numeric: tabular-nums;
-}
-
-.link-card.countdown [data-countdown-unit] {
-	font-size: var(--fs-xl);
-}
-
 .link-card.countdown[hidden] {
 	display: none;
 }
