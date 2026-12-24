@@ -71,9 +71,10 @@
 	text-align: left;
 }
 
-/* Světlý / Tmavý / Podle systému as one segmented bar. The radios stay real radios
-   (one name, arrow keys move between them) and are only drawn by their labels: the
-   chosen one wears the state fill under its own ink, as the current day chip does. */
+/* Světlý / Tmavý / Podle systému as one segmented bar, drawn as the view switcher (.tabs):
+   a surface track without an outline, the chosen segment filled 3px inside it. The
+   radios stay real radios (one name, arrow keys move between them) and are only drawn by
+   their labels. */
 .mode-control {
 	margin: 24px var(--gutter) 16px;
 	padding: 0;
@@ -91,10 +92,9 @@
 .mode-options {
 	display: flex;
 	padding: 3px;
-	border: max(var(--edge-width), 1px) solid var(--edge);
 	border-radius: var(--radius-pill);
-	background-color: var(--structure);
-	color: var(--on-structure);
+	background-color: var(--surface);
+	color: var(--on-surface);
 }
 
 .mode-control label {

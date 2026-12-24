@@ -269,3 +269,11 @@ img.mainLogo.mode-light-only {
 	border: max(var(--edge-width), 1px) solid var(--edge);
 	border-radius: var(--radius);
 }
+
+/* the Vzhled choice keeps an outlined track: this event's view switcher is a full-width band,
+   which a setting in the middle of a page cannot be */
+.mode-options {
+	border: max(var(--edge-width), 1px) solid var(--edge);
+	background-color: var(--structure);
+	color: var(--on-structure);
+}
