@@ -17,6 +17,7 @@ import {nextTabIndex} from '../ui/tabs.js';
 import {setup as setupChips} from './chips.js';
 import {isList, LIST_KINDS, setup as setupDaylist} from './daylist.js';
 import {setup as setupDeeplink} from './deeplink.js';
+import {setup as setupFind} from './find.js';
 import {setupGallery} from './gallery.js';
 import {denPage, hashTarget, legacyTarget, viewFromPath} from './maths.js';
 import {setup as setupNowline} from './nowline.js';
@@ -58,13 +59,16 @@ export function init(root) {
 	setupChips(ctx);
 	setupTimeline(ctx);
 	setupDaylist(ctx);
+	setupFind(ctx);
 	setupViews(ctx);
 	setupZoom(ctx);
 	setupNowline(ctx);
 	setupGallery(root);
 
 	root.addEventListener('click', event => {
-		const el = event.target.closest('[data-pg-view],[data-pg-page],[data-pg-close],[data-pg-open],[data-pg-zoom],[data-pg-now]');
+		const el = event.target.closest(
+			'[data-pg-view],[data-pg-page],[data-pg-close],[data-pg-open],[data-pg-zoom],[data-pg-now],[data-pg-section],[data-pg-find-open],[data-pg-find-reset]',
+		);
 		if (!el) {
 			return;
 		}
@@ -95,6 +99,12 @@ export function init(root) {
 			ctx.openSheet(data.pgOpen, false, el);
 		} else if (data.pgNow !== undefined) {
 			ctx.goToNow();
+		} else if (data.pgSection !== undefined) {
+			ctx.toggleSection(data.pgSection);
+		} else if (data.pgFindOpen !== undefined) {
+			ctx.openFind();
+		} else if (data.pgFindReset !== undefined) {
+			ctx.resetFind();
 		} else if (data.pgZoom !== undefined) {
 			// a button press has no finger to anchor on, so hold the middle
 			ctx.setZoom(ctx.hourWidth * (data.pgZoom === 'in' ? 1.25 : 1 / 1.25));
@@ -165,6 +175,7 @@ export function init(root) {
 	 */
 	function afterMorph() {
 		root.style.setProperty('--hour-width', ctx.hourWidth + 'px');
+		ctx.applyFind();
 		ctx.unwatchLists();
 		ctx.showView(ctx.view);
 		if (ctx.pageKey) {

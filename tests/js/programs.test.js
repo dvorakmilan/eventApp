@@ -3,6 +3,7 @@ import {init} from '/js/programs/index.js';
 import {
 	chipScroll,
 	clampZoom,
+	countLabel,
 	denPage,
 	formatDay,
 	formatNow,
@@ -12,6 +13,7 @@ import {
 	landingScroll,
 	legacyTarget,
 	listMarks,
+	matchesQuery,
 	nowOffset,
 	tickThreshold,
 	viewFromPath,
@@ -84,6 +86,18 @@ test('listMarks marks what runs and the next start of today only', () => {
 	assert.deepEqual(listMarks(items, ms, today), ['running', null, 'next', null, null]);
 	// the evening before, nothing is next
 	assert.deepEqual(listMarks(items.slice(4), ms, today), [null]);
+});
+
+test('matchesQuery finds every typed word, whatever the case and the diacritics', () => {
+	assert.equal(matchesQuery('Jak vést družinu Přednáška · Klubovna', 'DRUZINU klub'), true);
+	assert.equal(matchesQuery('Jak vést družinu Přednáška · Klubovna', 'družinu les'), false);
+	assert.equal(matchesQuery('Oběd', '  '), true);
+});
+
+test('countLabel declines the noun', () => {
+	assert.equal(countLabel(1), '1 program');
+	assert.equal(countLabel(4), '4 programy');
+	assert.equal(countLabel(5), '5 programů');
 });
 
 test('hashTarget reads the section deep link and nothing else', () => {

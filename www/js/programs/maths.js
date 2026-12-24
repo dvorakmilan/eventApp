@@ -93,6 +93,25 @@ export function listMarks(items, ms, todayKey) {
 	});
 }
 
+/** Lower case without diacritics, so `pratelstvi` finds `Přátelství`. */
+export function fold(text) {
+	return text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+}
+
+/** Whether every word of `query` is somewhere in `text`; an empty query matches everything. */
+export function matchesQuery(text, query) {
+	const inside = fold(text);
+
+	return fold(query)
+		.split(/\s+/)
+		.every(word => inside.includes(word));
+}
+
+/** "1 program", "3 programy", "12 programů". */
+export function countLabel(count) {
+	return count + (count === 1 ? ' program' : count >= 2 && count <= 4 ? ' programy' : ' programů');
+}
+
 /**
  * The deep link into one programme, the open sheet's address: #section-<s>-program-<id> as
  * {section, id}; null for any other hash.

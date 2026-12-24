@@ -193,6 +193,33 @@
 	display: none;
 }
 
+/* the magnifier of Přehled's strip: from anywhere in the list to the search field */
+.pager-find {
+	position: relative;
+	flex: 0 0 auto;
+	width: 44px;
+	height: 44px;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--emphasis);
+	font-size: var(--fs-lg);
+	cursor: pointer;
+}
+
+/* a dot while something is searched for, so a short list is never a mystery */
+.pager-find[data-active]::after {
+	content: "";
+	position: absolute;
+	top: 8px;
+	right: 8px;
+	width: 10px;
+	height: 10px;
+	border: 2px solid var(--ground);
+	border-radius: 50%;
+	background-color: var(--now);
+}
+
 /* The hour-scale zoom, at the right end of the pager row and only on the row the
    timeline uses — the two lists have no time axis to stretch. */
 .pager-zoom {
@@ -220,8 +247,10 @@
 	cursor: default;
 }
 
-/* only the script stretches the hour scale */
-:root:not(.js) .pager-zoom {
+/* only the script stretches the hour scale, and only it searches */
+:root:not(.js) .pager-zoom,
+:root:not(.js) .pager-find,
+:root:not(.js) .pl-find {
 	display: none;
 }
 
@@ -563,6 +592,108 @@
 /* One continuous scroll over the whole event, in each of the two list views. The
    strip above only marks where the reader is; it is the day headings inside the
    scroll that do the dividing. */
+
+/* The search over Přehled: the field, then a chip per section in a strip that scrolls
+   sideways as the days do, then how many programmes are left. */
+.pl-find {
+	padding: 8px 0 4px;
+}
+
+.pl-search {
+	position: relative;
+	display: block;
+	margin: 0 var(--gutter);
+}
+
+.pl-search i {
+	position: absolute;
+	left: 14px;
+	top: 50%;
+	transform: translateY(-50%);
+	pointer-events: none;
+	color: var(--on-surface);
+	opacity: 0.75;
+}
+
+.pl-search input {
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 48px;
+	padding: 0 12px 0 42px;
+	border: 1px solid var(--edge);
+	border-radius: var(--radius-pill);
+	background-color: var(--surface);
+	color: var(--on-surface);
+	font-family: inherit;
+	font-size: var(--fs-md);
+}
+
+.pl-search input::placeholder {
+	color: inherit;
+	opacity: 0.75;
+}
+
+.pl-sections {
+	display: flex;
+	gap: 8px;
+	padding: 4px var(--gutter) 0;
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scrollbar-width: none;
+}
+
+.pl-sections::-webkit-scrollbar {
+	display: none;
+}
+
+/* a 44px target drawn as a 36px pill, as Teď is */
+.section-chip {
+	flex: 0 0 auto;
+	min-height: 44px;
+	padding: 0 14px;
+	border: 0 solid transparent;
+	border-width: 4px 0;
+	border-radius: 22px;
+	background-color: var(--tonal);
+	background-clip: padding-box;
+	color: var(--on-tonal);
+	font-family: inherit;
+	font-size: var(--fs-sm);
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+.section-chip[aria-pressed="true"] {
+	background-color: var(--state);
+	color: var(--on-state);
+	font-weight: 700;
+}
+
+/* the strip clips, so the ring goes inside, as on a day chip */
+.section-chip:focus-visible {
+	outline-offset: -2px;
+	box-shadow: inset 0 0 0 4px var(--ground);
+}
+
+.pl-found {
+	margin: 0;
+	padding: 4px var(--gutter);
+	font-size: var(--fs-sm);
+}
+
+.pl-found:empty {
+	display: none;
+}
+
+.pl-day[hidden],
+.pl-item[hidden] {
+	display: none;
+}
+
+/* nothing on this day matches the search */
+.day-chip[data-empty] {
+	opacity: 0.5;
+}
 
 /* A chip's link to a day (#den-…, #moje-den-…) docks its heading under the strip, as
    the script's scroll does: the same three tokens bandTop() in www/js/programs/daylist.js reads. */

@@ -21,7 +21,7 @@
 				   matches the nearest one. tabindex="-1" rather than "0": no longer a tab
 				   stop, still focusable, which is what closing the sheet needs to hand focus
 				   back to the card it came from. #}
-				<article class="pl-item{{ item.registered ? ' is-registered' }}{{ kind == 'overview' and item.dimmed ? ' is-dimmed' }}{{ item.thumb ? ' has-thumb' }}" data-key="{{ item.id }}" data-start="{{ item.start }}" data-end="{{ item.end }}" data-pg-open="{{ item.id }}" tabindex="-1">
+				<article class="pl-item{{ item.registered ? ' is-registered' }}{{ kind == 'overview' and item.dimmed ? ' is-dimmed' }}{{ item.thumb ? ' has-thumb' }}" data-key="{{ item.id }}" data-start="{{ item.start }}" data-end="{{ item.end }}" data-section="{{ item.sectionId }}" data-pg-open="{{ item.id }}" tabindex="-1">
 					<p class="pl-time">{{ item.time }} <span class="pl-until">{{ item.until }}</span></p>
 					<h3 class="pl-name"><a class="pl-open" href="{{ pageAddress }}#section-{{ item.sectionId }}-program-{{ item.id }}" data-pg-open="{{ item.id }}">{{ item.name }}</a></h3>
 					{% set meta = [item.section, item.location]|filter(part => part) %}
@@ -75,6 +75,8 @@
 							<a class="day-chip" href="{{ pager.kind == 'timeline' ? url_for('programs') ~ '?den=' ~ ymd : pageAddress ~ '#' ~ (pager.kind == 'list' ? 'moje-') ~ 'den-' ~ ymd }}" data-key="{{ item.key }}" data-pg-page="{{ item.key }}" data-pg-kind="{{ pager.kind }}" aria-current="{{ item.key == pager.active ? 'true' : 'false' }}" data-morph-keep="aria-current">{{ item.label }}</a>
 						{% endfor %}
 					</div>
+					{# the search is the script's (find.js); without one it is hidden (programs.css) #}
+					{% if pager.kind == 'overview' %}<button type="button" class="pager-find" data-pg-find-open aria-label="Hledat v programu"><i class="fas fa-search" aria-hidden="true"></i></button>{% endif %}
 					{# shown by the script on a day of the event only (nowline.js) #}
 					<button type="button" class="pager-now" data-pg-now aria-label="Přejít na teď" hidden data-morph-keep="hidden">Teď</button>
 					{% if pager.kind == 'timeline' %}
@@ -92,6 +94,25 @@
 		<div class="view view-overview" id="pg-view-overview" role="tabpanel" aria-labelledby="pg-tab-overview">
 			{% if overview is empty and not programmesUnavailable %}
 				<p class="empty">Program zatím není k dispozici.</p>
+			{% endif %}
+			{% if overview is not empty %}
+				{% set sections = {} %}
+				{% for day in overview %}{% for item in day.items %}{% if item.section and sections['s' ~ item.sectionId] is not defined %}{% set sections = sections|merge({('s' ~ item.sectionId): {id: item.sectionId, title: item.section}}) %}{% endif %}{% endfor %}{% endfor %}
+				{# The search field and a chip per section narrow the rows already here
+				   (www/js/programs/find.js). What is typed and pressed is the reader's. #}
+				<div class="pl-find" data-key="find" data-pg-find role="search">
+					<label class="pl-search"><i class="fas fa-search" aria-hidden="true"></i><input type="search" placeholder="Hledat program nebo místo" aria-label="Hledat program nebo místo" autocomplete="off" enterkeyhint="search" data-pg-query></label>
+					{% if sections|length > 1 %}
+						<div class="pl-sections" role="group" aria-label="Typ programu">
+							{% for section in sections %}<button type="button" class="section-chip" aria-pressed="false" data-key="section-{{ section.id }}" data-pg-section="{{ section.id }}" data-morph-keep="aria-pressed">{{ section.title }}</button>{% endfor %}
+						</div>
+					{% endif %}
+					<p class="pl-found" role="status" data-pg-found></p>
+				</div>
+				<div class="empty" data-key="none" data-pg-none hidden data-morph-keep="hidden">
+					<p>Nic takového v programu není.</p>
+					<button type="button" class="btn is-quiet" data-pg-find-reset>Zobrazit všechno</button>
+				</div>
 			{% endif %}
 			{{ pg.dayList('overview', overview) }}
 		</div>

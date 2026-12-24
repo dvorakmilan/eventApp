@@ -123,7 +123,7 @@ export function setup(ctx) {
 		if (!day) {
 			return;
 		}
-		const item = day.querySelector('[data-now="running"]') || day.querySelector('[data-now="next"]');
+		const item = day.querySelector('[data-now="running"]:not([hidden])') || day.querySelector('[data-now="next"]:not([hidden])');
 		if (item) {
 			ctx.scrollToItem(ctx.view, item.dataset.key);
 		} else {

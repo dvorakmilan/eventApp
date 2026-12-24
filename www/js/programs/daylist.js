@@ -144,7 +144,8 @@ export function setup(ctx) {
 
 	ctx.scrollToDay = (kind, key) => {
 		const day = ctx.listDays(kind).find(item => item.dataset.key === key);
-		if (!day) {
+		// a day the search has emptied has nowhere to scroll to
+		if (!day || day.hidden) {
 			return;
 		}
 		scrollWindowTo(dayStart(day));
@@ -154,7 +155,7 @@ export function setup(ctx) {
 	/** Puts a single programme of a list under the strip, clear of its day's stuck heading. */
 	ctx.scrollToItem = (kind, id) => {
 		const item = root.querySelector('.view-' + kind + ' .pl-item[data-key="' + id + '"]');
-		if (!item) {
+		if (!item || item.hidden) {
 			return false;
 		}
 		const day = item.closest('.pl-day');
