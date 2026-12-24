@@ -28,7 +28,6 @@ return [
     'roles' => [
         'light' => [
             'ground' => '#ffffff',
-            'muted' => '#41527f',
             'on-ground' => '#13204a',
             'surface' => '#eef4fb',
             'on-surface' => '#13204a',
@@ -72,7 +71,6 @@ return [
         ],
         'dark' => [
             'ground' => '#0f1729',
-            'muted' => '#b6c4e0',
             'on-ground' => '#f4f9ff',
             'surface' => '#1b2743',
             'on-surface' => '#f4f9ff',
