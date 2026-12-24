@@ -538,6 +538,7 @@ a:visited {
 /* a box already keeps its own side */
 .pair-card .btn,
 article.link-card .btn,
+.login-box .btn,
 .install-card .btn,
 .push-card .btn,
 .emergency .btn,
@@ -548,7 +549,6 @@ article.link-card .btn,
 }
 
 /* and where the text is centred, so is the button */
-.login-box .btn,
 .error-page .btn,
 .empty .btn {
 	margin-left: auto;
@@ -620,14 +620,6 @@ textarea,
 	margin-right: auto;
 }
 
-/* the notification opt-in, the pairing's waiting line and the login box: centred */
-p.push-enable,
-p.push-status,
-p.pairing-status,
-div.login-box {
-	text-align: center;
-}
-
 /* headings outside a card start at the edge of the boxes under them */
 .screen > h2,
 .info-pane > h2 {
@@ -639,11 +631,6 @@ div.login-box {
 .screen > .sr-only:first-child + h2,
 .info-pane > h2:first-child {
 	margin-top: 8px;
-}
-
-/* the sign-in box is a centred column, its heading with it */
-.login-box > h2 {
-	text-align: center;
 }
 
 .login-box form {

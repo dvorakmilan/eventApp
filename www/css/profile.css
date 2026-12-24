@@ -3,12 +3,40 @@
 
 /* --- Profil ---------------------------------------------------------------- */
 
+/* who is logged in, or the way in: a card like every other block, read from the left */
+.login-box {
+	margin: 8px var(--gutter) 16px;
+	padding: 16px var(--box-pad);
+	border: max(var(--edge-width), 1px) solid var(--edge);
+	border-radius: var(--radius-card);
+	background-color: var(--surface);
+	color: var(--on-surface);
+	text-align: left;
+}
+
+.login-box h2 {
+	margin: 0 0 8px;
+	color: inherit;
+}
+
+.login-box p {
+	margin: 0 0 12px;
+}
+
+.login-box > :last-child {
+	margin-bottom: 0;
+}
+
+.login-box .btn + .pairing-status {
+	margin-top: 16px;
+}
+
 /* the paired reader: the avatar ring and the name, on one line */
 .profile-who {
 	display: flex;
 	align-items: center;
-	justify-content: center;
 	gap: 12px;
+	overflow-wrap: anywhere;
 }
 
 .profile-who .avatar {
@@ -18,11 +46,12 @@
 }
 
 /* the code the reader types into KissJ: large, spaced, and never broken across lines */
-.pairing-code {
-	margin: 16px 0 8px;
-	font-size: var(--fs-2xl);
+.login-box .pairing-code {
+	margin: 4px 0 8px;
+	font-size: var(--fs-3xl);
 	font-weight: 700;
-	letter-spacing: 0.12em;
+	line-height: 1.15;
+	letter-spacing: 0.04em;
 	white-space: nowrap;
 	font-variant-numeric: tabular-nums;
 }
@@ -39,32 +68,33 @@
 /* Notifikace máš zapnuté.: Profil's quiet line in place of the notifications card */
 .push-on {
 	margin: 16px var(--gutter);
-	text-align: center;
+	text-align: left;
 }
 
 /* Světlý / Tmavý / Podle systému as one segmented bar. The radios stay real radios
    (one name, arrow keys move between them) and are only drawn by their labels: the
    chosen one wears the state fill under its own ink, as the current day chip does. */
 .mode-control {
-	display: flex;
-	margin: 16px var(--gutter);
+	margin: 24px var(--gutter) 16px;
 	padding: 0;
-	border: var(--edge-width) solid var(--edge);
-	border-radius: var(--radius-pill);
-	overflow: hidden;
-	background-color: var(--structure);
-	color: var(--on-structure);
+	border: none;
+	text-align: left;
 }
 
 .mode-control legend {
-	/* a fieldset's legend sits in its border; the bar names itself to assistive tech
-	   and the three labels say the rest */
-	position: absolute;
-	width: 1px;
-	height: 1px;
-	overflow: hidden;
-	clip-path: inset(50%);
-	white-space: nowrap;
+	padding: 0;
+	margin-bottom: 8px;
+	font-size: var(--fs-lg);
+	font-weight: 700;
+}
+
+.mode-options {
+	display: flex;
+	padding: 3px;
+	border: max(var(--edge-width), 1px) solid var(--edge);
+	border-radius: var(--radius-pill);
+	background-color: var(--structure);
+	color: var(--on-structure);
 }
 
 .mode-control label {
@@ -74,8 +104,11 @@
 	align-items: center;
 	justify-content: center;
 	min-height: 44px;
-	padding: 0 8px;
+	padding: 0 4px;
+	border-radius: var(--radius-pill);
 	font-size: var(--fs-sm);
+	line-height: 1.2;
+	text-align: center;
 	cursor: pointer;
 }
 
@@ -93,7 +126,7 @@
 	font-weight: 700;
 }
 
-/* the bar clips, so the ring goes inside the chosen segment, as on a day chip */
+/* the ring goes inside the chosen segment, as on a day chip */
 .mode-control label:has(input:focus-visible) {
 	outline: 2px solid var(--on-ground);
 	outline-offset: -2px;
