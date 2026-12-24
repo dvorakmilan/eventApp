@@ -462,7 +462,7 @@ final class ThemingTest extends AppTestCase
     public function testTheActiveTabChipCarriesItsGlyphAtAA(): void
     {
         $css = CoreStylesheet::read();
-        $chip = self::declarationsFor($css, '.tab.is-active');
+        $chip = self::declarationsFor($css, '.tab.is-active i');
 
         self::assertNotSame('', $chip, 'the active tab has no rule of its own');
         self::assertMatchesRegularExpression(

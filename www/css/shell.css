@@ -342,7 +342,7 @@ main > .screen[hidden] {
 	flex-direction: column;
 	align-items: center;
 	justify-content: center;
-	gap: 3px;
+	gap: 2px;
 	min-height: var(--tabbar-height);
 	/* no side padding: "Informace" in bold has to fit a fifth of a 320px phone */
 	padding: 5px 0;
@@ -359,7 +359,7 @@ main > .screen[hidden] {
 
 .tab i {
 	/* px on purpose: chrome glyph, see --fs-* in :root */
-	font-size: 20px;
+	font-size: 18px;
 }
 
 .tab-logo {
@@ -376,26 +376,57 @@ main > .screen[hidden] {
 	text-overflow: ellipsis;
 }
 
-/* The one place in the shell that carries `state`: which screen you are on. The
-   whole tab is filled with the event's identity colour, because that is the only
-   shape it survives in light mode (a bright accent is far under 3:1 as ink on a
-   pale bar but fine as a fill under dark ink), and it gives `state` one form in both modes.
-
-   The ink comes with the fill. It used to be left on --on-structure, which is the
-   bar's ink and flips with the mode, while the fill under it does not: obrok27's
-   pale dark-mode grey therefore sat on lime at 1.11:1. Same cure as .appbar above,
-   which is filled with the same colour. One colour, one role, one ink. */
+/* The one place in the shell that carries `state`: which screen you are on. A pill in the
+   event's colour behind the glyph alone, with the label under it in the bar's own ink and
+   bold: a fill is the only shape a bright accent survives in light mode, and a small one
+   does the job of a whole-tab block, so the bar does not fuse with the view switcher
+   docked on it. The glyph takes the fill's own ink (one colour, one role, one ink); the
+   label never sits on the fill, so it needs none of it. */
 .tab.is-active,
 .tab.is-active:visited {
 	opacity: 1;
-	background-color: var(--state);
-	color: var(--on-state);
+	font-weight: 700;
 }
 
-/* the mark keeps the breathing room the chip used to give it */
 .tab.is-active i,
-.tab.is-active .tab-logo {
-	padding: 2px 14px;
+.tab.is-active .tab-logo,
+.tab.is-active .tab-avatar {
+	background-color: var(--state);
+	color: var(--on-state);
+	border-radius: var(--radius-pill);
+}
+
+/* every glyph stands in the same box, chosen or not, so nothing moves on a switch */
+.tab i,
+.tab .tab-logo,
+.tab .tab-avatar {
+	box-sizing: border-box;
+	width: 52px;
+	height: 28px;
+}
+
+.tab i {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.tab .tab-logo {
+	/* a wide drawing keeps its size; a narrow one stands in the middle of the same box */
+	width: auto;
+	min-width: 52px;
+	max-width: 100%;
+	padding: 4px 8px;
+	object-fit: contain;
+}
+
+/* the ring round the initials gives way to the pill; off the pill it is a ring again */
+.tab:not(.is-active) .tab-avatar {
+	width: 28px;
+}
+
+.tab.is-active .tab-avatar {
+	border-color: transparent;
 }
 
 /* A glyph takes the active tab's ink; a LOGO cannot, and a drawing in the event's
