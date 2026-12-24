@@ -34,48 +34,47 @@
 	list-style: none;
 }
 
+/* who and which number on the left, Zavolat beside it: one glance, one tap. On a phone too
+   narrow for both the button goes under the number. */
 .emergency-contact {
 	display: flex;
 	flex-wrap: wrap;
-	align-items: baseline;
-	column-gap: 8px;
+	align-items: center;
+	gap: 8px 12px;
 	padding: 8px 0;
 	overflow-wrap: anywhere;
 }
 
 .emergency-list li + li {
-	border-top: 1px solid currentColor;
+	border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent);
 }
 
-.emergency-label {
-	flex: 1 1 auto;
-	font-weight: 700;
+.emergency-who {
+	flex: 1 1 0;
+	min-width: min-content;
+}
+
+.emergency-label,
+.emergency-number,
+.emergency-note {
+	display: block;
 }
 
 .emergency-number {
 	font-size: var(--fs-xl);
 	font-weight: 700;
+	line-height: 1.3;
 	font-variant-numeric: tabular-nums;
 	white-space: nowrap;
 }
 
 .emergency-note {
-	flex: 1 0 100%;
 	font-size: var(--fs-sm);
 }
 
-/* the button fills its row inside the box rather than the column's gutter */
-.emergency-call,
-.emergency-call:visited {
-	order: 2;
-	margin-top: 8px;
-}
-
-/* the button takes a line of its own without stretching across it */
-.emergency-contact::after {
-	content: "";
-	flex-basis: 100%;
-	order: 1;
+.emergency .emergency-call {
+	flex: 0 0 auto;
+	align-self: center;
 }
 
 .emergency-info {
@@ -83,22 +82,76 @@
 	font-size: var(--fs-sm);
 }
 
-/* --- the quick links (Informace): one button per link ----------------------- */
+/* --- the quick links (Informace): a list of rows ------------------------------ */
 
+/* One card of rows rather than a stack of buttons: a link leads somewhere, a button does
+   something, and the screen's filled action stays Zavolat. */
 .link-list {
-	/* no side margin: each button keeps the gutter itself */
-	margin: 0;
+	margin: 0 var(--gutter) 16px;
 	padding: 0;
+	overflow: hidden;
 	list-style: none;
-	text-align: center;
+	text-align: left;
+	border: max(var(--edge-width), 1px) solid var(--edge);
+	border-radius: var(--radius-card);
+	background-color: var(--surface);
+	color: var(--on-surface);
 }
 
 .link-list li + li {
-	margin-top: var(--box-gap);
+	border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+}
+
+.link-row,
+.link-row:visited {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	min-height: 56px;
+	padding: 10px var(--box-pad);
+	color: inherit;
+	font-weight: 700;
+	text-decoration: none;
+	overflow-wrap: anywhere;
+}
+
+.link-row:active {
+	background-color: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+/* the card clips, so the ring goes inside the row */
+.link-row:focus-visible {
+	outline-offset: -4px;
+	box-shadow: none;
+}
+
+.link-icon {
+	flex: 0 0 24px;
+	font-size: var(--fs-xl);
+	text-align: center;
+	color: var(--action-link);
+}
+
+.link-text {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.link-out {
+	flex: 0 0 auto;
+	font-size: var(--fs-sm);
+	color: var(--role-muted, inherit);
 }
 
 .link-note {
 	display: block;
 	font-size: var(--fs-sm);
 	font-weight: 400;
+}
+
+/* an empty list is one quiet line at the edge of the blocks, not a hole in the page */
+.info-pane > .empty,
+.screen[data-tab="info"] > .empty {
+	padding: 0 var(--gutter);
+	text-align: left;
 }

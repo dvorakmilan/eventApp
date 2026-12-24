@@ -4,9 +4,11 @@
 <ul class="emergency-list">
 				{% for contact in contacts %}
 					<li class="emergency-contact">
-						<span class="emergency-label">{{ contact.label }}</span>
-						<span class="emergency-number">{{ contact.phone }}</span>
-						{% if contact.note ?? false %}<span class="emergency-note">{{ contact.note }}</span>{% endif %}
+						<div class="emergency-who">
+							<span class="emergency-label">{{ contact.label }}</span>
+							<span class="emergency-number">{{ contact.phone }}</span>
+							{% if contact.note ?? false %}<span class="emergency-note">{{ contact.note }}</span>{% endif %}
+						</div>
 						<a class="btn emergency-call" href="{{ 'tel:' ~ contact.phone|replace({' ': ''}) }}">
 							Zavolat<span class="sr-only"> {{ contact.label }}</span>
 						</a>

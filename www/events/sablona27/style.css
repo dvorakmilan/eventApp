@@ -10,7 +10,7 @@
 
 /* the content blocks carry no outline: their fill alone sets them apart */
 .link-card, .link-card:visited,
-.install-card, .push-card, .login-box,
+.install-card, .push-card, .login-box, .link-list,
 div.news {
 	border: none;
 }
