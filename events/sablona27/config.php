@@ -23,7 +23,8 @@ return [
         'text-invert' => '#ffffff',
     ],
 
-    // Every colour exists twice: change both sets.
+    // Every colour exists twice: change both sets. One colour, one meaning, in both: orange is
+    // what you can do (action), blue is where you are and what is yours (state).
     'roles' => [
         'light' => [
             'ground' => '#f1f4fa',
@@ -85,17 +86,17 @@ return [
             'on-bar' => '#f4f9ff',
             'action' => '#f59e0b',
             'on-action' => '#13204a',
-            'action-link' => '#f99d1d',
+            'action-link' => '#9dbcf5',
             'tonal' => '#263a62',
             'on-tonal' => '#ffffff',
-            'state' => '#f59e0b',
+            'state' => '#9dbcf5',
             'on-state' => '#13204a',
             'hero' => '#263f72',
             'on-hero' => '#ffffff',
             'heading' => '#f4f9ff',
             'emphasis' => '#f4f9ff',
             'scrim' => '#050b1f',
-            'view-state' => '#f59e0b',
+            'view-state' => '#9dbcf5',
             'on-view-state' => '#13204a',
             'field' => '#0d1424',
             'on-field' => '#f4f9ff',
@@ -112,7 +113,7 @@ return [
             'stage' => '#1a2540',
             'on-stage' => '#f4f9ff',
             'hairline' => '#8b9ab5',
-            'registered-bg' => '#f59e0b',
+            'registered-bg' => '#9dbcf5',
             'on-registered' => '#13204a',
             'registered-line' => '#8b9ab5',
             'registered-width' => '1px',
