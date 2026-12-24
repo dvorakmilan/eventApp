@@ -522,12 +522,17 @@
 }
 
 /* logged in, everything you are not registered for steps back — opacity, never a colour;
-   Přehled's rows the same way, and only there. Stepping back is not fading out: 0.75 keeps
-   body ink at AA on its ground in every shipped set (obrok19's light grey ink is the
-   tightest, 4.6:1 composited; ThemingTest measures it), where 0.45 left it at 2.3:1. */
-.tl-card.is-dimmed,
-.pl-item.is-dimmed {
+   Přehled's rows the same way, and only there. Stepping back is not fading out: the ink
+   stays at AA on its ground in every shipped set (ThemingTest measures it), where 0.45
+   left it at 2.3:1. */
+.tl-card.is-dimmed {
 	opacity: 0.75;
+}
+
+/* A row steps back less: its times and places wear `muted`, lighter than body ink already,
+   and at 0.75 they fell to 3.8:1 on a light ground. */
+.pl-item.is-dimmed {
+	opacity: 0.85;
 }
 
 .tl-card:focus-visible {
@@ -567,11 +572,11 @@
 	top: calc(var(--appbar-height) + var(--appbar-inset) + var(--pager-height));
 	z-index: 5;
 	margin: 0;
-	padding: 8px var(--gutter);
+	padding: 12px var(--gutter) 8px;
 	background-color: var(--structure);
 	color: var(--on-structure);
 	border-bottom: 1px solid var(--edge);
-	font-size: var(--fs-md);
+	font-size: var(--fs-lg);
 	line-height: 1.2;
 }
 
@@ -588,8 +593,29 @@
 	column-gap: 10px;
 	align-items: start;
 	padding: 14px var(--gutter);
-	border-bottom: 1px solid var(--edge);
+	/* a quiet line of the row's own ink: --edge is a control's 3:1 outline, too loud thirty
+	   times over; the day's last row needs none, the next heading ends it */
+	border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent);
 	cursor: pointer;
+}
+
+.pl-item:last-child {
+	border-bottom: none;
+}
+
+/* the reader's own programmes carry a bar down the left edge, so a long Přehled can be
+   scanned for them; the tag still says it in words */
+.view-overview .pl-item.is-registered {
+	position: relative;
+}
+
+.view-overview .pl-item.is-registered::before {
+	content: "";
+	position: absolute;
+	inset: 10px auto 10px 0;
+	width: 4px;
+	border-radius: 0 4px 4px 0;
+	background-color: var(--emphasis);
 }
 
 .pl-item > * {
@@ -639,7 +665,7 @@
    — the same pair as the timeline's label, AA by construction (ThemingTest) — and
    neither is ink of --now on the ground: --now is the action FILL, which as text on
    a pale ground falls to 2.8:1. The running chip hangs off the card itself, top
-   right, so it is outside .pl-time's 0.75 opacity; the name beside it leaves room. */
+   right; the name beside it leaves room. */
 .pl-item[data-now] {
 	position: relative;
 }
@@ -706,7 +732,8 @@
 	font-size: var(--fs-md);
 	font-weight: 700;
 	line-height: 1.5;
-	opacity: 0.75;
+	/* the times stand in a column: figures of one width keep it straight */
+	font-variant-numeric: tabular-nums;
 }
 
 /* the end stands under the start, a step smaller */
