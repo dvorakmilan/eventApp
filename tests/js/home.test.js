@@ -1,4 +1,4 @@
-import {czechDays, dateLabel, daysUntil} from '/js/home/countdown.js';
+import {czechDays, dateLabel, daysUntil, drawHomeDays} from '/js/home/countdown.js';
 import {nextLead, shownCards} from '/js/home/nextup.js';
 import {assert, test} from './harness.js';
 
@@ -91,4 +91,21 @@ test('daysUntil counts Prague days across a UTC midnight', () => {
 test('dateLabel is the Prague day, as HomeModel::todayLabel() writes it', () => {
 	assert.equal(dateLabel(at('2027-05-20T22:30:00Z')), 'Pátek 21. 5.');
 	assert.equal(dateLabel(at('2027-05-20T21:30:00Z')), 'Čtvrtek 20. 5.');
+});
+
+test('drawHomeDays marks today and the days that are over on the Prague calendar', () => {
+	const strip = document.createElement('div');
+	strip.innerHTML = '<a data-home-day="2027-05-19"></a><a data-home-day="2027-05-20" aria-current="date"></a><a data-home-day="2027-05-21"></a>';
+	document.body.append(strip);
+	drawHomeDays(at('2027-05-20T22:30:00Z'));
+	const days = [...strip.children];
+	assert.deepEqual(
+		days.map(day => day.classList.contains('is-past')),
+		[true, true, false],
+	);
+	assert.deepEqual(
+		days.map(day => day.getAttribute('aria-current')),
+		[null, null, 'date'],
+	);
+	strip.remove();
 });

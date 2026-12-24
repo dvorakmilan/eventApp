@@ -33,12 +33,14 @@ div.news {
 
 .screen[data-tab="homepage"] > img.mainLogo {
 	position: sticky;
-	top: calc(var(--appbar-height) + 32px);
+	top: calc(var(--appbar-height) + 24px);
 	z-index: 0;
 	flex-shrink: 0;
-	width: 208px;
-	/* 32px above (the screen's 16 and its own 16) and 32px below (its own 20 and the 12px step) */
-	margin-block: 16px 20px;
+	align-self: flex-start;
+	width: 152px;
+	/* on the text's left edge, 24px above (the screen's 16 and its own 8) and 24px below
+	   (its own 12 and the 12px step) */
+	margin: 8px 16px 12px;
 }
 
 .screen[data-tab="homepage"] > :not(img, .sr-only) {
@@ -57,16 +59,20 @@ div.news {
 		16px -12px 0 var(--role-ground, var(--state));
 }
 
-/* the block right under the logo has a 32px step above it */
+/* the band runs edge to edge, so it covers the gutters itself */
+.screen[data-tab="homepage"] > .hero.hero:not(:focus-visible) {
+	box-shadow: none;
+}
+
+/* the block right under the logo has a 24px step above it */
 .screen[data-tab="homepage"] > img.mainLogo + :not(img, :focus-visible) {
 	box-shadow:
 		0 -12px 0 var(--role-ground, var(--state)),
 		0 -24px 0 var(--role-ground, var(--state)),
-		0 -32px 0 var(--role-ground, var(--state)),
 		-16px 0 0 var(--role-ground, var(--state)),
 		16px 0 0 var(--role-ground, var(--state)),
-		-16px -32px 0 var(--role-ground, var(--state)),
-		16px -32px 0 var(--role-ground, var(--state));
+		-16px -24px 0 var(--role-ground, var(--state)),
+		16px -24px 0 var(--role-ground, var(--state));
 }
 
 /* a heading and the footer have no box of their own: they are filled, across the screen */

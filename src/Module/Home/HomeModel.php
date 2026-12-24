@@ -6,6 +6,7 @@ namespace App\Module\Home;
 
 use App\EventConfig;
 use App\Module\Home\View\Countdown;
+use App\Module\Home\View\HomeDay;
 use App\Module\Home\View\HomeView;
 use App\Module\Home\View\NextUpView;
 use App\Module\Home\View\WindowCard;
@@ -35,6 +36,9 @@ final class HomeModel
 
     /** How many of "Můj program"'s cards show at once: the running one and the next two (nextup.js's NEXT_SHOWN). */
     public const int NEXT_SHOWN = 3;
+
+    /** The strip of days fits a phone's width up to this many. */
+    private const int DAYS_MAX = 7;
 
     /** Within this many milliseconds of its start a card counts the minutes (nextup.js's HOUR). */
     private const int HOUR_MS = 3_600_000;
@@ -69,7 +73,42 @@ final class HomeModel
             paired: $paired,
             news: NotificationList::today($news, $now),
             nextUp: self::nextUp($mine, $sections, $now),
+            days: self::days($event, $now),
         );
+    }
+
+    /**
+     * The event's days for Domů's strip, first to last, until the last one is over; none for an
+     * event without dates, of a single day or of more than DAYS_MAX.
+     *
+     * @return list<HomeDay>
+     */
+    public static function days(EventConfig $event, \DateTimeImmutable $now): array
+    {
+        if ($event->dates === null || self::phase($event, $now) === 'after') {
+            return [];
+        }
+        $utc = new \DateTimeZone('UTC');
+        $today = self::prague($now)->format('Y-m-d');
+        $last = new \DateTimeImmutable($event->dates->end, $utc);
+        $days = [];
+        for ($day = new \DateTimeImmutable($event->dates->start, $utc); $day <= $last; $day = $day->modify('+1 day')) {
+            $date = $day->format('Y-m-d');
+            $weekday = (int) $day->format('N');
+            $days[] = new HomeDay(
+                date: $date,
+                weekday: Times::SHORT_DAY_NAMES[$weekday],
+                label: $day->format('j. n.'),
+                name: self::WEEKDAYS[$weekday],
+                past: $date < $today,
+                today: $date === $today,
+            );
+            if (count($days) > self::DAYS_MAX) {
+                return [];
+            }
+        }
+
+        return count($days) > 1 ? $days : [];
     }
 
     /**

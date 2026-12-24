@@ -102,6 +102,20 @@ final class HomeModelTest extends TestCase
         self::assertNull(self::build('2027-05-19 08:00:00')->countdown);
     }
 
+    public function testTheStripNamesEveryDayAndWhereTodayStands(): void
+    {
+        $days = self::build('2027-05-20 10:00:00')->days;
+
+        self::assertSame(['2027-05-19', '2027-05-20', '2027-05-21', '2027-05-22', '2027-05-23'], array_column($days, 'date'));
+        self::assertSame(
+            ['date' => '2027-05-20', 'weekday' => 'čt', 'label' => '20. 5.', 'name' => 'čtvrtek', 'past' => false, 'today' => true],
+            get_object_vars($days[1]),
+        );
+        self::assertSame([true, false, false, false, false], array_column($days, 'past'));
+        self::assertSame([], self::build('2027-05-24 10:00:00')->days, 'the event is over');
+        self::assertSame([], self::build('2027-05-20 10:00:00', EventConfig::load(dirname(__DIR__, 2) . '/events', 'obrok19'))->days, 'no dates');
+    }
+
     /** @return iterable<string, array{string, string, string}> */
     public static function ranges(): iterable
     {

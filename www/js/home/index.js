@@ -7,9 +7,10 @@
  */
 
 import {onClockRedraw} from '../ui/clock.js';
-import {drawCountdown, drawHomeDate} from './countdown.js';
+import {drawCountdown, drawHomeDate, drawHomeDays} from './countdown.js';
 import {drawNextUp} from './nextup.js';
 
 onClockRedraw(drawNextUp);
 onClockRedraw(drawCountdown);
 onClockRedraw(drawHomeDate);
+onClockRedraw(drawHomeDays);

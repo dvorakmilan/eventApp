@@ -51,15 +51,97 @@ article.link-card .btn {
 	display: none;
 }
 
-/* the two headings that open a half of the screen */
-.home-kicker,
+/* the day, on an event without the strip of its days */
 .home-date {
 	margin: 16px var(--gutter) 2px;
 	text-align: left;
 }
 
-.home-kicker {
-	font-size: var(--fs-xl);
+/* --- the band that opens the screen ------------------------------------------ */
+
+/* Edge to edge, so it reads as part of the screen and not as one more card: the count to the
+   start (or today's day) in the display face, and under it the event's days, one column each. */
+.hero {
+	padding: 24px var(--gutter) 16px;
+	background-color: var(--hero);
+	color: var(--on-hero);
+	text-align: left;
+}
+
+.hero-title {
+	margin: 0;
+	color: inherit;
+	font-family: var(--theme-font-display, skautbold, sans-serif);
+	font-weight: var(--theme-font-display-weight, 400);
+	font-size: var(--fs-3xl);
+	line-height: 1;
+	text-wrap: balance;
+}
+
+.hero-title[hidden] {
+	display: none;
+}
+
+/* the number and its word never part */
+.hero-count {
+	white-space: nowrap;
+}
+
+.hero-range {
+	margin: 10px 0 0;
+}
+
+.hero-days {
+	display: flex;
+	gap: 4px;
+	margin: 22px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.hero-days li {
+	flex: 1 1 0;
+	min-width: 0;
+}
+
+.hero-day,
+.hero-day:visited {
+	display: block;
+	min-height: 60px;
+	padding: 9px 4px 8px 10px;
+	border-radius: var(--radius-card);
+	background-color: color-mix(in srgb, var(--on-hero) 14%, transparent);
+	color: var(--on-hero);
+	line-height: 1.2;
+	text-decoration: none;
+}
+
+.hero-weekday {
+	display: block;
+	font-size: var(--fs-sm);
+}
+
+.hero-date {
+	font-weight: 700;
+	white-space: nowrap;
+}
+
+/* six and seven days leave a column the width of the date itself */
+.hero-days:has(li:nth-child(6)) .hero-day {
+	padding-inline: 4px;
+	font-size: var(--fs-sm);
+	text-align: center;
+}
+
+/* a day that is over steps back into the band; today is the band turned inside out */
+.hero-day.is-past {
+	background-color: transparent;
+}
+
+.hero-day[aria-current="date"],
+.hero-day[aria-current="date"]:visited {
+	background-color: var(--on-hero);
+	color: var(--hero);
 }
 
 /* the install card and the notifications card, one after the other (Domů and Profil) */
@@ -227,6 +309,10 @@ img.logo {
 .screen[data-tab="homepage"] > :is(section, article, h2, div.news, a.link-card, div.link-card) {
 	align-self: stretch;
 	margin-inline: var(--gutter);
+}
+
+.screen[data-tab="homepage"] > section.hero {
+	margin-inline: 0;
 }
 
 /* Both caps are a share of --app-height rather than of vh: that token is already
