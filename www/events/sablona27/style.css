@@ -1,92 +1,224 @@
 /* Šablona akce: shapes and type of this event only. Colour comes only from roles (events/sablona27/config.php). */
 
+/* Two depths and no outlines: a box is a lighter block on the tinted ground with a soft
+   shadow under it, and one hero per screen (the countdown, the running programme) carries
+   the event's own colour. */
+:root {
+	--lift: 0 1px 2px color-mix(in srgb, var(--role-scrim, var(--scrim)) 8%, transparent),
+		0 6px 20px color-mix(in srgb, var(--role-scrim, var(--scrim)) 6%, transparent);
+	--rule: color-mix(in srgb, var(--role-edge, var(--edge)) 28%, transparent);
+}
+
+/* --- type ----------------------------------------------------------------- */
+
+/* sentence case reads faster than capitals, and the app bar already carries the display face */
+h2 {
+	text-transform: none;
+	letter-spacing: -0.01em;
+	line-height: 1.25;
+	color: var(--role-on-ground, var(--on-ground));
+}
+
+p {
+	line-height: 1.5;
+}
+
+/* --- the bars -------------------------------------------------------------- */
+
+/* the app bar is the page's own ground, so the content starts at the top of the phone */
 .appbar {
 	background-color: var(--role-bar, var(--state));
+	padding-inline: var(--gutter);
+	border-bottom: none;
 }
 
 .appbar-brand, .appbar-brand:visited {
 	color: var(--role-on-bar, var(--on-state));
 }
 
-/* the content blocks carry no outline: their fill alone sets them apart */
-.link-card, .link-card:visited,
-.install-card, .push-card,
-div.news {
-	border: none;
-}
-
-/* no lines around the fixed bars: the app bar, the day strip and the day heading docked
-   under it, the view switcher and the tab bar */
-.appbar, .pager, .pl-head {
+.pager, .pl-head {
 	border-bottom: none;
 }
 
-.tabbar, .tabs {
-	border-top: none;
+/* the tab bar's fill runs on past the bottom edge: a scaled or notched screen leaves a
+   sliver under it, and the page showed through */
+.tabbar {
+	border-top: 1px solid var(--rule);
+	box-shadow: 0 4px 0 var(--role-structure, var(--structure));
 }
 
-/* Domů: the logo stays where it is and the rest of the screen covers it as it scrolls */
-/* packed from the top: spread evenly, an overflowing screen slides its blocks up under the logo */
+/* Where you are is a tinted pill behind the glyph and bold ink in the state colour. The
+   whole filled column shouted as loud as the view switcher docked on it. */
+.tab.is-active, .tab.is-active:visited {
+	background-color: transparent;
+	color: var(--role-state, var(--state));
+	font-weight: 700;
+}
+
+.tab i, .tab.is-active i {
+	padding: 4px 16px;
+	border-radius: 999px;
+}
+
+.tab.is-active i {
+	background-color: var(--role-tonal, var(--tonal));
+}
+
+.tab {
+	gap: 1px;
+}
+
+.tab-avatar {
+	width: 28px;
+	height: 28px;
+}
+
+.tab.is-active .tab-avatar {
+	background-color: var(--role-tonal, var(--tonal));
+}
+
+/* the docked view switcher: a segmented control on the bar's fill. The indicator's
+   transparent side borders are the air around the pill, so its left and width stay the
+   plain shares the shared sheet moves it by. */
+.tabs {
+	border-top: none;
+	box-shadow: 0 -1px 0 var(--rule);
+}
+
+.tabs-indicator {
+	top: 5px;
+	height: calc(100% - 8px);
+	border: solid transparent;
+	border-width: 0 6px;
+	border-radius: 20px;
+	background-clip: padding-box;
+}
+
+/* --- boxes ----------------------------------------------------------------- */
+
+.link-card, .link-card:visited,
+.install-card, .push-card,
+.emergency,
+div.news {
+	border: none;
+	border-radius: 16px;
+}
+
+:is(.link-card, .install-card, .push-card, .emergency, div.news):not(:focus-visible) {
+	box-shadow: var(--lift);
+}
+
+/* the way in stays the tinted box: the one thing a signed-out reader is asked for */
+.btn {
+	border-radius: var(--theme-radius, var(--radius));
+}
+
+/* --- Domů ------------------------------------------------------------------ */
+
 .screen[data-tab="homepage"] {
 	justify-content: flex-start;
 }
 
 .screen[data-tab="homepage"] > img.mainLogo {
-	position: sticky;
-	top: calc(var(--appbar-height) + 32px);
-	z-index: 0;
-	flex-shrink: 0;
-	width: 208px;
-	/* 32px above (the screen's 16 and its own 16) and 32px below (its own 20 and the 12px step) */
-	margin-block: 16px 20px;
+	width: 168px;
+	margin-block: 4px 8px;
 }
 
-.screen[data-tab="homepage"] > :not(img, .sr-only) {
-	position: relative;
-	z-index: 1;
+/* the countdown is the screen's opening picture before the event */
+.link-card.countdown, .link-card.countdown:visited {
+	padding: 20px 22px;
+	background-color: var(--role-hero, var(--state));
+	color: var(--role-on-hero, var(--on-state));
 }
 
-/* what passes over the logo is solid: each block paints the ground over the side gutters
-   and the 12px step above it */
-.screen[data-tab="homepage"] > :not(img, .sr-only, :focus-visible) {
-	box-shadow:
-		0 -12px 0 var(--role-ground, var(--state)),
-		-16px 0 0 var(--role-ground, var(--state)),
-		16px 0 0 var(--role-ground, var(--state)),
-		-16px -12px 0 var(--role-ground, var(--state)),
-		16px -12px 0 var(--role-ground, var(--state));
+.link-card.countdown .card-date {
+	color: inherit;
 }
 
-/* the block right under the logo has a 32px step above it */
-.screen[data-tab="homepage"] > img.mainLogo + :not(img, :focus-visible) {
-	box-shadow:
-		0 -12px 0 var(--role-ground, var(--state)),
-		0 -24px 0 var(--role-ground, var(--state)),
-		0 -32px 0 var(--role-ground, var(--state)),
-		-16px 0 0 var(--role-ground, var(--state)),
-		16px 0 0 var(--role-ground, var(--state)),
-		-16px -32px 0 var(--role-ground, var(--state)),
-		16px -32px 0 var(--role-ground, var(--state));
+/* --- Program --------------------------------------------------------------- */
+
+/* the strip starts on the content's left edge */
+.days {
+	padding-inline: var(--gutter);
 }
 
-/* a heading and the footer have no box of their own: they are filled, across the screen */
-.screen[data-tab="homepage"] > h2,
-.screen[data-tab="homepage"] > .colophon {
-	align-self: stretch;
-	margin: 0;
-	background-color: var(--role-ground, var(--state));
+/* a chip keeps its 44px target; its transparent borders make the drawn pill lower */
+.day-chip {
+	border-block: 4px solid transparent;
+	background-clip: padding-box;
+	border-radius: 24px;
 }
 
-.screen[data-tab="homepage"] > h2 {
-	padding: 16px 16px 4px;
+/* a programme is a box of its own, so its edges, not lines, say where one ends */
+.pl-head {
+	background-color: var(--role-ground, var(--ground));
+	color: var(--role-on-ground, var(--on-ground));
+	font-size: 1.0625rem;
 }
 
-/* the bar's and the chosen tab's fills run on past the bottom edge: a scaled or notched
-   screen leaves a sliver under them, and the page showed through it */
-.tabbar {
-	box-shadow: 0 4px 0 var(--role-structure, var(--state));
+.pl-item {
+	margin: 0 var(--gutter) 8px;
+	padding: 12px 14px;
+	border-bottom: none;
+	border-radius: 14px;
+	background-color: var(--role-surface, var(--surface));
 }
 
-.tab.is-active {
-	box-shadow: 0 calc(env(safe-area-inset-bottom, 0px) + 4px) 0 var(--role-state, var(--state));
+.pl-item:not(:focus-visible) {
+	box-shadow: var(--lift);
+}
+
+/* what you can still pick must not look switched off; what is yours carries the mark */
+.pl-item.is-dimmed {
+	opacity: 1;
+}
+
+.view-overview .pl-item.is-registered:not(:focus-visible) {
+	box-shadow: inset 4px 0 0 var(--role-state, var(--state)), var(--lift);
+}
+
+.pl-time {
+	opacity: 1;
+}
+
+/* under the last row the grid is just the page */
+.tl-row {
+	border-bottom-color: var(--rule);
+}
+
+.tl-fill .tl-stage {
+	background-color: transparent;
+}
+
+.tl-card {
+	border-color: var(--rule);
+}
+
+.sheet-card {
+	border-top: none;
+}
+
+.sheet-close {
+	border-radius: 50%;
+}
+
+.gallery-strip {
+	border-radius: 14px;
+}
+
+/* --- fields and the look switch -------------------------------------------- */
+
+input[type="text"], textarea, .stacked-form select {
+	border-width: 1px;
+}
+
+.mode-control {
+	border-color: transparent;
+	border-radius: 14px;
+	padding: 4px;
+	box-shadow: var(--lift);
+}
+
+.mode-control label {
+	border-radius: 10px;
 }
