@@ -53,7 +53,7 @@
 		U+FEFF, U+FFFD;
 }
 
-/* Open Sans (SIL OFL 1.1), sablona27's text face. Google's v44 files, one per weight and
+/* Open Sans (SIL OFL 1.1), the shared text face. Google's v44 files, one per weight and
    subset, with Google's own unicode-range lines. */
 @font-face {
 	font-family: "Open Sans";

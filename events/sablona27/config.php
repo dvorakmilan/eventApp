@@ -10,7 +10,8 @@ return [
     'features' => ['map', 'programs', 'handbook', 'info', 'push', 'inbox'],
 
     // Square corners; colour lives below, after the Skautské závody web (zavody.skaut.cz).
-    'theme' => ['radius' => '0', 'radius-pill' => '0', 'radius-card' => '0', 'radius-sheet' => '0'],
+    // TheMix is the text face that goes with the SKAUT Bold of the title and the headings.
+    'theme' => ['font' => "'themix', sans-serif", 'radius' => '0', 'radius-pill' => '0', 'radius-card' => '0', 'radius-sheet' => '0'],
 
     // What a role falls back to; the screens read 'roles'.
     'colors' => [
