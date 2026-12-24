@@ -59,8 +59,8 @@ article.link-card .btn {
 
 /* --- the band that opens the screen ------------------------------------------ */
 
-/* Edge to edge, so it reads as part of the screen and not as one more card: the count to the
-   start (or today's day) in the display face, and under it the event's days, one column each. */
+/* Edge to edge, so it reads as part of the screen and not as one more card: `Co tě čeká`
+   (or today's day) in the display face, and under it the event's days, one column each. */
 .hero {
 	padding: 24px var(--gutter) 16px;
 	background-color: var(--hero);
@@ -76,15 +76,6 @@ article.link-card .btn {
 	font-size: var(--fs-3xl);
 	line-height: 1;
 	text-wrap: balance;
-}
-
-.hero-title[hidden] {
-	display: none;
-}
-
-/* the number and its word never part */
-.hero-count {
-	white-space: nowrap;
 }
 
 .hero-range {

@@ -75,18 +75,19 @@ final class HomepageTest extends AppTestCase
     {
         $html = (string) $this->request($this->fixture('window-before'), 'GET', '/')->getBody();
 
-        // the band: the count, the range and one link per day, today marked on none of them yet
-        self::assertMatchesRegularExpression('#<h2 class="hero-title" data-countdown data-start="2098-06-02">Potkáme se už za <span class="hero-count"><span data-countdown-days>\d+</span> <span data-countdown-unit>(den|dny|dní)</span></span></h2>\s*<p class="hero-range">2\.–5\. 6\. 2098</p>#u', $html);
+        // the band: what is coming, the range and one link per day, today marked on none of them yet
+        self::assertMatchesRegularExpression('#<h2 class="hero-title">Co tě čeká</h2>\s*<p class="hero-range">2\.–5\. 6\. 2098</p>#u', $html);
         self::assertSame(4, substr_count($html, 'data-home-day="'));
         self::assertStringContainsString('<a class="hero-day" href="/window-before/programy?den=20980602" data-home-day="2098-06-02" aria-label="Program, pondělí 2. 6."><span class="hero-weekday">po</span> <span class="hero-date">2. 6.</span></a>', $html);
         self::assertStringNotContainsString('aria-current="date"', $html);
         self::assertStringContainsString('<article class="link-card"><h3>Přihlašování na programy</h3><p class="card-date">15. 3. 2097 · 18:00</p></article>', $html);
-        self::assertStringNotContainsString('link-card countdown', $html, 'the strip carries the count, no second card does');
+        self::assertMatchesRegularExpression('#<a class="link-card countdown" data-countdown data-start="2098-06-02" href="/window-before/programy"><h3>Potkáme se už za <span data-countdown-days>\d+</span> <span data-countdown-unit>(den|dny|dní)</span></h3><p class="card-date">2\.–5\. 6\. 2098</p></a>#u', $html);
         self::assertStringNotContainsString('home-date', $html);
         self::assertStringNotContainsString('Starší notifikace', $html);
         self::assertStringNotContainsString('data-next-up', $html);
-        // the band opens the screen
-        self::assertGreaterThan(strpos($html, 'data-countdown'), strpos($html, 'Přihlašování na programy'));
+        // the band opens the screen, the count comes after what is coming
+        self::assertGreaterThan(strpos($html, 'Co tě čeká'), strpos($html, 'Přihlašování na programy'));
+        self::assertGreaterThan(strpos($html, 'Přihlašování na programy'), strpos($html, 'data-countdown'));
     }
 
     public function testWhileTheWindowIsOpenALoggedOutReaderIsToldWhereToLook(): void
