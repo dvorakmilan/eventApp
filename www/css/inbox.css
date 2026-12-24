@@ -74,19 +74,34 @@
 	border: 0;
 }
 
-.inbox-kinds legend {
-	margin: 0 0 4px;
+/* what each field asks for reads as a heading of it, apart from the notes around it */
+.inbox-kinds legend,
+.inbox-form > label {
+	margin-bottom: 6px;
 	padding: 0;
+	font-weight: 700;
 }
 
-/* the whole line is the radio's target, and at least a fingertip tall */
+.inbox-form > label {
+	margin-top: 20px;
+}
+
+/* each kind is a row of its own in a field's frame: the whole of it is the radio's target */
 .stacked-form .inbox-kind {
 	display: flex;
 	align-items: center;
 	gap: 10px;
-	min-height: 44px;
-	margin: 0;
+	min-height: 48px;
+	margin: 0 0 8px;
+	padding: 8px 12px;
+	border: 2px solid color-mix(in srgb, var(--edge) 45%, transparent);
+	border-radius: var(--radius);
 	cursor: pointer;
+}
+
+/* the chosen one takes the action's edge; without :has() the radio alone still says it */
+.stacked-form .inbox-kind:has(input:checked) {
+	border-color: var(--action-link);
 }
 
 /* .stacked-form stretches every input across the column; a radio keeps its own size */
@@ -101,12 +116,13 @@
 
 /* the promise line is the help kind's note, indented under its label's text */
 .inbox-promise {
-	margin: 0 0 4px 30px;
+	margin: -2px 0 12px 44px;
 	font-size: var(--fs-sm);
 }
 
 .inbox-optional {
 	font-size: var(--fs-sm);
+	font-weight: 400;
 	opacity: 0.8;
 }
 
@@ -118,6 +134,8 @@
 	font-size: var(--fs-sm);
 }
 
+/* the form ends in one button as wide as its fields */
 .inbox-form .btn {
+	width: calc(100% - 2 * var(--gutter));
 	margin-bottom: 16px;
 }

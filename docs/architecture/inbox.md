@@ -29,11 +29,11 @@ When the reader is logged out, the pane shows the heading `Napiš organizátorů
 1. the heading `Napiš organizátorům`;
 2. when the event has crisis contacts, a `section.emergency.inbox-urgent` named by its first line, `Když jde o zdraví nebo bezpečí, nepiš a zavolej:` (plain text, not a link), and the same list of contacts the Informace view shows (`templates/_emergency_contacts.twig`), each with its `Zavolat` button, a `tel:` link with the spaces stripped; the screen is precached and a `tel:` link needs no network, so it dials offline too. An event without crisis contacts (obrok19) shows neither the line nor the list, so nothing points at a contact that does not exist;
 3. `Píšeš jako <nickname>.`, or `Píšeš jako účastník č. <id>.` without a nickname;
-4. the fieldset `O co jde?`, with two radio buttons and none preselected: `Potřebuju poradit nebo něco nefunguje` (`help`), with the event's promise line under it when the event has one (the radio's `aria-describedby`), and `Mám nápad nebo zpětnou vazbu` (`idea`). The whole label is the target, at least 44 px tall;
+4. the fieldset `O co jde?`, with two radio buttons and none preselected: `Potřebuju poradit nebo něco nefunguje` (`help`), with the event's promise line under it when the event has one (the radio's `aria-describedby`), and `Mám nápad nebo zpětnou vazbu` (`idea`). Each is a framed row (`.inbox-kind`), the whole of it the radio's target and at least 48 px tall, and the chosen one takes the `action-link` edge;
 5. the textarea `Zpráva`, `required`, `maxlength="1000"`;
 6. the text input `Telefon nebo e-mail, když chceš odpověď`, marked `nepovinné`, `maxlength="100"`;
 7. `Zprávu a kontakt uvidí organizátoři akce.`;
-8. the submit button `Odeslat`.
+8. the submit button `Odeslat zprávu`, as wide as the fields.
 
 The form (`form[data-inbox-form]`, posting to `/<slug>/informace/zpravy`) is a plain `POST` with `data-write`, so it works without JavaScript, and `shell/write.js` sends it when there is a script.
 
