@@ -20,8 +20,8 @@
 	{# The one block that must work with no signal: Informace is in the worker's precache,
 	   and a tel: link needs no network to dial. #}
 	{% if emergency.contacts ?? false %}
+		<h2 id="info-contact-title">Krizový kontakt akce</h2>
 		<section class="emergency info-contact" aria-labelledby="info-contact-title">
-			<h2 id="info-contact-title">Krizový kontakt akce</h2>
 			{% include '_emergency_contacts.twig' with {contacts: emergency.contacts} only %}
 			{% for line in emergency.info ?? [] %}
 				<p class="emergency-info">{{ line }}</p>

@@ -52,7 +52,7 @@
 /* the crisis numbers above the form: info.css's .emergency box and list (every sheet is
    linked on every page, and an event with inbox has info), with this line for a heading */
 .inbox-urgent-title {
-	margin: 0 0 4px;
+	margin: 0 0 12px;
 	font-weight: 700;
 }
 
