@@ -567,12 +567,11 @@
 	top: calc(var(--appbar-height) + var(--appbar-inset) + var(--pager-height));
 	z-index: 5;
 	margin: 0;
-	padding: 8px var(--gutter);
+	padding: 14px var(--gutter) 8px;
 	background-color: var(--structure);
 	color: var(--on-structure);
 	border-bottom: 1px solid var(--edge);
-	font-size: var(--fs-md);
-	line-height: 1.2;
+	font-size: var(--fs-xl);
 }
 
 /* A start-time column, then the name, "do HH:MM · place" and the tag in the second.
@@ -582,9 +581,15 @@
 	grid-template-columns: 4em minmax(0, 1fr);
 	column-gap: 10px;
 	align-items: start;
-	padding: 14px var(--gutter);
-	border-bottom: 1px solid var(--edge);
+	margin: 0 var(--gutter);
+	padding: 14px 0;
+	/* a rule between rows, not a frame: a third of the edge, and none over a day's heading */
+	border-bottom: 1px solid color-mix(in srgb, var(--edge) 35%, transparent);
 	cursor: pointer;
+}
+
+.pl-item:last-child {
+	border-bottom: none;
 }
 
 .pl-item > * {
@@ -658,13 +663,13 @@
 .pl-item[data-now="running"]::after {
 	content: "probíhá";
 	top: 12px;
-	right: var(--gutter);
+	right: 0;
 }
 
 /* the chip and a thumbnail both sit at the row's top right: the chip moves to the
-   frame's left, past the row's padding, the frame and the column gap */
+   frame's left, past the frame and the column gap */
 .pl-item.has-thumb[data-now="running"]::after {
-	right: calc(var(--gutter) + 56px + 10px);
+	right: calc(56px + 10px);
 }
 
 .pl-item[data-now="next"] {
@@ -674,7 +679,7 @@
 .pl-item[data-now="next"]::before {
 	content: "teď";
 	top: -0.7em;
-	left: var(--gutter);
+	left: 0;
 }
 
 /* The card is not the control. As <article role="button"> it flattened four lines of
@@ -698,10 +703,10 @@
 
 .pl-time {
 	margin: 0;
-	font-size: var(--fs-md);
+	font-size: var(--fs-lg);
 	font-weight: 700;
-	line-height: 1.5;
-	opacity: 0.75;
+	line-height: 1.35;
+	font-variant-numeric: tabular-nums;
 }
 
 /* the end stands under the start, a step smaller */
@@ -726,21 +731,29 @@
 	font-size: var(--fs-sm);
 }
 
-/* "Zapsáno": a small fill of the state the active tab wears, under its own ink, with
-   the ground's hairline round it — obrok27's light state is 1.01:1 on its pale ground,
-   and the pill had no edge at all there */
+/* "Zapsáno" in words, behind a mark of the state the active tab wears. The word is the
+   ground's own ink; the mark carries the ground's hairline round it — obrok27's light state
+   is 1.01:1 on its pale ground, and it had no edge at all there */
 .pl-tag {
-	/* on the line of the type and the place */
+	/* on the line of the type and the place, and never cut in two */
 	display: inline-block;
-	margin-left: 4px;
-	padding: 0 8px;
-	border: var(--edge-width) solid var(--edge);
-	border-radius: var(--radius-pill);
-	background-color: var(--state);
-	color: var(--on-state);
-	font-size: var(--fs-xs);
+	margin-left: 6px;
+	color: var(--on-ground);
 	font-weight: 700;
-	line-height: 1.6;
+	white-space: nowrap;
+}
+
+.pl-tag::before,
+.sheet-mine::before {
+	content: "";
+	display: inline-block;
+	width: 13px;
+	height: 13px;
+	margin-right: 6px;
+	vertical-align: -1px;
+	border: var(--edge-width) solid var(--edge);
+	border-radius: var(--radius-card);
+	background-color: var(--state);
 }
 
 /* a description is plain text whose line breaks are meant (kissj's API contract 3.0) */
@@ -1003,11 +1016,10 @@
 	font-weight: 700;
 }
 
-/* the star carries the accent here; the primary would be a poor read on the
-   dark ground, and Figma sets every line of sheet type to the same light colour */
+/* the reader's own programme, behind the same mark as its row in the list */
 .sheet-mine {
-	margin: 0 0 8px;
-	font-size: var(--fs-sm);
+	margin: 0 0 12px;
+	font-weight: 700;
 }
 
 .sheet-perex {
@@ -1074,4 +1086,10 @@
 .pl-until,
 .pl-meta {
 	color: var(--role-muted, inherit);
+}
+
+/* a row that steps back is dimmed once, by its opacity: the muted ink on top of it fell to
+   4.1:1 on sablona27's pale ground */
+.pl-item.is-dimmed :is(.pl-until, .pl-meta) {
+	color: inherit;
 }

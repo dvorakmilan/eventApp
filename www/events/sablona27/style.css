@@ -168,3 +168,16 @@ div.news {
 .tabs-tab[aria-selected="true"], .tabs-tab[aria-selected="true"]:visited {
 	color: var(--role-on-view-state, var(--on-state));
 }
+
+/* --- a marked way -----------------------------------------------------------------------
+   The programmes the reader is enrolled in carry the same sign, small */
+.pl-tag::before,
+.sheet-mine::before {
+	border: none;
+	background-color: transparent;
+	background-image: linear-gradient(
+		var(--role-mark, var(--tonal)) 33.3%,
+		var(--role-state, var(--state)) 33.3% 66.6%,
+		var(--role-mark, var(--tonal)) 66.6%
+	);
+}

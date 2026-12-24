@@ -778,7 +778,7 @@ final class ProgramsTest extends AppTestCase
 
         self::assertSame([107], self::viewIds($html, 'list'));
         self::assertContains(107, self::viewIds($html, 'timeline'));
-        self::assertStringContainsString('<p class="sheet-mine"><i class="fas fa-star" aria-hidden="true"></i> Tvůj program</p>', self::sheetBody($html, 107));
+        self::assertStringContainsString('<p class="sheet-mine">Tvůj program</p>', self::sheetBody($html, 107));
     }
 
     /** kissj stores no enrolment for an auto-enrolled programme, so the reader's list never carries it. */

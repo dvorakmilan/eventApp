@@ -169,8 +169,8 @@ final class ProgramListTest extends AppTestCase
         self::assertStringNotContainsString('pl-day is-active', $html);
         // and each day names itself inside the scroll
         self::assertSame(3, substr_count($html, '<h2 class="pl-head">'));
-        self::assertStringContainsString('<h2 class="pl-head">čt 30. 5.</h2>', $html);
-        self::assertStringContainsString('<h2 class="pl-head">so 1. 6.</h2>', $html);
+        self::assertStringContainsString('<h2 class="pl-head">čtvrtek 30. 5.</h2>', $html);
+        self::assertStringContainsString('<h2 class="pl-head">sobota 1. 6.</h2>', $html);
     }
 
     /** The days keep the order of the event, first to last, because the reader scrolls them. */

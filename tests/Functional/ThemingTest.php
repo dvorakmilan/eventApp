@@ -924,12 +924,12 @@ final class ThemingTest extends AppTestCase
     }
 
     /**
-     * The "Zapsáno" tag is a small state fill on the ground, and obrok27's light state is
-     * 1.01:1 on its pale ground: the pill needs the ground's hairline to exist at all.
+     * The "Zapsáno" tag's mark is a small state fill on the ground, and obrok27's light state is
+     * 1.01:1 on its pale ground: the mark needs the ground's hairline to exist at all.
      */
     public function testTheRegisteredTagCarriesTheGroundsHairline(): void
     {
-        $rules = self::declarationsFor($this->css(), '.pl-tag');
+        $rules = self::declarationsFor($this->css(), '.pl-tag::before');
         self::assertStringContainsString('background-color: var(--state)', $rules);
         self::assertStringContainsString('border: var(--edge-width) solid var(--edge)', $rules);
 

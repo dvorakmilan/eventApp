@@ -9,9 +9,9 @@
 		{# Each list's days carry ids of their own, since both lists are in the document:
 		   Přehled's `den-<YYYYMMDD>`, Moje's `moje-den-<YYYYMMDD>`; each strip's chips link to them. #}
 		<section class="pl-day" data-key="{{ day.key }}" id="{{ kind == 'list' ? 'moje-' }}den-{{ day.day|replace({'-': ''}) }}" data-label="{{ day.label }}">
-			{# every day is present and scrolled through, so each one names itself
-			   inside the scroll rather than in the strip alone #}
-			<h2 class="pl-head">{{ day.label }}</h2>
+			{# every day is present and scrolled through, so each one names itself inside the
+			   scroll rather than in the strip alone, with its weekday in full #}
+			<h2 class="pl-head">{{ date(day.day)|dateToCzechDayName }} {{ date(day.day)|date('j. n.') }}</h2>
 			{% for item in day.items %}
 				{# The card is not itself a control: as role="button" it collapsed its lines
 				   into one accessible name a hundred characters long. The name is the
@@ -213,7 +213,7 @@
 								{% if detail.sectionDescription %}<p class="sheet-section-description">{{ detail.sectionDescription }}</p>{% endif %}
 							</div>
 							<dl class="sheet-facts"><dt>Kdy</dt><dd>{{ detail.when }}</dd>{% if detail.location %}<dt>Kde</dt><dd>{% if detail.placeHref %}<a class="place-pin" href="{{ detail.placeHref }}" data-deep-link><i class="fas fa-map-marker-alt" aria-hidden="true"></i> {{ detail.location }}</a>{% else %}{{ detail.location }}{% endif %}</dd>{% endif %}{% if detail.audience %}<dt>Pro</dt><dd>{{ detail.audience }}</dd>{% endif %}</dl>
-							{% if detail.registered %}<p class="sheet-mine"><i class="fas fa-star" aria-hidden="true"></i> Tvůj program</p>{% endif %}
+							{% if detail.registered %}<p class="sheet-mine">Tvůj program</p>{% endif %}
 							{% if detail.messages %}
 								<div class="sheet-messages">
 									<h3>Oznámení</h3>
