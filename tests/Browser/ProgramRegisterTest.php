@@ -131,6 +131,13 @@ final class ProgramRegisterTest extends BrowserTestCase
         // the unregister asks first: the first tap only changes the label
         self::tap('.sheet-body.is-open .sheet-footer button');
         self::assertSame('Opravdu zrušit?', self::script('return document.querySelector(".sheet-body.is-open .sheet-footer button").textContent;'));
+        // the way out takes the question back, writes nothing and hands the focus back
+        self::tap('.sheet-body.is-open .sheet-footer [data-confirm-keep]');
+        self::assertSame(['Zrušit zápis', true, 0], self::script(<<<'JS'
+            const button = document.querySelector('.sheet-body.is-open .sheet-footer button');
+            return [button.textContent, document.activeElement === button, button.nextElementSibling.getClientRects().length];
+            JS));
+        self::tap('.sheet-body.is-open .sheet-footer button');
         self::tap('.sheet-body.is-open .sheet-footer button');
         self::waitForLanding('Zápis zrušen: ');
         self::waitFor('return !document.querySelector(\'.tl-card[data-key="' . self::ID . '"]\').classList.contains("is-registered");');

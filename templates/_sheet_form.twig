@@ -7,6 +7,6 @@
 {%- if state == 'register' -%}
 <form method="post" action="{{ action }}" data-key="register" data-write><input type="hidden" name="pohled" value="{{ view }}"><button class="btn">Zapsat</button></form>
 {%- else -%}
-{#- the first tap asks, the second submits (www/js/shell/confirm.js) -#}
-<form method="post" action="{{ action }}" data-key="unregister" data-write><input type="hidden" name="pohled" value="{{ view }}"><button class="btn is-quiet" data-confirm="Opravdu zrušit?">Zrušit zápis</button></form>
+{#- the first tap asks, the second submits; the way out beside it shows only while it asks (www/js/shell/confirm.js) -#}
+<form method="post" action="{{ action }}" data-key="unregister" data-write><input type="hidden" name="pohled" value="{{ view }}"><button class="btn is-quiet" data-confirm="Opravdu zrušit?">Zrušit zápis</button><button type="button" class="btn-keep" data-confirm-keep>Nechat být</button></form>
 {%- endif -%}

@@ -379,11 +379,11 @@ final class ProgramRegistrationTest extends AppTestCase
             self::sheet($html, self::FREE),
         );
         self::assertSame(
-            '<form method="post" action="/korbo26/programy/5/odhlasit" data-key="unregister" data-write><input type="hidden" name="pohled" value="timeline"><button class="btn is-quiet" data-confirm="Opravdu zrušit?">Zrušit zápis</button></form>',
+            '<form method="post" action="/korbo26/programy/5/odhlasit" data-key="unregister" data-write><input type="hidden" name="pohled" value="timeline"><button class="btn is-quiet" data-confirm="Opravdu zrušit?">Zrušit zápis</button><button type="button" class="btn-keep" data-confirm-keep>Nechat být</button></form>',
             self::sheet($html, self::MINE),
         );
-        // a preregistered programme shows no button, and is not dimmed
-        self::assertSame('', self::sheet($html, self::PREREGISTERED));
+        // a preregistered programme says it takes no enrolment, shows no button, and is not dimmed
+        self::assertSame('<p class="sheet-line" data-key="fixed">Na tenhle program se nezapisuje.</p>', self::sheet($html, self::PREREGISTERED));
         self::assertStringNotContainsString('/programy/51/', $html);
         self::assertStringNotContainsString('is-dimmed', self::cardClasses($html, self::PREREGISTERED));
         self::assertStringContainsString('is-dimmed', self::cardClasses($html, self::FREE));
@@ -412,7 +412,7 @@ final class ProgramRegistrationTest extends AppTestCase
         $html = $this->html($app);
 
         self::assertStringContainsString('Osobní program se nepodařilo načíst.', $html);
-        foreach ([self::FREE, self::MINE, self::PREREGISTERED] as $id) {
+        foreach ([self::FREE, self::MINE] as $id) {
             self::assertSame('', self::sheet($html, $id), "programme {$id}");
         }
         self::assertStringNotContainsString('/prihlasit"', $html);

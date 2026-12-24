@@ -7,7 +7,8 @@ namespace App\Module\Programs\View;
 /**
  * What a sheet's footer offers (SheetBuilder::footer()): `state` is `unpaired`, `before`,
  * `after`, `none`, `fixed`, `register` or `unregister` — a string, because the template
- * compares it with one — and `line` the sentence of a window that is not open.
+ * compares it with one — and `line` the sentence of `before`, `after`, `none` and `fixed`, the states
+ * that offer no action.
  */
 final readonly class SheetFooter
 {

@@ -72,8 +72,8 @@ final class SheetBuilder
 
     /**
      * What a sheet's footer offers, in the order the spec's bullets imply: not paired
-     * first; then a window that is not open, by why; then, paired and open, nothing for a
-     * preregistered programme, else register or unregister. Null when the participant's
+     * first; then a window that is not open, by why; then, paired and open, a line for a
+     * preregistered programme, which nobody enrols in, else register or unregister. Null when the participant's
      * own list could not be read: "register" would be a guess.
      *
      * Only the sheet's `preregistered` and `registered` are read.
@@ -96,7 +96,7 @@ final class SheetBuilder
             return new SheetFooter('none', 'Přihlašování zatím není otevřené');
         }
         if ($detail->preregistered) {
-            return new SheetFooter('fixed', null);
+            return new SheetFooter('fixed', 'Na tenhle program se nezapisuje.');
         }
         if (!$mineRead) {
             return null;

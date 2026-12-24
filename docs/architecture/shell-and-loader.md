@@ -142,7 +142,7 @@ The site works in full without JavaScript: every script only enhances what links
 
 The notice says what is missing: `<noscript><p class="noscript">Bez JavaScriptu nefungují notifikace, offline režim, instalace ani volba vzhledu.</p></noscript>`, `<main>`'s first child in the document, never in a fragment.
 
-**Confirmations submit at once.** A two-tap button (`data-confirm`, the logout and the unregister) is stopped at its first tap only by `shell/confirm.js`; without it the button is an ordinary submit button and the first tap submits the form.
+**Confirmations submit at once.** (With a script, the button after a two-tap one, `Nechat být`, `data-confirm-keep`, shows only while the question is up and takes it back.) A two-tap button (`data-confirm`, the logout and the unregister) is stopped at its first tap only by `shell/confirm.js`; without it the button is an ordinary submit button and the first tap submits the form.
 
 **The toast leaves by CSS.** Nothing removes a server toast without `shell/toast.js`, and its close button is hidden, so `motion.css` makes it leave after the same 6 s the script waits, through the keyframes `toast-gone` (to `opacity: 0; visibility: hidden`). Before the motion block, `:root:not(.js) .toast { animation: toast-gone 0s 6s forwards; }` hides it at once: a 0s animation is no motion, so a reader with reduced motion is not left with a toast that covers the top of the screen and cannot be closed. Inside `@media (prefers-reduced-motion: no-preference)`, `:root:not(.js) .toast { animation: toast-gone var(--motion) ease 6s forwards; }` overrides it by source order with a fade.
 

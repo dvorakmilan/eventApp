@@ -63,6 +63,7 @@
 		{# the first tap asks, the second submits (www/js/shell/confirm.js) #}
 		<form method="post" action="{{ url_for('pairing-revoke') }}" class="stacked-form profile-logout" data-write>
 			<button type="submit" class="btn is-quiet" data-confirm="Opravdu odhlásit?">Odhlásit se z aplikace</button>
+			<button type="button" class="btn-keep" data-confirm-keep>Nechat být</button>
 		</form>
 	{% endif %}
 {% endblock %}

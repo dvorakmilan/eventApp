@@ -839,7 +839,10 @@
 	min-height: 0;
 	overflow-y: auto;
 	overscroll-behavior: contain;
-	padding: 20px 18px calc(16px + env(safe-area-inset-bottom, 0px));
+	/* the end of the sheet is the footer's own padding, so it can stick to the edge */
+	padding: 20px 18px 0;
+	/* a control focused from the keyboard stops above the stuck footer */
+	scroll-padding-bottom: 96px;
 }
 
 .sheet-body {
@@ -975,6 +978,8 @@
 .sheet-facts {
 	display: grid;
 	grid-template-columns: auto minmax(0, 1fr);
+	/* a pin's 44px box and its label share a line */
+	align-items: baseline;
 	gap: 4px 12px;
 	margin: 0 0 12px;
 	font-size: var(--fs-md);
@@ -1021,17 +1026,44 @@
 	margin: 0 0 8px;
 }
 
-/* What the reader can do about the programme: one line, one button, or nothing. The
-   buttons take the sheet's width, like its close row under them. */
+/* What the reader can do about the programme: one line, one button, or nothing. It is
+   what the sheet is opened for, so it stays on the sheet's bottom edge while a long
+   description scrolls under it; the short fade above it says there is more. */
 .sheet-footer {
-	margin: 16px 0 0;
+	position: sticky;
+	bottom: 0;
+	z-index: 1;
+	margin: 4px 0 0;
+	padding: 8px 0 calc(16px + env(safe-area-inset-bottom, 0px));
+	background-color: var(--surface);
 }
 
+.sheet-footer::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 100%;
+	height: 16px;
+	pointer-events: none;
+	background-image: linear-gradient(to top, var(--surface), transparent);
+}
+
+/* nothing to offer: only the air at the end of the sheet */
 .sheet-footer:empty {
-	display: none;
+	position: static;
+	padding-top: 0;
+}
+
+.sheet-footer:empty::before {
+	content: none;
 }
 
 .sheet-footer form {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px;
 	margin: 0;
 }
 

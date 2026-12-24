@@ -480,6 +480,24 @@ a:visited {
 	color: var(--on-action);
 }
 
+/* the way out of a two-tap question (shell/confirm.js), beside the button only while it asks */
+.btn-keep {
+	display: none;
+	min-height: 44px;
+	padding: 11px 16px;
+	border: 0;
+	background: none;
+	color: inherit;
+	font-family: inherit;
+	font-size: var(--fs-md);
+	font-weight: 700;
+	line-height: 1.25;
+}
+
+.btn[data-confirming]:not([aria-busy="true"]) + .btn-keep {
+	display: inline-block;
+}
+
 /* a signed-out reader is asked for one thing first: the login. The notifications can wait */
 .pair-card ~ .push-card .btn,
 .login-box.is-signed-out ~ .push-card .btn {

@@ -113,7 +113,7 @@ final class ScreenMorphTest extends AppTestCase
         preg_match_all('#<div class="sheet-footer">(<(\w+)[^>]*>)#', $html, $children, PREG_SET_ORDER);
         self::assertNotEmpty($children);
         foreach ($children as [, $open]) {
-            self::assertMatchesRegularExpression('/ data-key="(?:unpaired|before|after|none|register|unregister)"/', $open);
+            self::assertMatchesRegularExpression('/ data-key="(?:unpaired|before|after|none|fixed|register|unregister)"/', $open);
         }
         self::assertStringContainsString('action="/korbo26/programy/1/prihlasit" data-key="register"', $html);
         self::assertStringContainsString('action="/korbo26/programy/5/odhlasit" data-key="unregister"', $html);
