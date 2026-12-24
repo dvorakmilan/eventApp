@@ -140,7 +140,7 @@ final class HomepageTest extends AppTestCase
         // today's as full cards, the same markup as on Informace; the older one only there
         self::assertMatchesRegularExpression('#<div class="news" data-key="message-\d+">\s*<p><strong>Dnešní zpráva</strong> <small class="news-when" data-sent-at="\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\+0[12]:00">[^<]+</small></p>\s*<p class="news-body">dnes</p>#u', $html);
         self::assertStringNotContainsString('Starší zpráva', $html);
-        self::assertStringContainsString('<a class="btn" href="/listed-past/informace">Starší notifikace</a>', $html);
+        self::assertStringContainsString('<a class="btn is-quiet" href="/listed-past/informace">Starší notifikace</a>', $html);
         self::assertStringNotContainsString('class="emergency', $html);
         self::assertStringNotContainsString('data-countdown', $html);
         self::assertStringNotContainsString('Co tě čeká', $html);

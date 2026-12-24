@@ -638,7 +638,7 @@ final class PairingTest extends AppTestCase
         $this->startWith($app, '1');
 
         self::assertMatchesRegularExpression(
-            '#<form method="post" action="/korbo26/profil/propojit" class="stacked-form" data-write>\s*<input type="hidden" name="program" value="1">\s*<button type="submit" class="btn">Začít znovu</button>#u',
+            '#<form method="post" action="/korbo26/profil/propojit" class="stacked-form" data-write>\s*<input type="hidden" name="program" value="1">\s*<button type="submit" class="btn is-quiet">Začít znovu</button>#u',
             $this->html($app, '/profil'),
         );
 
@@ -1251,7 +1251,7 @@ final class PairingTest extends AppTestCase
 
         $html = $this->html($app, '/profil');
 
-        self::assertStringContainsString('<a class="btn profile-kissj" href="https://kissj.net/v2/event/korbo26" target="_blank" rel="noopener">Moje registrace v KissJ ↗</a>', $html);
+        self::assertStringContainsString('<a class="btn is-quiet profile-kissj" href="https://kissj.net/v2/event/korbo26" target="_blank" rel="noopener">Moje registrace v KissJ ↗</a>', $html);
         // inside the paired box, after its lines
         self::assertGreaterThan(strpos($html, 'class="profile-who"'), strpos($html, 'Moje registrace v KissJ'));
         self::assertLessThan(strpos($html, 'data-install-card') ?: PHP_INT_MAX, strpos($html, 'Moje registrace v KissJ'));
