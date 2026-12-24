@@ -23,6 +23,20 @@ p {
 	line-height: 1.5;
 }
 
+/* Nothing written is faded: a line has the full ink or the muted one, never a transparency.
+   Only a control that cannot be used now, or is busy, still steps back that way. */
+.empty, .map-offline-text, .credit, .inbox-optional,
+.link-card-note, .link-card-out, .link-out,
+.next-section, .pl-time, .pl-search i, .sheet-section-description,
+.tab, .tab:visited, .tabs-tab {
+	opacity: 1;
+}
+
+.pl-search input::placeholder {
+	color: var(--role-muted, inherit);
+	opacity: 1;
+}
+
 /* --- the bars -------------------------------------------------------------- */
 
 /* the app bar is the page's own ground, so the content starts at the top of the phone */
@@ -143,11 +157,6 @@ div.news {
 	color: inherit;
 }
 
-/* the muted ink is already the quiet step; faded on top of it the line falls under AA */
-.next-section {
-	opacity: 1;
-}
-
 /* --- Program --------------------------------------------------------------- */
 
 /* the strip covers what scrolls under it to the last pixel, shadows included */
@@ -200,10 +209,6 @@ div.news {
 .pl-item.is-registered:not(:focus-visible),
 .tl-card.is-registered:not(:focus-visible) {
 	box-shadow: inset 4px 0 0 var(--role-registered-line, var(--state)), var(--lift);
-}
-
-.pl-time {
-	opacity: 1;
 }
 
 /* under the last row the grid is just the page */
