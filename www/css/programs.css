@@ -935,7 +935,8 @@
 	min-height: 0;
 	overflow-y: auto;
 	overscroll-behavior: contain;
-	padding: 20px 18px calc(16px + env(safe-area-inset-bottom, 0px));
+	/* the footer keeps the room under itself, so it can stand on the sheet's edge */
+	padding: 24px 18px 0;
 }
 
 .sheet-body {
@@ -1067,21 +1068,24 @@
 	white-space: pre-line;
 }
 
-/* Kdy and Kde, two columns: the label, then what it says */
+/* Kdy and Kde, two columns: a quiet label, then what the reader came for */
 .sheet-facts {
 	display: grid;
 	grid-template-columns: auto minmax(0, 1fr);
-	gap: 4px 12px;
-	margin: 0 0 12px;
-	font-size: var(--fs-md);
+	align-items: baseline;
+	gap: 6px 16px;
+	margin: 0 0 14px;
+	font-size: var(--fs-lg);
 }
 
 .sheet-facts dt {
-	font-weight: 700;
+	color: var(--role-muted, inherit);
+	font-size: var(--fs-sm);
 }
 
 .sheet-facts dd {
 	margin: 0;
+	font-weight: 700;
 	overflow-wrap: anywhere;
 }
 
@@ -1092,9 +1096,11 @@
 .place-pin {
 	display: inline-flex;
 	align-items: center;
-	gap: 4px;
+	gap: 6px;
 	min-height: 44px;
 	min-width: 44px;
+	/* the target is a fingertip tall, the row is not */
+	margin-block: -10px;
 	color: var(--action-link);
 	font-weight: 700;
 }
@@ -1116,14 +1122,20 @@
 	margin: 0 0 8px;
 }
 
-/* What the reader can do about the programme: one line, one button, or nothing. The
-   buttons take the sheet's width, like its close row under them. */
+/* What the reader can do about the programme: one line, one button, or nothing. It stands
+   on the sheet's lower edge while a long description scrolls behind it, so the way to enrol
+   is never below the fold; at the end of the text it is simply the last thing. */
 .sheet-footer {
-	margin: 16px 0 0;
+	position: sticky;
+	bottom: 0;
+	margin: 4px 0 0;
+	padding: 12px 0 calc(18px + env(safe-area-inset-bottom, 0px));
+	background-color: var(--surface);
 }
 
+/* nothing to do: only the room under the text */
 .sheet-footer:empty {
-	display: none;
+	padding-top: 0;
 }
 
 .sheet-footer form {

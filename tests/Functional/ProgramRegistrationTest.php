@@ -94,7 +94,7 @@ final class ProgramRegistrationTest extends AppTestCase
 
     /**
      * The sheet footer's content of one programme, exactly as rendered: not trimmed, because
-     * whitespace in an empty footer is what would stop `.sheet-footer:empty` hiding it.
+     * whitespace in an empty footer is what would stop `.sheet-footer:empty` closing it up.
      */
     private static function sheet(string $html, int $id): string
     {
