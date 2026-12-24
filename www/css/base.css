@@ -380,6 +380,18 @@ h2 {
 	color: var(--heading);
 }
 
+/* A heading that stands on the page ground wears the display face, like the app bar's
+   title; one inside a box is body type, quieter than the screen's own. */
+.screen > h2,
+.info-pane > h2,
+.login-box > h2,
+.next-up > h2,
+.pl-head {
+	font-family: var(--theme-font-display, skautbold, sans-serif);
+	font-weight: var(--theme-font-display-weight, 400);
+	line-height: 1.1;
+}
+
 h3 {
 	font-weight: 700;
 	font-size: var(--fs-lg);

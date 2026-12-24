@@ -11,6 +11,13 @@
 	gap: 12px;
 }
 
+/* a name is not a heading of ours: body type, as the reader writes it */
+.login-box > .profile-who {
+	font-family: inherit;
+	font-weight: 700;
+	text-transform: none;
+}
+
 .profile-who .avatar {
 	width: 48px;
 	height: 48px;
