@@ -597,14 +597,16 @@ p.push-status {
 
 /* headings outside a card start at the edge of the boxes under them */
 .screen > h2,
-.info-pane > h2 {
+.info-pane > h2,
+.info-contact > h2 {
 	margin: 28px var(--gutter) 14px;
 }
 
 /* a heading that opens its screen needs no air of its own above it */
 .screen > h2:first-child,
 .screen > .sr-only:first-child + h2,
-.info-pane > h2:first-child {
+.info-pane > h2:first-child,
+:is(.screen, .info-pane) > .info-contact:first-child > h2 {
 	margin-top: 8px;
 }
 

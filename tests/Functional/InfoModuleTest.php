@@ -54,7 +54,7 @@ final class InfoModuleTest extends AppTestCase
     {
         $html = (string) $this->request($this->app(), 'GET', '/informace')->getBody();
 
-        self::assertStringContainsString('<section class="emergency info-contact" aria-labelledby="info-contact-title">', $html);
+        self::assertStringContainsString('<section class="info-contact" aria-labelledby="info-contact-title">', $html);
         self::assertStringContainsString('<h2 id="info-contact-title">Krizový kontakt akce</h2>', $html);
         self::assertStringContainsString('+420 704 444 015', $html);
         self::assertMatchesRegularExpression('#<a class="btn emergency-call" href="tel:\+420704444015">\s*Zavolat#', $html);
