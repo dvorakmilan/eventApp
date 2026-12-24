@@ -160,13 +160,27 @@ div.news {
 }
 
 /* --- the timeline ----------------------------------------------------------------------
-   Filled blocks without outlines, as everywhere in this event, and a pale column of places */
+   Filled blocks on the page's own ground, without outlines and without upright lines: an hour
+   is its label over the left edge of what starts then. The line of the current time stays. */
 .tl-card {
 	border-color: transparent;
 }
 
-.tl-stage:not(.tl-stage-head) {
-	border-right: 1px solid color-mix(in srgb, var(--edge) 45%, transparent);
+.tl-lines, .tl-tick::before {
+	display: none;
+}
+
+.tl-ruler {
+	height: 36px;
+}
+
+.tl-now {
+	top: 36px;
+}
+
+.tl-tick {
+	bottom: 11px;
+	padding-left: 0;
 }
 
 /* a place on the plan is a sign standing in the ground */
