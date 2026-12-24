@@ -482,7 +482,10 @@ a:visited {
 	margin-left: var(--gutter);
 	margin-right: var(--gutter);
 	align-self: flex-start;
-	border: none;
+	/* the fill is 38px tall in a 44px target: the clear border is part of what a finger hits */
+	border: solid transparent;
+	border-width: 3px 0;
+	background-clip: padding-box;
 	font-family: inherit;
 	text-decoration: none;
 	cursor: pointer;
@@ -495,9 +498,9 @@ a:visited {
 	color: var(--on-action);
 	border-radius: var(--radius-pill);
 	min-height: 44px;
-	padding: 11px 22px;
+	padding: 9px 18px;
 	line-height: 1.25;
-	font-size: var(--fs-md);
+	font-size: var(--fs-sm);
 	font-weight: 700;
 	text-align: center;
 }

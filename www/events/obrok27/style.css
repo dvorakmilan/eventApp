@@ -241,6 +241,8 @@ div.news p strong {
 
 .btn, .btn:visited {
 	clip-path: var(--o27-button-shape);
+	/* the shape cuts the whole box */
+	background-clip: border-box;
 }
 
 .screen[data-tab="homepage"] > p:nth-of-type(even) .btn {
