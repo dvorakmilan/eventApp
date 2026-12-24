@@ -47,34 +47,25 @@ p {
 	box-shadow: 0 4px 0 var(--role-structure, var(--structure));
 }
 
-/* Where you are is a tinted pill behind the glyph and bold ink in the state colour. The
-   whole filled column shouted as loud as the view switcher docked on it. */
+/* Where you are is a tinted pill around the glyph and its label, in bold state ink. The
+   transparent border is the air around the pill, so the target stays the whole column. */
+.tab {
+	gap: 2px;
+	border: solid transparent;
+	border-width: 4px 1px;
+	border-radius: 22px;
+	padding: 1px 0;
+	background-clip: padding-box;
+}
+
 .tab.is-active, .tab.is-active:visited {
-	background-color: transparent;
+	background-color: var(--role-tonal, var(--tonal));
 	color: var(--role-state, var(--state));
 	font-weight: 700;
 }
 
-.tab i, .tab.is-active i {
-	padding: 4px 16px;
-	border-radius: 999px;
-}
-
 .tab.is-active i {
-	background-color: var(--role-tonal, var(--tonal));
-}
-
-.tab {
-	gap: 1px;
-}
-
-.tab-avatar {
-	width: 28px;
-	height: 28px;
-}
-
-.tab.is-active .tab-avatar {
-	background-color: var(--role-tonal, var(--tonal));
+	padding: 0;
 }
 
 /* the docked view switcher: a segmented control on the bar's fill. The indicator's
