@@ -95,23 +95,18 @@ div.news {
 	box-shadow: 0 4px 0 var(--role-structure, var(--state));
 }
 
-/* --- the waymark ------------------------------------------------------------------------
-   "You are here" is the Czech hikers' trail sign: a square of three equal bands, the middle
-   one in the trail's colour. The chosen tab stands its icon on it, in place of the filled
-   tile, so the bar stays one quiet surface and the view switcher over it reads as its own
-   control. */
+/* --- the tab bar ------------------------------------------------------------------------
+   The chosen tab is one rounded shape of `state` round the icon and its label together */
 .tab, .tab:visited {
 	position: relative;
 	isolation: isolate;
-	gap: 7px;
-	padding-top: 9px;
 	color: var(--role-muted, var(--on-structure));
 	opacity: 1;
 }
 
 .tab.is-active, .tab.is-active:visited {
 	background-color: transparent;
-	color: var(--role-on-structure, var(--on-structure));
+	color: var(--role-on-state, var(--on-state));
 	font-weight: 700;
 }
 
@@ -119,35 +114,13 @@ div.news {
 	content: "";
 	position: absolute;
 	z-index: -1;
-	top: 2px;
-	left: 50%;
-	width: 36px;
-	height: 36px;
-	margin-left: -18px;
-	background-image: linear-gradient(
-		var(--role-mark, var(--tonal)) 6px,
-		var(--role-state, var(--state)) 6px 30px,
-		var(--role-mark, var(--tonal)) 30px
-	);
-}
-
-.tab i, .tab-avatar {
-	height: 22px;
-	line-height: 22px;
-}
-
-.tab.is-active i, .tab.is-active .tab-avatar {
-	padding: 0;
-	color: var(--role-on-state, var(--on-state));
+	inset: 3px 1px;
+	border-radius: 16px;
+	background-color: var(--role-state, var(--state));
 }
 
 .tab.is-active i {
-	font-size: 18px;
-}
-
-/* the avatar's ring would close the band; on the sign the initials stand alone */
-.tab.is-active .tab-avatar {
-	border-color: transparent;
+	padding: 0;
 }
 
 /* --- the view switcher ------------------------------------------------------------------
@@ -172,7 +145,8 @@ div.news {
 }
 
 /* --- a marked way -----------------------------------------------------------------------
-   The programmes the reader is enrolled in carry the same sign, small */
+   The programmes the reader is enrolled in carry the Czech hikers' trail sign, a square of
+   three equal bands with the trail's colour in the middle one */
 .pl-tag::before,
 .sheet-mine::before,
 .view-list .pl-time::before {
