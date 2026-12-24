@@ -64,7 +64,7 @@ final class NextUpTest extends BrowserTestCase
         // one and the next two
         self::waitFor('return (function () { ' . self::SHOWN . ' })() === "31";');
         self::assertSame('Můj program', self::script('return document.querySelector("[data-next-up] h2").textContent;'));
-        self::assertSame(['31: Právě · do 15:00', '45: 11:00 · Nástěnka', '50: 16:00'], self::script(self::SHOWN_LEADS));
+        self::assertSame(['31: Právě · do 15:00', '45: Zítra 11:00 · Nástěnka', '50: Zítra 16:00'], self::script(self::SHOWN_LEADS));
 
         // within the hour: how long until it starts
         self::script('window.pgClock = function () { return Date.parse("2026-09-19T10:30:00+02:00"); }; document.dispatchEvent(new Event("pg:tick"));');

@@ -257,6 +257,15 @@ final class HomeModelTest extends TestCase
         self::assertSame('14:00 · Les', self::lead('2026-09-19T14:00:00+02:00', '14:00', 'do 15:00', 'Les', $now));
     }
 
+    /** Beyond today a bare time would read as today's; tests/js/home.test.js pins the same strings for the script. */
+    public function testALeadOnAnotherDayNamesTheDay(): void
+    {
+        $lead = static fn(string $now): string => self::lead('2026-09-20T10:00:00+02:00', '10:00', 'do 11:00', 'Les', $now);
+        self::assertSame('Zítra 10:00 · Les', $lead('2026-09-19T18:00:00+02:00'));
+        self::assertSame('ne 20. 9. 10:00 · Les', $lead('2026-09-18T18:00:00+02:00'));
+        self::assertSame('10:00 · Les', $lead('2026-09-20T00:10:00+02:00'));
+    }
+
     /**
      * The boundaries, pinned for the script by tests/js/home.test.js's "nextLead on the
      * boundaries, as HomeModel::lead": a programme starting now runs, the minutes round up,

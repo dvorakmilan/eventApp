@@ -125,9 +125,10 @@ final class HomeModel
      * A card's lead line at $now, word for word as nextLead() in www/js/home/nextup.js writes
      * it, so the server's copy and the device clock's agree: a started programme
      * "Právě · do 12:30", one starting within the hour (exactly an hour included)
-     * "Za 25 min · 14:00", the minutes rounded up, else "14:00"; each followed by
-     * " · <place>" when there is one (an empty place is none). Compared to the
-     * millisecond, as Date.parse() does.
+     * "Za 25 min · 14:00", the minutes rounded up, else "14:00" today, "Zítra 14:00" on the
+     * next Prague day and "ne 13. 6. 14:00" beyond it, since a bare time reads as today's;
+     * each followed by " · <place>" when there is one (an empty place is none). Compared to
+     * the millisecond, as Date.parse() does.
      */
     public static function lead(\DateTimeImmutable $start, string $time, string $until, ?string $location, \DateTimeImmutable $now): string
     {
@@ -140,7 +141,14 @@ final class HomeModel
             return 'Za ' . (int) ceil($ahead / 60_000) . ' min · ' . $time . $place;
         }
 
-        return $time . $place;
+        $day = self::prague($start)->format('Y-m-d');
+        $prefix = match (self::daysUntil($day, $now)) {
+            0 => '',
+            1 => 'Zítra ',
+            default => Times::dayLabel($day) . ' ',
+        };
+
+        return $prefix . $time . $place;
     }
 
     private static function prague(\DateTimeImmutable $at): \DateTimeImmutable

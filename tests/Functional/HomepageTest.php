@@ -320,8 +320,8 @@ final class HomepageTest extends AppTestCase
                 ['10', ' hidden', ''],
                 ['26', ' hidden', ''],
                 ['31', '', 'Za 30 min · 14:00'],
-                ['45', '', '11:00 · Nástěnka'],
-                ['50', '', '16:00'],
+                ['45', '', 'Zítra 11:00 · Nástěnka'],
+                ['50', '', 'Zítra 16:00'],
             ],
             array_map(static fn(array $card): array => [$card[1], $card[2], $card[3]], $cards),
         );
@@ -329,7 +329,7 @@ final class HomepageTest extends AppTestCase
         self::assertStringContainsString('<h2>Můj program</h2>', $html);
         // 45: Street magic, 11:00–15:00 on 19 Sep at Nástěnka, in the section Kulturní
         self::assertMatchesRegularExpression('#<a class="link-card is-highlight next-card" href="/korbo26/programy/moje\#section-3-program-45" data-key="45" data-start="2026-09-19T11:00:00\+02:00" data-end="2026-09-19T15:00:00\+02:00" data-time="11:00" data-until="do 15:00" data-location="Nástěnka" data-deep-link>#', $html);
-        self::assertMatchesRegularExpression('#data-key="45".*?<p class="next-lead" data-next-lead>11:00 · Nástěnka</p>.*?<p class="next-section">Kulturní</p>#s', $html);
+        self::assertMatchesRegularExpression('#data-key="45".*?<p class="next-lead" data-next-lead>Zítra 11:00 · Nástěnka</p>.*?<p class="next-section">Kulturní</p>#s', $html);
         // 31 has no location: no attribute, so the shell leaves the place out
         self::assertMatchesRegularExpression('#data-key="31" data-start="[^"]+" data-end="[^"]+" data-time="14:00" data-until="do 15:00" data-deep-link>#', $html);
         // after today's notifications, before the install card

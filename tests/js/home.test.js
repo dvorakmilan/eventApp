@@ -1,5 +1,5 @@
 import {czechDays, dateLabel, daysUntil} from '/js/home/countdown.js';
-import {nextLead, shownCards} from '/js/home/nextup.js';
+import {dayPrefix, nextLead, shownCards} from '/js/home/nextup.js';
 import {assert, test} from './harness.js';
 
 const at = iso => Date.parse(iso);
@@ -44,6 +44,16 @@ test('nextLead reads as HomeModel::lead at the same moment', () => {
 		nextLead({start: '2026-09-19T14:00:00+02:00', end: '2026-09-19T15:00:00+02:00', time: '14:00', until: 'do 15:00', location: 'Les'}, now),
 		'14:00 · Les',
 	);
+});
+
+/** Beyond today a bare time would read as today's; HomeModelTest pins the same strings for the server. */
+test('nextLead names the day of a start that is not today, as HomeModel::lead', () => {
+	const sunday = {start: '2026-09-20T10:00:00+02:00', end: '2026-09-20T11:00:00+02:00', time: '10:00', until: 'do 11:00', location: 'Les'};
+	assert.equal(nextLead(sunday, at('2026-09-19T18:00:00+02:00')), 'Zítra 10:00 · Les');
+	assert.equal(nextLead(sunday, at('2026-09-18T18:00:00+02:00')), 'ne 20. 9. 10:00 · Les');
+	assert.equal(nextLead(sunday, at('2026-09-20T00:10:00+02:00')), '10:00 · Les');
+	// 22:30 UTC on the 18th is already the 19th in Prague
+	assert.equal(dayPrefix(Date.parse(sunday.start), at('2026-09-18T22:30:00Z')), 'Zítra ');
 });
 
 /**

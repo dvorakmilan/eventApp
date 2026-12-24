@@ -6,8 +6,29 @@
  * zone still reads the event's own.
  */
 
+import {pragueDay} from '../ui/clock.js';
+import {daysUntil} from './countdown.js';
+
 export const NEXT_SHOWN = 3;
 const HOUR = 3600000;
+
+// the weekday in short, as Programs\Times::dayLabel() names it
+const SHORT_DAYS = ['ne', 'po', 'út', 'st', 'čt', 'pá', 'so'];
+
+/** What a start on another day than today is prefixed with: "Zítra ", "ne 13. 6. ", '' for today. */
+export function dayPrefix(startMs, nowMs) {
+	const day = pragueDay(startMs);
+	const ahead = daysUntil(day, nowMs);
+	if (ahead <= 0) {
+		return '';
+	}
+	if (ahead === 1) {
+		return 'Zítra ';
+	}
+	const [year, month, date] = day.split('-').map(Number);
+
+	return SHORT_DAYS[new Date(Date.UTC(year, month - 1, date)).getUTCDay()] + ' ' + date + '. ' + month + '. ';
+}
 
 /** The lead line of a card ({start, end, time, until, location}: a card's dataset) at nowMs. */
 export function nextLead(card, nowMs) {
@@ -20,7 +41,7 @@ export function nextLead(card, nowMs) {
 		return 'Za ' + Math.ceil((start - nowMs) / 60000) + ' min · ' + card.time + place;
 	}
 
-	return card.time + place;
+	return dayPrefix(start, nowMs) + card.time + place;
 }
 
 /** The indexes of the cards shown at nowMs: those not yet over, in order, at most limit. */

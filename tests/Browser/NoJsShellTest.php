@@ -175,7 +175,7 @@ final class NoJsShellTest extends NoJsTestCase
             self::assertNotSame('', $lead, 'every card shown has its lead');
         }
         // 31 starts within the hour, 45 and 50 come next (korbo26's fixture participant)
-        self::assertSame(['Za 30 min · 14:00', '11:00 · Nástěnka', '16:00'], $leads);
+        self::assertSame(['Za 30 min · 14:00', 'Zítra 11:00 · Nástěnka', 'Zítra 16:00'], $leads);
     }
 
     /**
