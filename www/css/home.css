@@ -47,6 +47,30 @@ article.link-card .btn {
 	margin-top: 8px;
 }
 
+/* the days are the message, so they are what is large */
+.link-card.countdown h3 {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	column-gap: 8px;
+}
+
+.countdown-lead {
+	flex: 1 0 100%;
+	font-size: var(--fs-md);
+	font-weight: 400;
+}
+
+.link-card.countdown [data-countdown-days] {
+	font-size: var(--fs-3xl);
+	line-height: 1.05;
+	font-variant-numeric: tabular-nums;
+}
+
+.link-card.countdown [data-countdown-unit] {
+	font-size: var(--fs-xl);
+}
+
 .link-card.countdown[hidden] {
 	display: none;
 }
@@ -123,10 +147,64 @@ article.link-card .btn {
 	margin: 0;
 }
 
+.next-name {
+	font-size: var(--fs-lg);
+	line-height: 1.3;
+}
+
 .next-lead,
 .next-section {
 	font-size: var(--fs-sm);
 	font-weight: 400;
+}
+
+/* What is on now is the answer Domů is opened for, so it alone keeps the tonal fill, says
+   its state in bold and shows how much of it is gone; what comes next are plain boxes. */
+.link-card.next-card:not([data-running]),
+.link-card.next-card:not([data-running]):visited {
+	background-color: var(--surface);
+	color: var(--on-surface);
+}
+
+.next-card[data-running] .next-name {
+	font-size: var(--fs-xl);
+}
+
+.next-card[data-running] .next-lead {
+	font-size: var(--fs-md);
+	font-weight: 700;
+}
+
+.next-progress {
+	display: none;
+}
+
+.next-card[data-running] .next-progress {
+	display: block;
+	position: relative;
+	height: 6px;
+	margin-top: 12px;
+	border-radius: 3px;
+	overflow: hidden;
+}
+
+/* the track and the gone part are the card's own ink, so they read on any fill */
+.next-progress::before,
+.next-progress::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background-color: currentColor;
+}
+
+.next-progress::before {
+	opacity: 0.25;
+}
+
+.next-progress::after {
+	right: auto;
+	width: var(--done, 0%);
+	border-radius: 3px;
 }
 
 .next-section {

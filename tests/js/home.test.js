@@ -1,5 +1,5 @@
 import {czechDays, dateLabel, daysUntil} from '/js/home/countdown.js';
-import {dayPrefix, nextLead, shownCards} from '/js/home/nextup.js';
+import {dayPrefix, done, nextLead, shownCards} from '/js/home/nextup.js';
 import {assert, test} from './harness.js';
 
 const at = iso => Date.parse(iso);
@@ -68,6 +68,14 @@ test('nextLead on the boundaries, as HomeModel::lead', () => {
 	assert.equal(nextLead(ten, at('2026-09-19T09:00:00+02:00')), 'Za 60 min · 10:00');
 	assert.equal(nextLead(ten, at('2026-09-19T08:59:59+02:00')), '10:00');
 	assert.equal(nextLead({...ten, location: ''}, at('2026-09-19T08:00:00+02:00')), '10:00');
+});
+
+test('done: the share of a programme that is gone, as HomeModel::done', () => {
+	const two = {start: '2026-09-19T10:00:00+02:00', end: '2026-09-19T12:00:00+02:00'};
+	assert.equal(done(two, at('2026-09-19T09:00:00+02:00')), 0);
+	assert.equal(done(two, at('2026-09-19T10:40:00+02:00')), 33);
+	assert.equal(done(two, at('2026-09-19T13:00:00+02:00')), 100);
+	assert.equal(done({start: two.start, end: two.start}, at('2026-09-19T13:00:00+02:00')), 0);
 });
 
 test('shownCards: the running one and the next two, never an ended one', () => {

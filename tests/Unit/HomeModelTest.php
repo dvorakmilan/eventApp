@@ -257,6 +257,15 @@ final class HomeModelTest extends TestCase
         self::assertSame('14:00 · Les', self::lead('2026-09-19T14:00:00+02:00', '14:00', 'do 15:00', 'Les', $now));
     }
 
+    /** The bar of the programme under way; tests/js/home.test.js pins the same shares for the script. */
+    public function testDoneIsTheShareOfTheProgrammeThatIsGone(): void
+    {
+        $done = static fn(string $now): int => HomeModel::done(new \DateTimeImmutable('2026-09-19T10:00:00+02:00'), new \DateTimeImmutable('2026-09-19T12:00:00+02:00'), new \DateTimeImmutable($now));
+        self::assertSame(0, $done('2026-09-19T09:00:00+02:00'));
+        self::assertSame(33, $done('2026-09-19T10:40:00+02:00'));
+        self::assertSame(100, $done('2026-09-19T13:00:00+02:00'));
+    }
+
     /** Beyond today a bare time would read as today's; tests/js/home.test.js pins the same strings for the script. */
     public function testALeadOnAnotherDayNamesTheDay(): void
     {

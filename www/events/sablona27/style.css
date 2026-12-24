@@ -135,6 +135,22 @@ div.news {
 	color: inherit;
 }
 
+/* during it, the programme under way is */
+.link-card.next-card[data-running], .link-card.next-card[data-running]:visited {
+	padding: 18px 20px;
+	background-color: var(--role-hero, var(--state));
+	color: var(--role-on-hero, var(--on-state));
+}
+
+.next-card[data-running] .next-section {
+	color: inherit;
+}
+
+/* the muted ink is already the quiet step; faded on top of it the line falls under AA */
+.next-section {
+	opacity: 1;
+}
+
 /* --- Program --------------------------------------------------------------- */
 
 /* the strip starts on the content's left edge */

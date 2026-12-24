@@ -10,7 +10,8 @@ namespace App\Module\Home\View;
  * start and the end as Prague wall-clock times, the place as given (only an empty one is
  * none), the title of its section and the section's id, which the card's deep link names
  * (0 for none), whether the server shows the card and its lead line. `start` and `end` are
- * DATE_ATOM instants. A Moje row is not shown and has no lead until forCard() says otherwise.
+ * DATE_ATOM instants; `running` and `done` (whole percent of its time gone) mark the one
+ * under way. A Moje row is not shown and has no lead until forCard() says otherwise.
  */
 final readonly class NextItem
 {
@@ -31,10 +32,12 @@ final readonly class NextItem
         public bool $dimmed,
         public bool $shown,
         public string $lead,
+        public bool $running = false,
+        public int $done = 0,
     ) {}
 
     /** A copy with what Domů's card says in place of the list row's. */
-    public function forCard(string $time, string $until, ?string $location, ?string $section, int $sectionId, bool $shown, string $lead): self
+    public function forCard(string $time, string $until, ?string $location, ?string $section, int $sectionId, bool $shown, string $lead, bool $running, int $done): self
     {
         return new self(
             $this->id,
@@ -53,6 +56,8 @@ final readonly class NextItem
             $this->dimmed,
             $shown,
             $lead,
+            $running,
+            $done,
         );
     }
 }

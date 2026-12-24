@@ -44,6 +44,14 @@ export function nextLead(card, nowMs) {
 	return dayPrefix(start, nowMs) + card.time + place;
 }
 
+/** How much of a programme is gone at nowMs, in whole percent, as HomeModel::done(). */
+export function done(card, nowMs) {
+	const start = Date.parse(card.start);
+	const length = Date.parse(card.end) - start;
+
+	return length <= 0 ? 0 : Math.floor((100 * Math.min(Math.max(nowMs - start, 0), length)) / length);
+}
+
 /** The indexes of the cards shown at nowMs: those not yet over, in order, at most limit. */
 export function shownCards(cards, nowMs, limit) {
 	const shown = [];
@@ -69,6 +77,15 @@ export function drawNextUp(nowMs) {
 				if (lead && lead.textContent !== text) {
 					lead.textContent = text;
 				}
+				const bar = card.querySelector('[data-next-progress]');
+				const share = done(card.dataset, nowMs) + '%';
+				if (bar && bar.style.getPropertyValue('--done') !== share) {
+					bar.style.setProperty('--done', share);
+				}
+			}
+			const running = show && Date.parse(card.dataset.start) <= nowMs;
+			if (card.hasAttribute('data-running') !== running) {
+				card.toggleAttribute('data-running', running);
 			}
 			if (card.hidden === show) {
 				card.hidden = !show;

@@ -151,6 +151,15 @@ final class HomeModel
         return $prefix . $time . $place;
     }
 
+    /** How much of a programme is gone at $now, in whole percent, 0 before it starts; done() in nextup.js. */
+    public static function done(\DateTimeImmutable $start, \DateTimeImmutable $end, \DateTimeImmutable $now): int
+    {
+        $length = (int) $end->format('Uv') - (int) $start->format('Uv');
+        $gone = (int) $now->format('Uv') - (int) $start->format('Uv');
+
+        return $length <= 0 ? 0 : (int) floor(100 * min(max($gone, 0), $length) / $length);
+    }
+
     private static function prague(\DateTimeImmutable $at): \DateTimeImmutable
     {
         return $at->setTimezone(Zone::prague());
@@ -229,6 +238,8 @@ final class HomeModel
                 sectionId: $programme->sectionId,
                 shown: $shown,
                 lead: $shown ? self::lead($start, $time, $until, $location, $now) : '',
+                running: $shown && $start <= $now,
+                done: $shown ? self::done($start, $end, $now) : 0,
             );
         }
 
