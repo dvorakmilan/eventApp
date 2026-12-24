@@ -453,8 +453,7 @@ a:visited {
 	   line breaker anywhere to break; at 200% zoom one runs straight out of the
 	   column, and body { overflow-x: hidden } then puts it out of reach for good */
 	overflow-wrap: anywhere;
-	/* the one button of the app: there is no secondary kind. A block that needs it to
-	   look different says so itself, by where the button stands */
+	/* the main thing to do on a screen; .is-quiet below is for everything beside it */
 	background-color: var(--action);
 	color: var(--on-action);
 	border-radius: var(--radius-pill);
@@ -464,6 +463,45 @@ a:visited {
 	font-size: var(--fs-md);
 	font-weight: 700;
 	text-align: center;
+}
+
+/* The secondary button: a setting, a way back, a cancel. Tonal, so that a screen has one
+   filled action; the same size and target, so it is as easy to hit. */
+.btn.is-quiet,
+.btn.is-quiet:visited {
+	background-color: var(--tonal);
+	color: var(--on-tonal);
+}
+
+/* States: the fill moves towards its own ink, so every event and both modes get them
+   without a colour of their own. Hover only where there is a pointer that can. */
+@media (hover: hover) {
+	.btn:hover {
+		background-color: color-mix(in srgb, var(--action) 90%, var(--on-action));
+	}
+
+	.btn.is-quiet:hover {
+		background-color: color-mix(in srgb, var(--tonal) 90%, var(--on-tonal));
+	}
+}
+
+.btn:active {
+	background-color: color-mix(in srgb, var(--action) 80%, var(--on-action));
+}
+
+.btn.is-quiet:active {
+	background-color: color-mix(in srgb, var(--tonal) 80%, var(--on-tonal));
+}
+
+/* the question of a two-tap button (shell/confirm.js) is the screen's action now */
+.btn.is-quiet[data-confirming] {
+	background-color: var(--action);
+	color: var(--on-action);
+}
+
+.btn[disabled]:not([aria-busy="true"]) {
+	opacity: 0.5;
+	cursor: default;
 }
 
 /* a box already keeps its own side */
