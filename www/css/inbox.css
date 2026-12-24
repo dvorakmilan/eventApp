@@ -75,18 +75,38 @@
 }
 
 .inbox-kinds legend {
-	margin: 0 0 4px;
+	margin: 0 0 8px;
 	padding: 0;
 }
 
-/* the whole line is the radio's target, and at least a fingertip tall */
+.inbox-kinds legend,
+.inbox-form > label {
+	font-weight: 700;
+}
+
+.inbox-form > label {
+	margin-top: 20px;
+}
+
+/* the whole block is the radio's target, at least a fingertip tall, and the chosen one
+   changes its ground as well as its dot */
 .stacked-form .inbox-kind {
 	display: flex;
 	align-items: center;
-	gap: 10px;
-	min-height: 44px;
-	margin: 0;
+	gap: 12px;
+	min-height: 52px;
+	margin: 0 0 4px;
+	padding: 10px 14px;
+	border-radius: var(--radius);
+	background-color: var(--surface);
+	color: var(--on-surface);
 	cursor: pointer;
+}
+
+.stacked-form .inbox-kind:has(input:checked) {
+	background-color: var(--tonal);
+	color: var(--on-tonal);
+	font-weight: 700;
 }
 
 /* .stacked-form stretches every input across the column; a radio keeps its own size */
@@ -96,17 +116,18 @@
 	width: 20px;
 	height: 20px;
 	margin: 0;
-	accent-color: var(--action);
+	accent-color: var(--emphasis);
 }
 
 /* the promise line is the help kind's note, indented under its label's text */
 .inbox-promise {
-	margin: 0 0 4px 30px;
+	margin: 0 0 12px 46px;
 	font-size: var(--fs-sm);
 }
 
 .inbox-optional {
 	font-size: var(--fs-sm);
+	font-weight: 400;
 	opacity: 0.8;
 }
 
