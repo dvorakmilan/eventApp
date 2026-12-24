@@ -757,15 +757,6 @@
 	line-height: 1.6;
 }
 
-/* a description is plain text whose line breaks are meant (kissj's API contract 3.0) */
-.pl-perex {
-	margin: 0;
-	font-size: var(--fs-sm);
-	line-height: 1.35;
-	white-space: pre-line;
-	overflow-wrap: anywhere;
-}
-
 /* --- programme detail, as a bottom sheet --------------------------------- */
 
 /* hidden rather than display:none, so the closing slide has something to play on */

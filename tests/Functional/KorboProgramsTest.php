@@ -187,7 +187,7 @@ final class KorboProgramsTest extends AppTestCase
         // programme 50, Pevnost Boyard, is on the fixture participant's list
         $text = "Zahrej si originální deskovku známé francouzské kultovní televizní gameshow. U této hry nebudeš jen sedět. Zažij netradiční úkoly za zvuků originální hudby. Zvítězí tvůj tým a dotkneš se legendárního pokladu?\n\nHra je pro 2-4 týmy a jeden tým může tvořit 2-6 hráčů.\n\nSraz u nástěnky.";
         self::assertStringContainsString('<p class="sheet-perex">' . $text . '</p>', $html);
-        self::assertStringContainsString('<p class="pl-perex">' . $text . '</p>', $html);
+        self::assertStringNotContainsString('pl-perex', $html, 'the description is the sheet\'s alone');
         // what used to be a Markdown hard break (two trailing spaces) is a plain line break
         self::assertStringContainsString("<p class=\"sheet-perex\">Máme frisbee, máme louku!\nUděláme dvě čáry!\nZahrajeme přátelskou hru frisbee!\n(kdo nezná, rychle se naučí)</p>", $html);
 
@@ -195,7 +195,7 @@ final class KorboProgramsTest extends AppTestCase
         $css = CoreStylesheet::read();
         preg_match_all('/<(\w+) class="([\w-]*perex[\w-]*)"/', (string) file_get_contents(dirname(__DIR__, 2) . '/templates/programs.twig'), $perexes);
         // the second sheet-perex is an organiser's message in the sheet, plain text like the perex
-        self::assertSame(['pl-perex', 'sheet-perex', 'sheet-perex'], $perexes[2]);
+        self::assertSame(['sheet-perex', 'sheet-perex'], $perexes[2]);
         foreach ($perexes[2] as $class) {
             self::assertMatchesRegularExpression('/\n\.' . $class . ' \{[^}]*white-space: pre-line;/', $css, $class);
         }

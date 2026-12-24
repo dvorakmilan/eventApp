@@ -3,7 +3,7 @@
 {# Přehled and Moje are one list component: every day of the given programmes under its
    own sticky heading, in its own view container. The morph matches keys among siblings,
    so the two views may reuse the day keys and the programme ids. Dimming is Přehled's
-   only; the perex is Moje's, where the list is short enough to carry it. #}
+   only. A row is what, when and where; the description is the sheet's. #}
 {% macro dayList(kind, days) %}
 	{% for day in days %}
 		{# Each list's days carry ids of their own, since both lists are in the document:
@@ -31,7 +31,6 @@
 					   the sheet carries the photos. The frame is keyed for the morph, and the thumb's
 					   class is the script's (gallery.js marks it is-loaded), as the gallery's are. #}
 					{% if item.thumb %}<span class="pl-thumb-frame" data-key="thumb" aria-hidden="true">{% include '_photo_mark.twig' %}<img class="pl-thumb" src="{{ item.thumb }}" alt="" loading="lazy" decoding="async" crossorigin="anonymous" data-photo data-morph-keep="class"></span>{% endif %}
-					{% if kind == 'list' and item.perex %}<p class="pl-perex">{{ item.perex }}</p>{% endif %}
 				</article>
 			{% endfor %}
 		</section>

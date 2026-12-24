@@ -55,7 +55,7 @@ final class HomepageTest extends AppTestCase
     public function testLongUrlsWrapInsteadOfBeingClipped(): void
     {
         $css = CoreStylesheet::read();
-        foreach (['.news-body', '.sheet-perex', '.pl-perex'] as $selector) {
+        foreach (['.news-body', '.sheet-perex'] as $selector) {
             self::assertMatchesRegularExpression('/' . preg_quote($selector, '/') . '\s*\{[^}]*overflow-wrap:\s*anywhere/', $css, $selector);
         }
     }

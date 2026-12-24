@@ -8,7 +8,7 @@ namespace App\Module\Programs\View;
  * One row of Přehled or Moje (DayListBuilder): the programme and its section (the sheet's
  * hash, `#section-<sectionId>-program-<id>`, which the row links to), the start time, the
  * `do …` line (naming the end day of a run into another day), the range, the start and the
- * end as DATE_ATOM instants, the trimmed place (null when empty), the perex, and whether
+ * end as DATE_ATOM instants, the trimmed place (null when empty), and whether
  * the programme is the participant's and whether it steps back (only when the personal
  * list was read), the first photo's thumbnail URL (null when it has none) and the
  * section's name (null when the source lists none for it).
@@ -25,7 +25,6 @@ final readonly class ListItem
         public string $start,
         public string $end,
         public ?string $location,
-        public ?string $perex,
         public bool $registered,
         public bool $dimmed,
         public ?string $thumb = null,

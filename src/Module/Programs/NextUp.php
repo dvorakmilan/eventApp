@@ -43,7 +43,6 @@ final class NextUp
                     location: $item->location,
                     section: null,
                     sectionId: 0,
-                    perex: $item->perex,
                     registered: $item->registered,
                     dimmed: $item->dimmed,
                     // which cards show, and what they lead with, is HomeModel's call (forCard())

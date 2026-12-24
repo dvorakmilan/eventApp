@@ -61,7 +61,6 @@ final class DayListBuilder
                         start: Times::instant($start),
                         end: Times::instant($end),
                         location: $location === '' ? null : $location,
-                        perex: $p->perex,
                         registered: $registered,
                         // a preregistered programme is never dimmed: see TimelineBuilder::buildCard()
                         dimmed: $mineRead && !$registered && !$p->preregistered,
