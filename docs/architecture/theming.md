@@ -34,7 +34,7 @@ One role sits beside `structure` rather than inside it: `signature`/`on-signatur
 
 ## sablona27's waymark
 
-sablona27 marks what the reader is enrolled in with the Czech hikers' trail sign: a square of three equal bands, the middle one `state` and the outer two its own role `mark`. It stands before `Zapsáno` and `Tvůj program`, at each start in Moje, and for a place on the plan. In the event's stylesheet the active tab is one rounded shape of `state` round the icon and the label together, both in `on-state` (the core and the other events fill the whole tile), and the view switcher is a `surface` tray with the `view-state` segment sliding in it, set 8px in from the sides, so the two rows of the bottom chrome no longer meet as two filled blocks.
+sablona27 marks what the reader is enrolled in with the Czech hikers' trail sign: a square of three equal bands, the middle one `state` and the outer two its own role `mark`. It stands before `Zapsáno` and `Tvůj program`, at each start in Moje, and for a place on the plan. In the event's stylesheet the active tab is one square-cornered block of `state` round the icon and the label together, both in `on-state` (the core and the other events fill the whole tile), and the view switcher is a `surface` tray with the `view-state` segment sliding in it, set 8px in from the sides, so the two rows of the bottom chrome no longer meet as two filled blocks.
 
 ## Fallbacks and the hand-authored sets
 
