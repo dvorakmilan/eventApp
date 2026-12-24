@@ -51,9 +51,30 @@ div.news {
 	justify-content: flex-start;
 }
 
+/* the mark stands on kissj's page background, the skaut mozaika (kissj's
+   public/background_mozaika_*.svg without the ground rectangle, so the page's own ground shows
+   through): the image's box is a band across the screen, right under the app bar, whose foot
+   fades into the page. One tile per drawing of the mark, so the mode picks it. */
 .screen[data-tab="homepage"] > img.mainLogo {
-	width: 144px;
-	margin-block: 4px 8px;
+	box-sizing: border-box;
+	width: 100%;
+	max-width: none;
+	height: 128px;
+	max-height: none;
+	margin-block: calc(-1 * var(--gutter)) 0;
+	padding: 32px calc(50% - 72px);
+	object-fit: contain;
+	background-position: center;
+	-webkit-mask-image: linear-gradient(currentColor 75%, transparent);
+	mask-image: linear-gradient(currentColor 75%, transparent);
+}
+
+img.mainLogo.mode-light-only {
+	background-image: url("mozaika-light.svg");
+}
+
+img.mainLogo.mode-dark-only {
+	background-image: url("mozaika-dark.svg");
 }
 
 /* the bar's fill runs on past the bottom edge: a scaled or notched screen leaves a sliver
