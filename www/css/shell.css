@@ -350,11 +350,6 @@ main > .screen[hidden] {
 	line-height: 1.15;
 	text-decoration: none;
 	color: var(--on-structure);
-	/* An inactive tab steps back by fading its ink into the bar, which means the ink
-	   it ends up with is the one that owes AA, not the one declared. At 0.6 obrok19's
-	   soft grey landed on its own pale bar at 3.31:1 — below AA for an 11px label.
-	   0.75 is the step where every shipped pairing clears it: obrok19 4.76:1. */
-	opacity: 0.75;
 }
 
 .tab i {
@@ -387,7 +382,6 @@ main > .screen[hidden] {
 
 .tab.is-active,
 .tab.is-active:visited {
-	opacity: 1;
 	color: var(--on-state);
 	font-weight: 700;
 }
@@ -648,7 +642,6 @@ textarea,
 
 .empty {
 	padding: 32px 24px;
-	opacity: 0.8;
 }
 
 /* The second and last surface tier: a content block sitting on the page ground.
@@ -804,10 +797,6 @@ div.news {
 	padding: 8px 10px;
 	color: var(--on-structure);
 	font-size: var(--fs-md);
-	/* same arithmetic as .tab in the bottom bar: what a faded label owes AA on is
-	   the ink it is painted with, not the ink it declares. 0.6 was 3.31:1 on
-	   obrok19's pale switcher. */
-	opacity: 0.75;
 }
 
 /* the view pills (Program's and Místa's) are links: shell.css's a:visited outranks
@@ -832,7 +821,6 @@ div.news {
 .tabs-tab[aria-selected="true"] {
 	color: var(--on-state);
 	font-weight: 700;
-	opacity: 1;
 }
 
 .tabs-tab:focus-visible {

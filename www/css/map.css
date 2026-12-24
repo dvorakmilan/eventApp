@@ -22,18 +22,6 @@ div.map iframe {
 	margin-bottom: 12px;
 }
 
-/* With the plan beside it the note ends in a tonal "Zobrazit plán" button, which
-   .empty's 0.8 opacity would push under AA (under AA on a light set): the note
-   stays opaque and only its sentence takes the fade. Two classes, to outrank .empty,
-   which comes later. */
-.empty.map-offline-plan {
-	opacity: 1;
-}
-
-.map-offline-text {
-	opacity: 0.8;
-}
-
 /* --- two maps: Google and the handbook's plan ----------------------------- */
 
 /* The same column as the Program screen: the active view takes the height, the pill

@@ -17,11 +17,9 @@
 		   It must stay the map's next sibling — that is how offline.js finds it. #}
 		{# The note's control stays a <button>, not a link like the pills: only a script
 		   ever shows the note. #}
-		{# With the plan beside it the note carries a button, which may not take .empty's
-		   fade (a .btn at 0.8 opacity falls under AA): the note then stays opaque
-		   and only its sentence is faded. #}
+		{# With the plan beside it the note carries a button to it. #}
 		{% if withPlan %}
-		<p class="empty map-offline map-offline-plan" data-map-offline hidden><span class="map-offline-text">Mapa potřebuje připojení.</span> <button type="button" class="btn" data-map-view="plan">Zobrazit plán</button></p>
+		<p class="empty map-offline" data-map-offline hidden>Mapa potřebuje připojení. <button type="button" class="btn" data-map-view="plan">Zobrazit plán</button></p>
 		{% else %}
 		<p class="empty map-offline" data-map-offline hidden>Mapa potřebuje připojení.</p>
 		{% endif %}

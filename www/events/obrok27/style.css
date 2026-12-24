@@ -43,16 +43,6 @@ textarea,
 	font-weight: 400;
 }
 
-/* the palette has no transparency, so text does not fade */
-.tab, .tab:visited,
-.tabs-tab,
-.link-card-note,
-.link-card-out,
-.credit,
-.pl-time {
-	opacity: 1;
-}
-
 /* --- app bar: the fill is a clipped layer and the bar's own box is not filled, so the step shows the content scrolling under the bar, by design --- */
 
 .appbar {

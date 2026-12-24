@@ -883,45 +883,30 @@ final class ThemingTest extends AppTestCase
     }
 
     /**
-     * A dimmed programme steps back but stays readable: Přehled's row is on-ground ink on
-     * the ground, and the timeline's card is its own ink on its own fill over the grid,
-     * both seen through the dimming's opacity. Composited the way the browser blends a
-     * group, each owes AA in every set; at 0.45 obrok19's light row was 2.3:1.
+     * Text is never faded: a line that steps back does it by its size and weight, in the same
+     * ink as the rest. Opacity is left to states (disabled, busy), to layers without text of
+     * their own (the backdrop, the gallery's dots, a loading photo, the hour lines, the hidden
+     * native radio) and to motion.css.
      */
-    public function testADimmedProgrammeKeepsItsInkAtAA(): void
+    public function testNoTextIsFadedByOpacity(): void
     {
-        $css = $this->css();
-        $opacities = [];
-        foreach (['.pl-item.is-dimmed', '.tl-card.is-dimmed'] as $selector) {
-            self::assertSame(1, preg_match('/opacity:\s*([0-9.]+)/', self::declarationsFor($css, $selector), $m), $selector);
-            $opacities[$selector] = (float) $m[1];
-        }
-
-        $checked = 0;
-        foreach (glob($this->eventsDir() . '/*/config.php') ?: [] as $path) {
-            $slug = basename(dirname($path));
-            foreach (\App\EventConfig::load($this->eventsDir(), $slug)->roles->toArray() as $mode => $set) {
-                $alpha = $opacities['.pl-item.is-dimmed'];
-                $checked++;
-                self::assertGreaterThanOrEqual(
-                    4.5,
-                    self::contrast(self::blend($set['on-ground'], $set['ground'], $alpha), $set['ground']),
-                    sprintf('%s/%s: a dimmed Přehled row at %s', $slug, $mode, $alpha),
-                );
-                if (isset($set['grid'], $set['grid-structure'], $set['on-grid-structure'])) {
-                    $alpha = $opacities['.tl-card.is-dimmed'];
-                    self::assertGreaterThanOrEqual(
-                        4.5,
-                        self::contrast(
-                            self::blend($set['on-grid-structure'], $set['grid'], $alpha),
-                            self::blend($set['grid-structure'], $set['grid'], $alpha),
-                        ),
-                        sprintf('%s/%s: a dimmed timeline card at %s', $slug, $mode, $alpha),
-                    );
+        $allowed = '/\[disabled\]|\[aria-busy|\.sheet-backdrop|\.gallery-dot|\[data-photo\]|\.tl-lines|\.mode-control input/';
+        $root = dirname(__DIR__, 2);
+        $files = [...(glob($root . '/www/css/*.css') ?: []), ...(glob($root . '/www/events/*/style.css') ?: [])];
+        $faded = [];
+        foreach ($files as $file) {
+            if (basename($file) === 'motion.css') {
+                continue;
+            }
+            $css = (string) preg_replace('#/\*.*?\*/#s', '', (string) file_get_contents($file));
+            preg_match_all('/([^{}]+)\{([^{}]*)\}/', $css, $rules, PREG_SET_ORDER);
+            foreach ($rules as [, $selector, $body]) {
+                if (preg_match('/(?<![-\w])opacity:/', $body) === 1 && preg_match($allowed, $selector) !== 1) {
+                    $faded[] = basename(dirname($file)) . '/' . basename($file) . ': ' . trim($selector);
                 }
             }
         }
-        self::assertSame(11, $checked, 'six events, eleven role sets');
+        self::assertSame([], $faded);
     }
 
     /**

@@ -523,20 +523,6 @@
 	font-weight: 700;
 }
 
-/* logged in, everything you are not registered for steps back — opacity, never a colour;
-   Přehled's rows the same way, and only there. Stepping back is not fading out: the ink
-   stays at AA on its ground in every shipped set (ThemingTest measures it), where 0.45
-   left it at 2.3:1. */
-.tl-card.is-dimmed {
-	opacity: 0.75;
-}
-
-/* A row steps back less: its times and places wear `muted`, lighter than body ink already,
-   and at 0.75 they fell to 3.8:1 on a light ground. */
-.pl-item.is-dimmed {
-	opacity: 0.85;
-}
-
 .tl-card:focus-visible {
 	outline-offset: -3px;
 	box-shadow: inset 0 0 0 5px var(--ground);
@@ -991,11 +977,10 @@
 	overflow-wrap: anywhere;
 }
 
-/* the section's description under the chip: muted, its line breaks kept */
+/* the section's description under the chip, its line breaks kept */
 .sheet-section-description {
 	margin: 4px 0 0;
 	font-size: var(--fs-sm);
-	opacity: 0.75;
 	white-space: pre-line;
 }
 

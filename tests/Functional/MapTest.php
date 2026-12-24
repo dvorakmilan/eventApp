@@ -64,13 +64,9 @@ final class MapTest extends AppTestCase
         // the offline note's control stays a button: only a script ever shows the note
         self::assertStringContainsString('<button type="button" class="btn" data-map-view="plan">Zobrazit plán</button>', $html);
         // the offline note stays the map's next sibling: www/js/map/offline.js finds it that way
-        self::assertMatchesRegularExpression('#</div>\s*<p class="empty map-offline map-offline-plan" data-map-offline hidden>#', $html);
+        self::assertMatchesRegularExpression('#</div>\s*<p class="empty map-offline" data-map-offline hidden>#', $html);
         self::assertMatchesRegularExpression('#<div class="map" data-map>\s*<iframe [^>]*></iframe>\s*</div>\s*<p class="empty map-offline#', $html);
-        // the button escapes .empty's fade: only the sentence is faded, the note is opaque
-        self::assertStringContainsString('<span class="map-offline-text">Mapa potřebuje připojení.</span> <button', $html);
-        $css = CoreStylesheet::read();
-        self::assertMatchesRegularExpression('/\.empty\.map-offline-plan \{\s*opacity: 1;/', $css);
-        self::assertMatchesRegularExpression('/\.map-offline-text \{\s*opacity: 0\.8;/', $css);
+        self::assertStringContainsString('Mapa potřebuje připojení. <button', $html);
     }
 
     /**
