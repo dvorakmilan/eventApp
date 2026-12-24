@@ -17,54 +17,51 @@
 		<img class="logo mainLogo" src="{{ event.assets.mainLogo }}" alt="{{ event.name }}">
 	{% endif %}
 
-	{# logged out, in every phase: the way in #}
-	{% if not home.paired %}
-		{% include '_pair_card.twig' %}
-	{% endif %}
-
 	{% if home.phase == 'before' %}
-		{% include '_install.twig' %}
-		{% include '_notifications.twig' %}
-
-		<h2 class="home-kicker">Co tě čeká</h2>
-		{% if home.window and home.window.state == 'before' %}
-			<article class="link-card"><h3>Přihlašování na programy</h3><p class="card-date">{{ home.window.label }}</p></article>
-		{% elseif home.window and home.window.state == 'open' %}
-			{% if home.paired %}
-				<article class="link-card"><h3>Výběr programů</h3><p class="card-date">{{ home.window.label }}</p><a class="btn" href="{{ url_for('programs-overview') }}">Vybrat programy</a></article>
-			{% else %}
-				<article class="link-card"><h3>Výběr programů</h3><p class="card-date">{{ home.window.label }}</p><p>Výběr programů je otevřený. Programy si můžeš prohlédnout v sekci Program.</p></article>
-			{% endif %}
-		{% endif %}
+		{# the countdown opens the screen: it is what a reader comes for before the start #}
 		{# www/js/home/countdown.js redraws the days from the device clock, and hides the card once the
 		   start has come: a copy cached the day before still counts right #}
 		{% set days = home.countdown.days %}
 		{% set unit = days == 1 ? 'den' : (days >= 2 and days <= 4 ? 'dny' : 'dní') %}
 		{% set countdown %}<h3>Potkáme se už za <span data-countdown-days>{{ days }}</span> <span data-countdown-unit>{{ unit }}</span></h3><p class="card-date">{{ home.countdown.range }}</p>{% endset %}
 		{% if 'programs' in event.features %}
-			<a class="link-card countdown" data-countdown data-start="{{ home.countdown.start }}" href="{{ url_for('programs') }}">{{ countdown }}</a>
+			<a class="link-card is-highlight countdown" data-countdown data-start="{{ home.countdown.start }}" href="{{ url_for('programs') }}">{{ countdown }}</a>
 		{% else %}
-			<div class="link-card countdown" data-countdown data-start="{{ home.countdown.start }}">{{ countdown }}</div>
+			<div class="link-card is-highlight countdown" data-countdown data-start="{{ home.countdown.start }}">{{ countdown }}</div>
 		{% endif %}
+
+		{# logged out, in every phase: the way in #}
+		{% if not home.paired %}
+			{% include '_pair_card.twig' %}
+		{% endif %}
+
+		{% if home.window and home.window.state in ['before', 'open'] %}
+			<h2 class="home-kicker">Co tě čeká</h2>
+		{% endif %}
+		{% if home.window and home.window.state == 'before' %}
+			<article class="link-card"><h3>Přihlašování na programy</h3><p class="card-date">{{ home.window.label }}</p></article>
+		{% elseif home.window and home.window.state == 'open' %}
+			{% if home.paired %}
+				<article class="link-card"><h3>Výběr programů</h3><p class="card-date">{{ home.window.label }}</p><a class="btn" href="{{ url_for('programs-overview') }}">Vybrat programy</a></article>
+			{% else %}
+				<article class="link-card"><h3>Výběr programů</h3><p class="card-date">{{ home.window.label }}</p><p>Výběr programů je otevřený. Programy si můžeš prohlédnout v sekci Program.</p><a class="btn is-quiet" href="{{ url_for('programs-overview') }}">Prohlédnout programy</a></article>
+			{% endif %}
+		{% endif %}
+
+		{# setting the phone up comes after what the event is about #}
+		{% include '_install.twig' %}
+		{% include '_notifications.twig' %}
 	{% else %}
+		{# logged out, in every phase: the way in #}
+		{% if not home.paired %}
+			{% include '_pair_card.twig' %}
+		{% endif %}
+
 		{# www/js/home/ and www/js/ui/reltime.js redraw the day and each relative time from the device clock, so a
 		   copy cached yesterday names today. Which notifications count as today's stays the
 		   server's choice: a copy read the next day still lists the day it was fetched on,
 		   each saying "včera …", until the network brings a fresh one. #}
 		<h2 class="home-date" data-home-date>{{ home.todayLabel }}</h2>
-		{% if 'info' in event.features %}
-			{# today's notifications as full cards, the same markup as on Informace #}
-			{% for item in home.news %}
-				<div class="news" data-key="message-{{ item.id }}">
-					<p><strong>{{ item.title }}</strong> <small class="news-when" data-sent-at="{{ item.at }}">{{ item.when }}</small></p>
-					{% if item.programme is not null %}<p class="news-programme">{{ item.programme }}</p>{% endif %}
-					{% if item.role is not null %}<p class="news-programme">Pro: {{ item.role }}</p>{% endif %}
-					<p class="news-body">{{ item.body }}</p>
-				</div>
-			{% endfor %}
-			<p><a class="btn is-quiet" href="{{ url_for('info') }}">Starší notifikace</a></p>
-		{% endif %}
-
 		{# The participant's programmes. Every one of theirs is here: the server shows the
 		   running one and the next two with their lead lines (HomeModel), which is what a reader
 		   without JavaScript sees, and hides the rest. www/js/home/nextup.js picks them again
@@ -83,6 +80,19 @@
 					</a>
 				{% endfor %}
 			</section>
+		{% endif %}
+
+		{% if 'info' in event.features %}
+			{# today's notifications as full cards, the same markup as on Informace #}
+			{% for item in home.news %}
+				<div class="news" data-key="message-{{ item.id }}">
+					<p><strong>{{ item.title }}</strong> <small class="news-when" data-sent-at="{{ item.at }}">{{ item.when }}</small></p>
+					{% if item.programme is not null %}<p class="news-programme">{{ item.programme }}</p>{% endif %}
+					{% if item.role is not null %}<p class="news-programme">Pro: {{ item.role }}</p>{% endif %}
+					<p class="news-body">{{ item.body }}</p>
+				</div>
+			{% endfor %}
+			<p><a class="btn is-quiet" href="{{ url_for('info') }}">Starší notifikace</a></p>
 		{% endif %}
 
 		{% include '_install.twig' %}

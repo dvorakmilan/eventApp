@@ -22,7 +22,7 @@ use Tests\FixedClock;
  */
 final class HomepageTest extends AppTestCase
 {
-    private const string PAIR_CARD = '<section class="link-card is-highlight pair-card" data-key="pair">';
+    private const string PAIR_CARD = '<section class="link-card pair-card" data-key="pair">';
 
     private function fixture(string $slug, array $overrides = []): \Slim\App
     {
@@ -77,12 +77,14 @@ final class HomepageTest extends AppTestCase
 
         self::assertStringContainsString('<h2 class="home-kicker">Co tě čeká</h2>', $html);
         self::assertStringContainsString('<article class="link-card"><h3>Přihlašování na programy</h3><p class="card-date">15. 3. 2097 · 18:00</p></article>', $html);
-        self::assertMatchesRegularExpression('#<a class="link-card countdown" data-countdown data-start="2098-06-02" href="/window-before/programy"><h3>Potkáme se už za <span data-countdown-days>\d+</span> <span data-countdown-unit>(den|dny|dní)</span></h3><p class="card-date">2\.–5\. 6\. 2098</p></a>#u', $html);
+        self::assertMatchesRegularExpression('#<a class="link-card is-highlight countdown" data-countdown data-start="2098-06-02" href="/window-before/programy"><h3>Potkáme se už za <span data-countdown-days>\d+</span> <span data-countdown-unit>(den|dny|dní)</span></h3><p class="card-date">2\.–5\. 6\. 2098</p></a>#u', $html);
         self::assertStringNotContainsString('home-date', $html);
         self::assertStringNotContainsString('Starší notifikace', $html);
         self::assertStringNotContainsString('data-next-up', $html);
-        // the window card comes before the countdown
-        self::assertLessThan(strpos($html, 'data-countdown'), strpos($html, 'Přihlašování na programy'));
+        // the countdown opens the screen: before the login card, the window card and the phone's setup
+        self::assertLessThan(strpos($html, self::PAIR_CARD), strpos($html, 'data-countdown'));
+        self::assertLessThan(strpos($html, 'Přihlašování na programy'), strpos($html, 'data-countdown'));
+        self::assertLessThan(strpos($html, 'data-install-card'), strpos($html, 'Přihlašování na programy'));
     }
 
     public function testWhileTheWindowIsOpenALoggedOutReaderIsToldWhereToLook(): void

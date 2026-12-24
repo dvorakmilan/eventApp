@@ -35,7 +35,7 @@ final class InboxPageTest extends AppTestCase
         $pane = $this->pane($html);
 
         self::assertSame(200, $response->getStatusCode());
-        self::assertMatchesRegularExpression('~^\s*<h2>Napiš organizátorům</h2>\s*<p\b[^>]*>Napsat můžeš po přihlášení\.</p>\s*<section class="link-card is-highlight pair-card"~u', $pane);
+        self::assertMatchesRegularExpression('~^\s*<h2>Napiš organizátorům</h2>\s*<p\b[^>]*>Napsat můžeš po přihlášení\.</p>\s*<section class="link-card pair-card"~u', $pane);
         self::assertStringContainsString('<a class="btn" href="/inbox/profil">Přihlásit se</a>', $pane);
         self::assertStringNotContainsString('<form', $this->screen($html));
         self::assertStringNotContainsString('nepiš a zavolej', $pane, 'the call buttons are for the form');

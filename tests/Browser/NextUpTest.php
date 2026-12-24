@@ -86,7 +86,7 @@ final class NextUpTest extends BrowserTestCase
         self::waitFor('return document.readyState === "complete";');
         $drawn = self::script(<<<'JS'
             const screen = document.querySelector('.screen:not([hidden])');
-            screen.insertAdjacentHTML('beforeend', '<a class="link-card countdown" data-countdown data-start="2027-05-19" href="#"><h3>Potkáme se už za <span data-countdown-days>0</span> <span data-countdown-unit>dní</span></h3><p>19.–23. 5. 2027</p></a>');
+            screen.insertAdjacentHTML('beforeend', '<a class="link-card is-highlight countdown" data-countdown data-start="2027-05-19" href="#"><h3>Potkáme se už za <span data-countdown-days>0</span> <span data-countdown-unit>dní</span></h3><p>19.–23. 5. 2027</p></a>');
             const card = screen.querySelector('[data-countdown]');
             const read = () => card.querySelector('[data-countdown-days]').textContent + ' ' + card.querySelector('[data-countdown-unit]').textContent + (card.hidden ? ' hidden' : '');
             const at = iso => { window.pgClock = () => Date.parse(iso); document.dispatchEvent(new Event('pg:tick')); return read(); };

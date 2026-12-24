@@ -51,6 +51,72 @@ article.link-card .btn {
 	display: none;
 }
 
+/* The countdown opens Domů before the start: a lead line, the number, the dates. The number
+   is the one thing on the screen in the largest step, on the wash of .is-highlight; the
+   markup stays one sentence, so a screen reader hears it as one. */
+.link-card.countdown,
+.link-card.countdown:visited {
+	position: relative;
+	padding-block: 18px;
+}
+
+.countdown h3 {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	column-gap: 8px;
+	font-size: var(--fs-md);
+	font-weight: 400;
+}
+
+/* the line break between the lead and the number */
+.countdown h3::after {
+	content: "";
+	order: 1;
+	flex-basis: 100%;
+}
+
+.countdown h3 > span {
+	order: 2;
+}
+
+.countdown [data-countdown-days],
+.countdown [data-countdown-unit] {
+	font-weight: 700;
+	line-height: 1.15;
+}
+
+.countdown [data-countdown-days] {
+	font-size: var(--fs-3xl);
+	font-variant-numeric: tabular-nums;
+}
+
+.countdown [data-countdown-unit] {
+	font-size: var(--fs-xl);
+}
+
+.link-card.countdown .card-date {
+	font-size: var(--fs-md);
+	color: inherit;
+}
+
+/* a card that is a link says so: a chevron in its own ink, on the right */
+a.link-card::after {
+	content: "";
+	flex: 0 0 auto;
+	width: 9px;
+	height: 9px;
+	border-top: 2px solid currentColor;
+	border-right: 2px solid currentColor;
+	transform: rotate(45deg);
+}
+
+a.link-card.countdown::after {
+	position: absolute;
+	top: calc(50% - 5px);
+	right: var(--box-pad);
+}
+
 /* the two headings that open a half of the screen */
 .home-kicker,
 .home-date {
@@ -148,7 +214,7 @@ article.link-card .btn {
 	overflow-wrap: anywhere;
 }
 
-/* the one the organisers want pressed: the same tonal wash as the link CTA */
+/* the one that matters most on its screen: the countdown, the reader's next programme */
 .link-card.is-highlight,
 .link-card.is-highlight:visited {
 	background-color: var(--tonal);
@@ -170,6 +236,9 @@ article.link-card .btn {
 	flex: 1 1 auto;
 	min-width: 0;
 	font-size: var(--fs-md);
+}
+
+.next-name {
 	font-weight: 700;
 }
 
@@ -210,6 +279,11 @@ img.logo {
 
 .screen[data-tab="homepage"] > * {
 	margin: 0;
+}
+
+/* a heading belongs to what follows it */
+.screen[data-tab="homepage"] > h2 {
+	margin-block: 16px 0;
 }
 
 /* the column's own top margin is zeroed with the rest; the mark keeps a little air */
