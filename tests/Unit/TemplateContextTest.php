@@ -24,6 +24,7 @@ final class TemplateContextTest extends TestCase
             'places' => [],
             'misto' => null,
             'embedSrc' => null,
+            'chips' => [],
         ], TemplateContext::of($page));
     }
 }

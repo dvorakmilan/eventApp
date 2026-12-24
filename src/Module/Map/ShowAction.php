@@ -7,6 +7,7 @@ namespace App\Module\Map;
 use App\EventConfig;
 use App\Module\Map\View\MapPage;
 use App\Module\Map\View\MapPlace;
+use App\Module\Map\View\PlaceChip;
 use App\Module\Map\View\PlanMarker;
 use App\Program\Place;
 use App\Program\ProgramDataException;
@@ -26,7 +27,8 @@ use Slim\Views\Twig;
  *
  * The places come from the programme provider, and only for an event with the `programs`
  * feature, since only Program links to a place: a marker on the plan for each place with
- * GPS inside planBounds (hidden), and the list of places with GPS beside Google's map. A
+ * GPS inside planBounds (hidden), the list of places with GPS beside Google's map, and a
+ * strip of links to each place one of the two can show. A
  * provider that fails leaves the map without either. `?misto=<id>` names a place: a known
  * one with GPS shows its marker, centres Google's map on it and is kept by both pills;
  * anything else is ignored.
@@ -83,8 +85,18 @@ final class ShowAction
             }
         }
 
+        // the strip over the map: every place this event can show, on the view on show when it can
+        $chips = [];
+        $onPlan = array_column($markers, 'id');
+        foreach ($places as [$place]) {
+            $route = in_array($place->id, $onPlan, true) && $view === 'plan' ? 'map-plan' : ($embedUrl !== null ? 'map' : null);
+            if ($route !== null) {
+                $chips[] = new PlaceChip($place->id, $place->name, $route, $place->id === $misto);
+            }
+        }
+
         return $this->twig->render($response, 'map.twig', TemplateContext::of(
-            new MapPage($view, $embedUrl, $image, $imageAlt, $markers, $mapPlaces, $misto, $embedSrc),
+            new MapPage($view, $embedUrl, $image, $imageAlt, $markers, $mapPlaces, $misto, $embedSrc, $chips),
         ));
     }
 

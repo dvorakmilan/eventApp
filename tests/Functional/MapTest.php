@@ -160,6 +160,27 @@ final class MapTest extends AppTestCase
         self::assertStringNotContainsString('<iframe', $html);
     }
 
+    /** The strip names each place the view can show; the one on show links back to the map without it. */
+    public function testTheStripLinksEveryPlaceItCanShow(): void
+    {
+        $chips = static function (string $html): array {
+            preg_match_all('#<a class="place-chip" data-key="chip-\d+" data-place-link="(\d+)" href="([^"]*)"( aria-current="true")?#', $html, $m, PREG_SET_ORDER);
+
+            return array_map(static fn(array $chip): string => $chip[1] . ' ' . $chip[2] . (isset($chip[3]) ? ' current' : ''), $m);
+        };
+
+        $plan = $chips($this->mapPlaces('/mapa/plan?misto=1'));
+        self::assertContains('1 /map-places/mapa/plan current', $plan);
+        self::assertContains('4 /map-places/mapa/plan?misto=4#misto-4', $plan);
+        // off the plan, so on Google's map; without GPS, nowhere
+        self::assertContains('3 /map-places/mapa?misto=3', $plan);
+        self::assertCount(3, $plan);
+        self::assertContains('1 /map-places/mapa?misto=1', $chips($this->mapPlaces('/mapa')));
+        // a plan alone cannot show a place off it
+        self::assertCount(2, $chips((string) $this->request($this->createApp('map-places-plan', fixtureEvent: true), 'GET', '/mapa')->getBody()));
+        self::assertStringNotContainsString('place-strip', (string) $this->request($this->createApp(), 'GET', '/mapa')->getBody());
+    }
+
     /** @return array<string, array{string}> */
     public static function ignoredMisto(): array
     {

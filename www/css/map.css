@@ -6,8 +6,69 @@
 	padding: 0;
 }
 
+/* The strip of places over the map takes its height from the map's, so the screen stays
+   one screenful; a screen without places has no strip (the :has() is a rule of its own). */
+[data-map-root] {
+	--strip-height: 0px;
+}
+
+[data-map-root]:has(.place-strip) {
+	--strip-height: 56px;
+}
+
+.place-strip {
+	box-sizing: border-box;
+	/* .place-chip's offsetLeft is measured in it (map/place.js) */
+	position: relative;
+	flex: 0 0 auto;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	height: 56px;
+	padding: 0 var(--gutter);
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scrollbar-width: none;
+}
+
+.place-strip::-webkit-scrollbar {
+	display: none;
+}
+
+/* a 44px target drawn as a 36px pill, as the Program screen's section chips are */
+.place-chip,
+.place-chip:visited {
+	flex: 0 0 auto;
+	display: inline-flex;
+	align-items: center;
+	min-height: 36px;
+	padding: 0 14px;
+	border: 0 solid transparent;
+	border-width: 4px 0;
+	border-radius: 22px;
+	background-color: var(--tonal);
+	background-clip: padding-box;
+	color: var(--on-tonal);
+	font-size: var(--fs-sm);
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.place-chip[aria-current="true"],
+.place-chip[aria-current="true"]:visited {
+	background-color: var(--state);
+	color: var(--on-state);
+	font-weight: 700;
+}
+
+/* the strip clips, so the ring goes inside */
+.place-chip:focus-visible {
+	outline-offset: -2px;
+	box-shadow: inset 0 0 0 4px var(--ground);
+}
+
 div.map {
-	height: var(--screen-height);
+	height: calc(var(--screen-height) - var(--strip-height, 0px));
 }
 
 div.map iframe {
@@ -57,7 +118,7 @@ div.map iframe {
 }
 
 .mapview div.map {
-	height: calc(var(--screen-height) - var(--tabs-height));
+	height: calc(var(--screen-height) - var(--tabs-height) - var(--strip-height));
 }
 
 .mapview[data-view="plan"] .tabs-indicator {
@@ -65,7 +126,7 @@ div.map iframe {
 }
 
 .plan {
-	height: calc(var(--screen-height) - var(--tabs-height));
+	height: calc(var(--screen-height) - var(--tabs-height) - var(--strip-height));
 	overflow: auto;
 	overscroll-behavior: contain;
 	/* pinch is ours (www/js/map/plan.js); one finger still pans natively */
@@ -75,7 +136,7 @@ div.map iframe {
 
 /* a plan with no pill: the whole screen */
 .mapview:not(:has(.tabs)) .plan {
-	height: var(--screen-height);
+	height: calc(var(--screen-height) - var(--strip-height));
 }
 
 /* the full width of its canvas, which www/js/map/plan.js zooms by its width, never by a

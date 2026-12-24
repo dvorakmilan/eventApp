@@ -336,4 +336,21 @@ final class MapPlaceTest extends BrowserTestCase
         self::assertEqualsWithDelta($at[0], $out[0], 0.005, 'across, zoomed out');
         self::assertEqualsWithDelta($at[1], $out[1], 0.005, 'down, zoomed out');
     }
+
+    /** A chip of the strip shows its place in place, marks itself and, tapped again, lets the place go. */
+    public function testAChipShowsItsPlaceAndLetsItGo(): void
+    {
+        self::visit('/obrok27/mapa/plan');
+        self::waitFor('return ' . self::ROOT . '.dataset.mapReady === "1";');
+        self::script('window.__marker = true;');
+        $id = (string) self::script('return document.querySelector(".plan-marker").dataset.place;');
+        $chip = '[data-place-link="' . $id . '"]';
+        self::script('document.querySelector(arguments[0]).click();', [$chip]);
+        self::waitFor(self::ON_THE_PLACE, [$id]);
+        self::assertSame('true', self::script('return document.querySelector(arguments[0]).getAttribute("aria-current");', [$chip]));
+        self::script('document.querySelector(arguments[0]).click();', [$chip]);
+        self::waitFor('return location.pathname + location.search === "/obrok27/mapa/plan" && document.querySelectorAll(".plan-marker:not([hidden])").length === 0;');
+        self::assertFalse(self::script('return document.querySelector(arguments[0]).hasAttribute("aria-current");', [$chip]));
+        self::assertTrue(self::script('return window.__marker === true;'), 'the page was not reloaded');
+    }
 }

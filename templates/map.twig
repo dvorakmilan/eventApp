@@ -44,12 +44,26 @@
 	</span>
 {% endmacro %}
 
+{# The places by name, so a reader finds one without a programme that leads to it. Each is a
+   link to its address, and the one on show links back to the map without a place. With a
+   script www/js/map/place.js follows them in place and owns aria-current and href. #}
+{% macro strip(chips) %}
+	{% if chips is not empty %}
+		<nav class="place-strip" data-key="strip" data-place-strip aria-label="Najít místo">
+			{% for chip in chips %}
+				<a class="place-chip" data-key="chip-{{ chip.id }}" data-place-link="{{ chip.id }}" href="{{ chip.current ? url_for(chip.route) : url_for(chip.route, {}, {misto: chip.id}) ~ (chip.route == 'map-plan' ? '#misto-' ~ chip.id) }}"{% if chip.current %} aria-current="true"{% endif %} data-morph-keep="aria-current href">{{ chip.name }}</a>
+			{% endfor %}
+		</nav>
+	{% endif %}
+{% endmacro %}
+
 {% block content %}
 	{% if embedUrl and image %}
 		{# two views of one place, switched like the Program screen's: the interactive
 		   map (/mapa) and the handbook's drawing (/mapa/plan). The server paints the view
 		   the address names; after that data-view is the reader's, not the server's. #}
 		<div class="mapview" data-map-root data-map-event="{{ event.slug }}" data-view="{{ view }}" data-morph-keep="data-view">
+			{{ _self.strip(chips) }}
 			<div class="map-pane map-pane-google" id="map-view-google" role="tabpanel" aria-labelledby="map-tab-google">
 				{{ _self.google(embedUrl, true, embedSrc, places) }}
 			</div>
@@ -75,10 +89,12 @@
 	{% elseif embedUrl %}
 		{# a root of its own, so www/js/map/ wires it too; div.map sets its own height #}
 		<div data-map-root data-map-event="{{ event.slug }}" data-view="google">
+			{{ _self.strip(chips) }}
 			{{ _self.google(embedUrl, false, embedSrc, places) }}
 		</div>
 	{% elseif image %}
 		<div class="mapview" data-map-root data-map-event="{{ event.slug }}" data-view="plan">
+			{{ _self.strip(chips) }}
 			<div class="map-pane map-pane-plan">
 				{{ _self.plan(image, imageAlt, markers) }}
 			</div>

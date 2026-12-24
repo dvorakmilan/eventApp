@@ -12,7 +12,7 @@ namespace App\Module\Map\View;
  * plan's markers (every place with GPS on it, in the places' order), the places with GPS
  * for Google's map (only with an embed), the place the address names (`?misto=`, null
  * unless it is a known place with GPS) and the iframe's `src` (the embed, centred on that
- * place when there is one). ShowAction renders get_object_vars() of it.
+ * place when there is one), and `chips`, the strip of places the map can show. ShowAction renders get_object_vars() of it.
  */
 final readonly class MapPage
 {
@@ -20,6 +20,7 @@ final readonly class MapPage
      * @param 'google'|'plan' $view
      * @param list<PlanMarker> $markers
      * @param list<MapPlace> $places
+     * @param list<PlaceChip> $chips
      */
     public function __construct(
         public string $view,
@@ -30,5 +31,6 @@ final readonly class MapPage
         public array $places = [],
         public ?int $misto = null,
         public ?string $embedSrc = null,
+        public array $chips = [],
     ) {}
 }

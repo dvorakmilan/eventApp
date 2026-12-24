@@ -20,8 +20,9 @@ function init(root) {
 	const slug = root.dataset.mapEvent || '';
 	const plan = setupPlan(root, slug);
 	const place = setupPlace(root, plan);
-	setupViews(root, plan, () => place.sync());
+	const views = setupViews(root, plan, () => place.sync());
 	place.listen();
+	place.followChips(views);
 }
 
 function initAll(scope) {

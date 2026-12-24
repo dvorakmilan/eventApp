@@ -14,12 +14,16 @@
  *   place: an address without one, or Místa hidden, puts the reader's own scale
  *   (`planZoom:<slug>`, or 1) back with plan.restore(), which writes nothing either.
  *
+ * - The strip's chip of the place is marked, and a chip tapped pushes its place's address.
+ *
  * It acts only on an address of its own Místa: a popstate that leaves the screen runs while
  * Místa is still on show, and must not touch its markers or reload its iframe.
  */
 
 import {onScreenHidden, onScreenMorphed, onScreenShown} from '../events.js';
-import {mapViewFromPath} from './views.js';
+import {chipScroll} from '../programs/maths.js';
+import {setAttr} from '../ui/dom.js';
+import {mapViewFromPath, mapViewPath} from './views.js';
 
 /** The plan's width, as a multiple of its box, when it opens on a place. */
 export const PLACE_ZOOM = 2.5;
@@ -84,6 +88,53 @@ export function setupPlace(root, plan) {
 		});
 
 		return shown;
+	}
+
+	/** The address that shows place `id` (null: none) on the view on show, or on the one that can. */
+	function addressOf(id) {
+		const onPlan = root.querySelector('[data-plan-canvas] [data-place="' + id + '"]') !== null;
+		const hasMap = root.querySelector('iframe[data-embed]') !== null;
+		const view = root.dataset.view === 'plan' && (id === null || onPlan || !hasMap) ? 'plan' : 'google';
+
+		return mapViewPath(view, screen) + (id === null ? '' : '?misto=' + id);
+	}
+
+	/** Marks the strip's chip of `id`, whose link then leads back to the map without a place. */
+	function markChip(id) {
+		const strip = root.querySelector('[data-place-strip]');
+		if (!strip) {
+			return;
+		}
+		strip.querySelectorAll('[data-place-link]').forEach(chip => {
+			const place = Number(chip.dataset.placeLink);
+			const on = place === id;
+			setAttr(chip, 'href', addressOf(on ? null : place));
+			if (!on) {
+				chip.removeAttribute('aria-current');
+				return;
+			}
+			setAttr(chip, 'aria-current', 'true');
+			const left = strip.clientWidth === 0 ? null : chipScroll(chip.offsetLeft, chip.offsetWidth, strip.scrollLeft, strip.clientWidth);
+			if (left !== null) {
+				strip.scrollLeft = left;
+			}
+		});
+	}
+
+	/**
+	 * A chip's plain click: its address is pushed and `views` shows the view it names, which
+	 * syncs the place. A modified click is the browser's, as on the pills.
+	 */
+	function followChips(views) {
+		root.addEventListener('click', event => {
+			const chip = event.target.closest('[data-place-link]');
+			if (!chip || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+				return;
+			}
+			event.preventDefault();
+			history.pushState({screen}, '', chip.getAttribute('href'));
+			views.setView(mapViewFromPath(location.pathname, screen));
+		});
 	}
 
 	function centreIframe(id) {
@@ -160,6 +211,7 @@ export function setupPlace(root, plan) {
 		}
 		const id = placeFromSearch(location.search);
 		const marker = showMarker(id);
+		markChip(id);
 		centreIframe(id);
 		// no place on the plan (none on the address, or one off the drawing): no place zoom
 		if (marker === null) {
@@ -184,6 +236,7 @@ export function setupPlace(root, plan) {
 		onScreenMorphed(target => {
 			if (target.contains && target.contains(root) && mapViewFromPath(location.pathname, screen) !== null) {
 				showMarker(placeFromSearch(location.search));
+				markChip(placeFromSearch(location.search));
 			}
 		});
 		window.addEventListener('popstate', () => {
@@ -194,5 +247,5 @@ export function setupPlace(root, plan) {
 		sync();
 	}
 
-	return {sync, listen};
+	return {sync, listen, followChips};
 }

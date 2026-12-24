@@ -42,7 +42,7 @@ export function openingView(online, pathView) {
 /**
  * Wires the tabs of one map root; `plan` is its setupPlan(), sized whenever the plan shows,
  * and `onView(view)` runs after every setView(), a re-assert of the same view included
- * (map/place.js puts the address's place on show there).
+ * (map/place.js puts the address's place on show there). Returns `{setView}`.
  */
 export function setupViews(root, plan, onView = () => {}) {
 	const hasTabs = root.querySelector('[role="tab"][data-map-view]') !== null;
@@ -175,7 +175,7 @@ export function setupViews(root, plan, onView = () => {}) {
 
 	if (!hasTabs) {
 		setView(view);
-		return;
+		return {setView};
 	}
 
 	syncFromUrl();
@@ -200,4 +200,6 @@ export function setupViews(root, plan, onView = () => {}) {
 			setView(next);
 		}
 	});
+
+	return {setView};
 }
