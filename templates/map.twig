@@ -28,6 +28,19 @@
 {% endmacro %}
 
 {% macro plan(image, imageAlt, markers) %}
+	{# The places on the plan as a strip of chips over it, like Program's days: without it a
+	   place showed only to a reader sent here by a programme. Each is a link to the place's
+	   own address, which works without a script; www/js/map/place.js takes a plain click,
+	   and the chip of the place on show is the reader's from then on (data-morph-keep). #}
+	{% if markers %}
+		{% set named = markers|filter(marker => marker.shown)|length > 0 %}
+		<nav class="pager plan-places" data-key="places" aria-label="Místa na plánu">
+			<div class="days" data-plan-places>
+				<a class="day-chip" href="{{ url_for('map-plan') }}" data-key="chip-all" data-plan-place="" aria-current="{{ named ? 'false' : 'true' }}" data-morph-keep="aria-current">Celý plán</a>
+				{% for marker in markers %}<a class="day-chip" href="{{ url_for('map-plan', {}, {misto: marker.id}) }}#misto-{{ marker.id }}" data-key="chip-{{ marker.id }}" data-plan-place="{{ marker.id }}" aria-current="{{ marker.shown ? 'true' : 'false' }}" data-morph-keep="aria-current">{{ marker.name }}</a>{% endfor %}
+			</div>
+		</nav>
+	{% endif %}
 	{# the plan scrolls both ways inside its box; www/js/map/plan.js zooms it by its width,
 	   and without a script the zoom pair is hidden (map.css). The markers sit on the
 	   image's canvas at their share of its width and height, every one hidden but the
@@ -53,7 +66,7 @@
 			<div class="map-pane map-pane-google" id="map-view-google" role="tabpanel" aria-labelledby="map-tab-google">
 				{{ _self.google(embedUrl, true, embedSrc, places) }}
 			</div>
-			<div class="map-pane map-pane-plan" id="map-view-plan" role="tabpanel" aria-labelledby="map-tab-plan">
+			<div class="map-pane map-pane-plan{{ markers ? ' has-places' }}" id="map-view-plan" role="tabpanel" aria-labelledby="map-tab-plan">
 				{{ _self.plan(image, imageAlt, markers) }}
 			</div>
 			{# Each pill is a link to its view's address, so a reader without JavaScript
@@ -79,7 +92,7 @@
 		</div>
 	{% elseif image %}
 		<div class="mapview" data-map-root data-map-event="{{ event.slug }}" data-view="plan">
-			<div class="map-pane map-pane-plan">
+			<div class="map-pane map-pane-plan{{ markers ? ' has-places' }}">
 				{{ _self.plan(image, imageAlt, markers) }}
 			</div>
 		</div>

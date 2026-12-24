@@ -14,6 +14,9 @@
  *   place: an address without one, or Místa hidden, puts the reader's own scale
  *   (`planZoom:<slug>`, or 1) back with plan.restore(), which writes nothing either.
  *
+ * The strip over the plan names the places on it: a tap pushes that place's address and
+ * puts it on show, without the page load the link is without a script.
+ *
  * It acts only on an address of its own Místa: a popstate that leaves the screen runs while
  * Místa is still on show, and must not touch its markers or reload its iframe.
  */
@@ -70,6 +73,21 @@ export function setupPlace(root, plan) {
 		return document.contains(root) && !root.closest('[data-screen][hidden]');
 	}
 
+	/** The strip's chip of the place on show, scrolled into sight in the strip alone; '' is the whole plan's. */
+	function markChip(id) {
+		root.querySelectorAll('[data-plan-place]').forEach(chip => {
+			const current = chip.dataset.planPlace === id;
+			if (chip.getAttribute('aria-current') === String(current)) {
+				return;
+			}
+			chip.setAttribute('aria-current', String(current));
+			const strip = chip.closest('[data-plan-places]');
+			if (current && strip) {
+				strip.scrollLeft = chip.offsetLeft - (strip.clientWidth - chip.offsetWidth) / 2;
+			}
+		});
+	}
+
 	/** Shows the marker of `id` and hides every other one; returns it, or null. */
 	function showMarker(id) {
 		let shown = null;
@@ -82,6 +100,7 @@ export function setupPlace(root, plan) {
 				shown = marker;
 			}
 		});
+		markChip(shown === null ? '' : String(id));
 
 		return shown;
 	}
@@ -170,6 +189,20 @@ export function setupPlace(root, plan) {
 	}
 
 	function listen() {
+		root.addEventListener('click', event => {
+			const chip = event.target.closest('a[data-plan-place]');
+			if (!chip || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+				return;
+			}
+			event.preventDefault();
+			const url = new URL(chip.href);
+			if (location.pathname !== url.pathname || location.search !== url.search) {
+				history.pushState({screen, mapView: 'plan'}, '', url.pathname + url.search);
+			}
+			// a tap on the place already named brings the plan back to it
+			centred = null;
+			sync();
+		});
 		onScreenShown(target => {
 			if (target.contains && target.contains(root)) {
 				sync();

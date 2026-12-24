@@ -78,6 +78,19 @@ div.map iframe {
 	height: var(--screen-height);
 }
 
+/* under the strip of places (the chips are Program's day chips, programs.css) */
+.mapview {
+	--pager-height: 48px;
+}
+
+.has-places .plan {
+	height: calc(var(--screen-height) - var(--tabs-height) - var(--pager-height));
+}
+
+.mapview:not(:has(.tabs)) .has-places .plan {
+	height: calc(var(--screen-height) - var(--pager-height));
+}
+
 /* the full width of its canvas, which www/js/map/plan.js zooms by its width, never by a
    transform, so the box's own scrolling pans it and the browser knows how large it is */
 .plan-img {

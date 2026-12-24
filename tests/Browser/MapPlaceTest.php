@@ -124,6 +124,29 @@ final class MapPlaceTest extends BrowserTestCase
             . ' && document.querySelector(\'.sheet.is-open .sheet-body.is-open[data-pg-detail="11"]\') !== null;', [$sheet]);
     }
 
+    /** The strip over the plan: a tap shows its place without a document load, Celý plán and Back undo it. */
+    public function testAChipOfTheStripShowsItsPlace(): void
+    {
+        self::visit('/obrok27/mapa/plan');
+        self::waitFor('const root = ' . self::ROOT . '; return root !== null && root.dataset.mapReady === "1";');
+        $place = (string) self::script('window.__mark = 1; return document.querySelectorAll("[data-plan-place]")[1].dataset.planPlace;');
+
+        self::tap('[data-plan-place="' . $place . '"]');
+        self::waitFor(self::ON_THE_PLACE, [$place]);
+        self::assertCentred($place);
+        $current = 'return Array.from(document.querySelectorAll(\'[data-plan-place][aria-current="true"]\')).map(chip => chip.dataset.planPlace);';
+        self::assertSame([$place], self::script($current));
+
+        self::script('document.querySelector(\'[data-plan-place=""]\').click();');
+        self::waitFor('return location.search === "" && document.querySelectorAll("[data-plan-canvas] [data-place]:not([hidden])").length === 0;');
+        self::assertSame([''], self::script($current));
+
+        self::$browser->back();
+        self::waitFor(self::ON_THE_PLACE, [$place]);
+        self::assertSame([$place], self::script($current));
+        self::assertSame(1, self::script('return window.__mark;'), 'no document load');
+    }
+
     /** A pill keeps the place: Mapa is the map's address with the same query, centred on it, one entry. */
     public function testThePillKeepsThePlaceOnMapa(): void
     {

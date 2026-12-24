@@ -125,6 +125,20 @@ final class MapTest extends AppTestCase
         self::assertStringContainsString('data-view="plan"', $html);
     }
 
+    public function testAStripOverThePlanLinksToEveryPlaceOnIt(): void
+    {
+        $chip = static fn(string $id, string $href, string $current, string $name): string => 'href="/map-places/mapa/plan' . $href . '" data-key="chip-' . ($id === '' ? 'all' : $id) . '" data-plan-place="' . $id . '" aria-current="' . $current . '" data-morph-keep="aria-current">' . $name . '</a>';
+
+        $html = $this->mapPlaces('/mapa/plan');
+        self::assertSame(3, substr_count($html, 'data-plan-place='), 'the whole plan and the two places on it');
+        self::assertStringContainsString($chip('', '', 'true', 'Celý plán'), $html);
+        self::assertStringContainsString($chip('1', '?misto=1#misto-1', 'false', 'Brána'), $html);
+
+        $html = $this->mapPlaces('/mapa/plan?misto=1');
+        self::assertStringContainsString($chip('', '', 'false', 'Celý plán'), $html);
+        self::assertStringContainsString($chip('1', '?misto=1#misto-1', 'true', 'Brána'), $html);
+    }
+
     public function testAPlaceOutsideThePlanStillCentresTheEmbed(): void
     {
         $html = $this->mapPlaces('/mapa?misto=3');
