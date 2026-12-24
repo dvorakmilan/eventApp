@@ -4,8 +4,7 @@
 /* --- the crisis contact (Informace, and the call buttons above the Zprávy form) */
 
 /* Tonal like a notice, because there is no alarm colour yet (that waits for
-   the 2027 palette). Each number carries its own full-width Zavolat button:
-   one tap dials. */
+   the 2027 palette). Each number carries its own Zavolat button: one tap dials. */
 .emergency {
 	margin: 0 var(--gutter) 16px;
 	padding: 16px var(--box-pad);
@@ -34,11 +33,13 @@
 	list-style: none;
 }
 
+/* one row per number: who and the number on the left, the call on the right where the
+   thumb is, so the box takes one glance and leaves the screen to the notifications */
 .emergency-contact {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: baseline;
-	column-gap: 8px;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	column-gap: 12px;
+	align-items: center;
 	padding: 8px 0;
 	overflow-wrap: anywhere;
 }
@@ -48,8 +49,7 @@
 }
 
 .emergency-label {
-	flex: 1 1 auto;
-	font-weight: 700;
+	font-size: var(--fs-sm);
 }
 
 .emergency-number {
@@ -60,22 +60,14 @@
 }
 
 .emergency-note {
-	flex: 1 0 100%;
 	font-size: var(--fs-sm);
 }
 
-/* the button fills its row inside the box rather than the column's gutter */
+/* beside every line of its contact */
 .emergency-call,
 .emergency-call:visited {
-	order: 2;
-	margin-top: 8px;
-}
-
-/* the button takes a line of its own without stretching across it */
-.emergency-contact::after {
-	content: "";
-	flex-basis: 100%;
-	order: 1;
+	grid-column: 2;
+	grid-row: 1 / span 3;
 }
 
 .emergency-info {
@@ -83,22 +75,64 @@
 	font-size: var(--fs-sm);
 }
 
-/* --- the quick links (Informace): one button per link ----------------------- */
+/* --- the quick links (Informace): one row per link -------------------------- */
 
+/* A list of ways out, none of them the thing this screen is for: plain rows on one box
+   rather than a column of filled buttons, which outshouted the crisis call above them. */
 .link-list {
-	/* no side margin: each button keeps the gutter itself */
-	margin: 0;
+	margin: 0 var(--gutter);
 	padding: 0;
+	border-radius: var(--radius);
+	background-color: var(--surface);
+	color: var(--on-surface);
 	list-style: none;
-	text-align: center;
+	overflow: hidden;
 }
 
 .link-list li + li {
-	margin-top: var(--box-gap);
+	border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+}
+
+.link-list .btn,
+.link-list .btn:visited {
+	width: auto;
+	max-width: none;
+	min-height: 52px;
+	margin: 0;
+	padding: 14px var(--box-pad);
+	border-radius: 0;
+	background-color: transparent;
+	color: inherit;
+	text-align: left;
+}
+
+/* the row clips at the box's corners, so the ring goes inside */
+.link-list .btn:focus-visible {
+	outline-offset: -2px;
+	box-shadow: inset 0 0 0 4px var(--ground);
+}
+
+/* the glyphs share a column, so the names share an edge */
+.link-list .btn > i:first-child {
+	width: 1.5em;
+	color: var(--emphasis);
+	text-align: center;
+}
+
+.link-out {
+	float: right;
+	margin-top: 0.2em;
+	opacity: 0.75;
 }
 
 .link-note {
 	display: block;
 	font-size: var(--fs-sm);
 	font-weight: 400;
+}
+
+/* nothing to read yet is one quiet line, not a hole between two headings */
+h2 + .empty {
+	padding: 4px var(--gutter) 16px;
+	text-align: left;
 }

@@ -227,6 +227,13 @@ div.news {
 	border-radius: 14px;
 }
 
+/* --- Informace ------------------------------------------------------------- */
+
+.link-list {
+	border-radius: 16px;
+	box-shadow: var(--lift);
+}
+
 /* --- fields and the look switch -------------------------------------------- */
 
 input[type="text"], textarea, .stacked-form select {
