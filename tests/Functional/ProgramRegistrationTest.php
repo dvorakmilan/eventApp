@@ -379,7 +379,7 @@ final class ProgramRegistrationTest extends AppTestCase
             self::sheet($html, self::FREE),
         );
         self::assertSame(
-            '<form method="post" action="/korbo26/programy/5/odhlasit" data-key="unregister" data-write><input type="hidden" name="pohled" value="timeline"><button class="btn" data-confirm="Opravdu zrušit?">Zrušit zápis</button></form>',
+            '<form method="post" action="/korbo26/programy/5/odhlasit" data-key="unregister" data-write><input type="hidden" name="pohled" value="timeline"><button class="btn btn-quiet" data-confirm="Opravdu zrušit?">Zrušit zápis</button></form>',
             self::sheet($html, self::MINE),
         );
         // a preregistered programme shows no button, and is not dimmed

@@ -638,7 +638,7 @@ final class PairingTest extends AppTestCase
         $this->startWith($app, '1');
 
         self::assertMatchesRegularExpression(
-            '#<form method="post" action="/korbo26/profil/propojit" class="stacked-form" data-write>\s*<input type="hidden" name="program" value="1">\s*<button type="submit" class="btn">Začít znovu</button>#u',
+            '#<form method="post" action="/korbo26/profil/propojit" class="stacked-form" data-write>\s*<input type="hidden" name="program" value="1">\s*<button type="submit" class="btn btn-quiet">Začít znovu</button>#u',
             $this->html($app, '/profil'),
         );
 

@@ -143,7 +143,7 @@ final class HomepageTest extends AppTestCase
         // today's as full cards, the same markup as on Informace; the older one only there
         self::assertMatchesRegularExpression('#<div class="news" data-key="message-\d+">\s*<p><strong>Dnešní zpráva</strong> <small class="news-when" data-sent-at="\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\+0[12]:00">[^<]+</small></p>\s*<p class="news-body">dnes</p>#u', $html);
         self::assertStringNotContainsString('Starší zpráva', $html);
-        self::assertStringContainsString('<a class="btn" href="/listed-past/informace">Starší notifikace</a>', $html);
+        self::assertStringContainsString('<a class="btn btn-quiet" href="/listed-past/informace">Starší notifikace</a>', $html);
         self::assertStringNotContainsString('class="emergency', $html);
         self::assertStringNotContainsString('data-countdown', $html);
         self::assertStringNotContainsString('Co tě čeká', $html);
@@ -255,14 +255,14 @@ final class HomepageTest extends AppTestCase
 
         self::assertStringContainsString('<section class="install-card" aria-label="Instalace" data-install-card data-key="install-card" data-morph-keep="hidden" hidden>', $html);
         self::assertStringContainsString('<h2>Ulož si ' . htmlspecialchars($name) . ' na plochu</h2>', $html);
-        self::assertStringContainsString('<button type="button" class="btn install-btn">Uložit jako aplikaci</button>', $html);
+        self::assertStringContainsString('<button type="button" class="btn btn-quiet install-btn">Uložit jako aplikaci</button>', $html);
         self::assertStringNotContainsString('Aktivuj si notifikace', $html);
         // the notifications have a card of their own, right after the install card
         self::assertStringNotContainsString('Zapni si upozornění', $html);
         self::assertStringContainsString('<section class="push-card" aria-label="Notifikace" data-push-card data-key="push-card" data-morph-keep="hidden" hidden>', $html);
         self::assertStringContainsString('<h2>Notifikace</h2>', $html);
         self::assertStringContainsString('<p class="push-intro">Pošleme ti změny programu a důležité zprávy od organizátorů.</p>', $html);
-        self::assertStringContainsString('<p class="push-enable"><button type="button" class="btn" data-push-toggle>Zapnout notifikace</button></p>', $html);
+        self::assertStringContainsString('<p class="push-enable"><button type="button" class="btn btn-quiet" data-push-toggle>Zapnout notifikace</button></p>', $html);
         self::assertStringContainsString('<p class="push-status" role="status" data-morph-keep="hidden" hidden></p>', $html);
         self::assertGreaterThan(strpos($html, 'data-install-card'), strpos($html, 'data-push-card'));
         self::assertSame(1, substr_count($html, 'data-push-card'));

@@ -77,7 +77,7 @@ final class ShellScriptTest extends AppTestCase
 
             foreach ([
                 '<section class="install-card" aria-label="Instalace" data-install-card data-key="install-card" data-morph-keep="hidden" hidden>',
-                '<p class="install" data-install="offer" data-morph-keep="hidden" hidden><button type="button" class="btn install-btn">Uložit jako aplikaci</button></p>',
+                '<p class="install" data-install="offer" data-morph-keep="hidden" hidden><button type="button" class="btn btn-quiet install-btn">Uložit jako aplikaci</button></p>',
                 '<p class="install" data-install="inApp" data-morph-keep="hidden" hidden>Tady aplikaci uložit nejde. Otevři stránku v prohlížeči: v menu ⋮ nebo ⋯ zvol Otevřít v prohlížeči.</p>',
                 '<p class="install" data-install="ios" data-morph-keep="hidden" hidden>Klepni na Sdílet a pak na Přidat na plochu. Pokud tu volbu nevidíš, otevři stránku v Safari.</p>',
                 '<p class="install" data-install="android" data-morph-keep="hidden" hidden>V menu prohlížeče ⋮ zvol Přidat na plochu nebo Instalovat aplikaci. Pokud tu volbu nevidíš, otevři stránku v Chromu.</p>',

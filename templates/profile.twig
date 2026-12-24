@@ -31,7 +31,7 @@
 			<form method="post" action="{{ url_for('pairing-check') }}" class="stacked-form pairing-check"><button type="submit" class="btn">Zkontrolovat přihlášení</button></form>
 			<form method="post" action="{{ url_for('pairing-start') }}" class="stacked-form" data-write>
 				{% if returnProgram %}<input type="hidden" name="program" value="{{ returnProgram }}">{% endif %}
-				<button type="submit" class="btn">Začít znovu</button>
+				<button type="submit" class="btn btn-quiet">Začít znovu</button>
 			</form>
 		{% else %}
 			<h2>Nejsi přihlášen</h2>
@@ -62,7 +62,7 @@
 	{% if identity %}
 		{# the first tap asks, the second submits (www/js/shell/confirm.js) #}
 		<form method="post" action="{{ url_for('pairing-revoke') }}" class="stacked-form profile-logout" data-write>
-			<button type="submit" class="btn" data-confirm="Opravdu odhlásit?">Odhlásit se z aplikace</button>
+			<button type="submit" class="btn btn-quiet" data-confirm="Opravdu odhlásit?">Odhlásit se z aplikace</button>
 		</form>
 	{% endif %}
 {% endblock %}

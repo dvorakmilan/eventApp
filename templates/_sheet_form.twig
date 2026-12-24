@@ -8,5 +8,5 @@
 <form method="post" action="{{ action }}" data-key="register" data-write><input type="hidden" name="pohled" value="{{ view }}"><button class="btn">Zapsat</button></form>
 {%- else -%}
 {#- the first tap asks, the second submits (www/js/shell/confirm.js) -#}
-<form method="post" action="{{ action }}" data-key="unregister" data-write><input type="hidden" name="pohled" value="{{ view }}"><button class="btn" data-confirm="Opravdu zrušit?">Zrušit zápis</button></form>
+<form method="post" action="{{ action }}" data-key="unregister" data-write><input type="hidden" name="pohled" value="{{ view }}"><button class="btn btn-quiet" data-confirm="Opravdu zrušit?">Zrušit zápis</button></form>
 {%- endif -%}
