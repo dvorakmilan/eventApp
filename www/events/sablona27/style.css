@@ -182,3 +182,13 @@ div.news {
 		var(--role-mark, var(--tonal)) 66.6%
 	);
 }
+
+/* --- the timeline ----------------------------------------------------------------------
+   Filled blocks without outlines, as everywhere in this event, and a pale column of places */
+.tl-card {
+	border-color: transparent;
+}
+
+.tl-stage:not(.tl-stage-head) {
+	border-right: 1px solid color-mix(in srgb, var(--edge) 45%, transparent);
+}
