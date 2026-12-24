@@ -4,7 +4,8 @@
  * zone the phone is set to; only the label is formatted, in the event's zone.
  * What it writes — data-now and --now-offset on a .tl-page — the server never
  * writes, so a background morph leaves it alone, and afterMorph() re-runs it anyway.
- * Můj program's items are marked in the same pass. window.pgClock (a function
+ * The two lists' items are marked in the same pass, and each strip's `Teď` button is shown
+ * while the view has a day that is today; it brings the reader to now (goToNow()). window.pgClock (a function
  * returning ms) stands in for the clock in the browser tests (ui/clock.js's now()),
  * and a test tick re-runs the update at once.
  */
@@ -12,6 +13,7 @@
 import {onScreenShown, onTick} from '../events.js';
 import {now} from '../ui/clock.js';
 import {setAttr, setText} from '../ui/dom.js';
+import {isList, LIST_KINDS} from './daylist.js';
 import {formatDay, formatNow, holdsNow, landingScroll, listMarks, nowOffset} from './maths.js';
 
 export function setup(ctx) {
@@ -22,13 +24,8 @@ export function setup(ctx) {
 		return ctx.panels('timeline').find(page => holdsNow(ms, page.dataset.axisStart, page.dataset.axisEnd)) || null;
 	}
 
-	ctx.updateNow = () => {
-		const ms = now();
-		// Můj program: what is running is marked, and the next thing to start carries
-		// the "teď" line above it — only on the day that is today, so a list read the
-		// evening before shows nothing.
-		const todayKey = 'day-' + formatDay(ms);
-		const items = Array.from(root.querySelectorAll('.view-list .pl-item'));
+	function markList(kind, ms, todayKey) {
+		const items = Array.from(root.querySelectorAll('.view-' + kind + ' .pl-item'));
 		const marks = listMarks(
 			items.map(item => {
 				const day = item.closest('.pl-day');
@@ -45,6 +42,23 @@ export function setup(ctx) {
 				}
 			} else {
 				setAttr(item, 'data-now', state);
+			}
+		});
+	}
+
+	ctx.updateNow = () => {
+		const ms = now();
+		// Přehled and Moje: what is running is marked, and the next thing to start carries
+		// the "teď" line above it — only on the day that is today, so a list read the
+		// evening before shows nothing.
+		const date = formatDay(ms);
+		LIST_KINDS.forEach(kind => {
+			markList(kind, ms, 'day-' + date);
+		});
+		root.querySelectorAll('[data-pg-pager]').forEach(pager => {
+			const button = pager.querySelector('[data-pg-now]');
+			if (button) {
+				button.hidden = pager.querySelector('[data-key="day-' + date + '"], [data-key="page-' + date + '"]') === null;
 			}
 		});
 		const today = pageAt(ms);
@@ -92,6 +106,29 @@ export function setup(ctx) {
 		// reads back the --now-offset updateNow() has just written
 		const offset = parseFloat(today.style.getPropertyValue('--now-offset')) || 0;
 		box.scrollLeft = landingScroll(offset, ctx.hourWidth, box.clientWidth, ctx.stageWidth);
+	};
+
+	/**
+	 * The `Teď` button. Harmonogram opens on now as on a first landing; a list goes to the
+	 * first thing running today, else to the next to start, else to the day's heading.
+	 */
+	ctx.goToNow = () => {
+		ctx.updateNow();
+		if (!isList(ctx.view)) {
+			ctx.openOnNow();
+			return;
+		}
+		const key = 'day-' + formatDay(now());
+		const day = ctx.listDays(ctx.view).find(item => item.dataset.key === key);
+		if (!day) {
+			return;
+		}
+		const item = day.querySelector('[data-now="running"]') || day.querySelector('[data-now="next"]');
+		if (item) {
+			ctx.scrollToItem(ctx.view, item.dataset.key);
+		} else {
+			ctx.scrollToDay(ctx.view, key);
+		}
 	};
 
 	onTick(() => {

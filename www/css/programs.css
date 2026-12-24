@@ -170,6 +170,29 @@
 	box-shadow: inset 0 0 0 4px var(--ground);
 }
 
+/* Teď: back to now, on a day of the event only (nowline.js). A 44px target whose
+   transparent borders make the drawn pill lower than the strip's own chips. */
+.pager-now {
+	flex: 0 0 auto;
+	min-height: 44px;
+	margin-right: 8px;
+	padding: 0 12px;
+	border: 0 solid transparent;
+	border-width: 6px 0;
+	border-radius: 22px;
+	background-color: var(--tonal);
+	background-clip: padding-box;
+	color: var(--on-tonal);
+	font-family: inherit;
+	font-size: var(--fs-sm);
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.pager-now[hidden] {
+	display: none;
+}
+
 /* The hour-scale zoom, at the right end of the pager row and only on the row the
    timeline uses — the two lists have no time axis to stretch. */
 .pager-zoom {
@@ -628,7 +651,7 @@
 	object-fit: cover;
 }
 
-/* "now" in Můj program, from the reader's clock (www/js/programs/nowline.js): what is running
+/* "now" in the two lists, from the reader's clock (www/js/programs/nowline.js): what is running
    carries a "probíhá" chip, and the next thing to start has the current-time line
    above it with a "teď" chip. Both chips are small fills of --now under on-action ink
    — the same pair as the timeline's label, AA by construction (ThemingTest) — and

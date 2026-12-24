@@ -153,6 +153,11 @@ div.news {
 
 /* --- Program --------------------------------------------------------------- */
 
+/* the strip covers what scrolls under it to the last pixel, shadows included */
+.pager {
+	box-shadow: 0 1px 0 var(--role-ground, var(--ground));
+}
+
 /* the strip starts on the content's left edge */
 .days {
 	padding-inline: var(--gutter);

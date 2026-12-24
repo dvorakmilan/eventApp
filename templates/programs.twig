@@ -75,6 +75,8 @@
 							<a class="day-chip" href="{{ pager.kind == 'timeline' ? url_for('programs') ~ '?den=' ~ ymd : pageAddress ~ '#' ~ (pager.kind == 'list' ? 'moje-') ~ 'den-' ~ ymd }}" data-key="{{ item.key }}" data-pg-page="{{ item.key }}" data-pg-kind="{{ pager.kind }}" aria-current="{{ item.key == pager.active ? 'true' : 'false' }}" data-morph-keep="aria-current">{{ item.label }}</a>
 						{% endfor %}
 					</div>
+					{# shown by the script on a day of the event only (nowline.js) #}
+					<button type="button" class="pager-now" data-pg-now aria-label="Přejít na teď" hidden data-morph-keep="hidden">Teď</button>
 					{% if pager.kind == 'timeline' %}
 						{# only the timeline carries an hour axis to stretch #}
 						<span class="pager-zoom">

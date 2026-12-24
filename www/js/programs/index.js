@@ -64,7 +64,7 @@ export function init(root) {
 	setupGallery(root);
 
 	root.addEventListener('click', event => {
-		const el = event.target.closest('[data-pg-view],[data-pg-page],[data-pg-close],[data-pg-open],[data-pg-zoom]');
+		const el = event.target.closest('[data-pg-view],[data-pg-page],[data-pg-close],[data-pg-open],[data-pg-zoom],[data-pg-now]');
 		if (!el) {
 			return;
 		}
@@ -93,6 +93,8 @@ export function init(root) {
 			ctx.closeSheet();
 		} else if (data.pgOpen !== undefined) {
 			ctx.openSheet(data.pgOpen, false, el);
+		} else if (data.pgNow !== undefined) {
+			ctx.goToNow();
 		} else if (data.pgZoom !== undefined) {
 			// a button press has no finger to anchor on, so hold the middle
 			ctx.setZoom(ctx.hourWidth * (data.pgZoom === 'in' ? 1.25 : 1 / 1.25));

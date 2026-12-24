@@ -64,6 +64,28 @@ final class NowLineTest extends BrowserTestCase
         self::assertSame(0, self::script('return document.querySelector(".tl-page.is-active .tl-scroll").scrollLeft;'));
     }
 
+    /** Teď is there on a day of the event only, and brings each view to what runs now. */
+    public function testTheNowButtonBringsAListToWhatRunsNow(): void
+    {
+        $shown = 'return Array.from(document.querySelectorAll("[data-pg-now]")).filter(button => button.getClientRects().length > 0).length;';
+        self::pinClock('2026-12-24T12:00:00+01:00');
+        self::visit('/korbo26/programy/prehled');
+        self::waitFor('return document.querySelector(".pg").dataset.pgReady === "1";');
+        self::assertSame(0, self::script($shown));
+
+        self::pinClock('2026-09-17T14:30:00+02:00');
+        self::visit('/korbo26/programy/prehled');
+        self::waitFor('return document.querySelector(".pg").dataset.pgReady === "1";');
+        self::assertSame(1, self::script($shown), 'the view on show has one');
+        self::assertSame(0, self::script('return window.scrollY;'), 'the list does not scroll by itself');
+        self::script('document.querySelector(\'[data-pg-pager="overview"] [data-pg-now]\').click();');
+        self::waitFor(<<<'JS'
+            const row = document.querySelector('.view-overview [data-key="day-20260917"] [data-now="running"], .view-overview [data-key="day-20260917"] [data-now="next"]');
+            const top = row.getBoundingClientRect().top;
+            return window.scrollY > 0 && top > 0 && top < window.innerHeight / 2;
+            JS);
+    }
+
     /** Review Focus 1: the server picked another page (its own date), the client knows better. */
     public function testAStaleCopyStillOpensOnTodaysPage(): void
     {
@@ -113,13 +135,13 @@ final class NowLineTest extends BrowserTestCase
         self::pair();
         self::pinClock('2026-09-19T14:30:00+02:00');
         self::visit('/korbo26/programy/moje');
-        self::waitFor('return document.querySelectorAll(\'.pl-item[data-now="next"]\').length === 1;');
-        self::assertSame('day-20260919', self::script('return document.querySelector(\'.pl-item[data-now="next"]\').closest(".pl-day").dataset.key;'));
-        self::assertSame('50', self::script('return document.querySelector(\'.pl-item[data-now="next"]\').dataset.key;'));
-        self::assertSame(['45'], self::script('return Array.from(document.querySelectorAll(\'.pl-item[data-now="running"]\')).map(function (i) { return i.dataset.key; });'));
+        self::waitFor('return document.querySelectorAll(\'.view-list .pl-item[data-now="next"]\').length === 1;');
+        self::assertSame('day-20260919', self::script('return document.querySelector(\'.view-list .pl-item[data-now="next"]\').closest(".pl-day").dataset.key;'));
+        self::assertSame('50', self::script('return document.querySelector(\'.view-list .pl-item[data-now="next"]\').dataset.key;'));
+        self::assertSame(['45'], self::script('return Array.from(document.querySelectorAll(\'.view-list .pl-item[data-now="running"]\')).map(function (i) { return i.dataset.key; });'));
         // "probíhá" is a chip on the card, not ink inside .pl-time's fade
         $chip = self::script(<<<'JS'
-            var item = document.querySelector('.pl-item[data-now="running"]');
+            var item = document.querySelector('.view-list .pl-item[data-now="running"]');
             var after = getComputedStyle(item, '::after');
             return {
                 content: after.content,
