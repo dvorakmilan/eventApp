@@ -166,12 +166,21 @@ div.news p,
 .tabs-wrap {
 	bottom: calc(var(--tabbar-height) + env(safe-area-inset-bottom, 0px) + var(--netstate-height) - var(--n27-bar-wave));
 	margin-bottom: calc(-1 * var(--n27-bar-wave));
+	background-color: transparent;
+	border-top: none;
 }
 
+/* a full-width band, not the core's track inside a bar */
 .tabs {
 	height: calc(var(--tabs-height) + var(--n27-bar-wave));
-	border-top: none;
+	margin: 0;
+	border-radius: 0;
 	background-color: transparent;
+}
+
+.tabs-indicator {
+	padding: 0;
+	border-radius: 0;
 }
 
 /* the plain fill: solid, its foot cut 3px above the tab bar's curve */

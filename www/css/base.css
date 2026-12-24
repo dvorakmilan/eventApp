@@ -257,7 +257,7 @@
 	/* the view switcher docked above the tab bar on /programy and on a /mapa with
 	   two views. It is chrome like the two bars, so screens that carry it subtract it
 	   from --screen-height; every other screen simply never references it. */
-	--tabs-height: 48px;
+	--tabs-height: 56px;
 	/* The network banner's height while it is up (www/js/shell/netstate.js writes it on the root), 0px
 	   while it is hidden. It docks on the tab bar, so it is bottom chrome like the bar: the
 	   space a screen gets, its bottom padding and the docked view switcher all make room

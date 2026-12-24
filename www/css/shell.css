@@ -704,14 +704,20 @@ div.news {
 	bottom: calc(var(--tabbar-height) + env(safe-area-inset-bottom, 0px) + var(--netstate-height));
 	z-index: 15;
 	flex: 0 0 auto;
+	/* the bar's fill and its line; the control itself is the track inside it */
+	background-color: var(--structure);
+	border-top: var(--edge-width) solid var(--edge);
 }
 
+/* A segmented control: a track with one filled segment, 4px of the bar above and below it,
+   so it reads as a switch of this screen and not as a second tab bar. */
 .tabs {
 	position: relative;
 	display: flex;
-	height: var(--tabs-height);
-	background-color: var(--structure);
-	border-top: var(--edge-width) solid var(--edge);
+	height: calc(var(--tabs-height) - 8px);
+	margin: 4px 12px;
+	border-radius: var(--radius-pill);
+	background-color: var(--surface);
 	/* which view you are looking at is state, like which screen you are on — but
 	   obrok19 is frozen on the accent here, so that is what the fallback keeps */
 	--state: var(--role-view-state, var(--color-primary));
@@ -728,7 +734,11 @@ div.news {
 	left: 0;
 	width: 50%;
 	height: 100%;
+	/* the box is the segment's; the paint sits 3px inside it, so the track shows round it */
+	padding: 3px;
+	border-radius: var(--radius-pill);
 	background-color: var(--state);
+	background-clip: content-box;
 }
 
 /* The Program screen's pill has three segments — Přehled, Harmonogram, Moje — and
@@ -746,6 +756,18 @@ div.news {
 .pg .tabs-tab {
 	gap: 4px;
 	padding-inline: 4px;
+}
+
+/* on the narrowest phones the segments need every pixel the bar's inset takes */
+@media (max-width: 359px) {
+	.pg .tabs {
+		margin-inline: 4px;
+	}
+
+	.pg .tabs-tab {
+		gap: 3px;
+		padding-inline: 2px;
+	}
 }
 
 .pg .tabs-tab[data-pg-view="overview"] {

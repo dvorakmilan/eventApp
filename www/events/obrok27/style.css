@@ -3,6 +3,8 @@
 :root {
 	/* the hradba step of both bars, cut out of the bar's own box so its height stays what www/js/programs/ reads */
 	--o27-step: 8px;
+	/* the view switcher is a full-width band here, not the core's track inside a bar */
+	--tabs-height: 48px;
 	--o27-card-shape: polygon(5px 0, 100% 3px, calc(100% - 3px) calc(100% - 4px), 0 100%);
 	--o27-card-shape-b: polygon(0 4px, calc(100% - 6px) 0, 100% 100%, 4px calc(100% - 3px));
 	--o27-card-shape-c: polygon(4px 3px, 100% 0, calc(100% - 5px) 100%, 0 calc(100% - 3px));
@@ -158,10 +160,16 @@ textarea,
 .tabs-wrap {
 	bottom: calc(var(--tabbar-height) + env(safe-area-inset-bottom, 0px) + var(--netstate-height) - var(--o27-step));
 	margin-bottom: calc(-1 * var(--o27-step));
+	background-color: transparent;
+	border-top: none;
 }
 
 .tabs {
 	height: calc(var(--tabs-height) + var(--o27-step));
+	margin: 0;
+	border-radius: 0;
+	background-color: var(--structure);
+	border-top: var(--edge-width) solid var(--edge);
 }
 
 .tabs-tab {
@@ -170,6 +178,8 @@ textarea,
 
 /* its foot is straight, so it meets the active tab's straight top */
 .tabs-indicator {
+	padding: 0;
+	border-radius: 0;
 	clip-path: var(--o27-indicator-shape);
 }
 
