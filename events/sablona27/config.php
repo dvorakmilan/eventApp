@@ -9,8 +9,9 @@ return [
     'dates' => ['start' => '2027-06-11', 'end' => '2027-06-13'],
     'features' => ['map', 'programs', 'handbook', 'info', 'push', 'inbox'],
 
-    // Square corners; colour lives below, after the Skautské závody web (zavody.skaut.cz).
-    'theme' => ['radius' => '0', 'radius-pill' => '0', 'radius-card' => '0', 'radius-sheet' => '0'],
+    // One rounded scale: fields and notices, pills and buttons, cards, the sheet. Colour lives
+    // below, after the Skautské závody web (zavody.skaut.cz).
+    'theme' => ['radius' => '10px', 'radius-pill' => '999px', 'radius-card' => '12px', 'radius-sheet' => '20px'],
 
     // What a role falls back to; the screens read 'roles'.
     'colors' => [
