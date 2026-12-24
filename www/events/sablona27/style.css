@@ -186,13 +186,20 @@ div.news {
 	box-shadow: var(--lift);
 }
 
-/* what you can still pick must not look switched off; what is yours carries the mark */
-.pl-item.is-dimmed {
+/* What is yours is tinted, with the state colour down its edge, alike in all three views;
+   what you can still pick must not look switched off beside it. */
+.pl-item.is-dimmed, .tl-card.is-dimmed {
 	opacity: 1;
 }
 
-.view-overview .pl-item.is-registered:not(:focus-visible) {
-	box-shadow: inset 4px 0 0 var(--role-state, var(--state)), var(--lift);
+.pl-item.is-registered {
+	background-color: var(--role-registered-bg, var(--tonal));
+	color: var(--role-on-registered, var(--on-tonal));
+}
+
+.pl-item.is-registered:not(:focus-visible),
+.tl-card.is-registered:not(:focus-visible) {
+	box-shadow: inset 4px 0 0 var(--role-registered-line, var(--state)), var(--lift);
 }
 
 .pl-time {
@@ -230,6 +237,11 @@ div.news {
 
 .tl-card:not(:focus-visible) {
 	box-shadow: var(--lift);
+}
+
+.tl-card.is-registered {
+	border-color: transparent;
+	padding-left: 10px;
 }
 
 .sheet-card {
