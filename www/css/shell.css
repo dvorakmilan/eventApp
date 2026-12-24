@@ -625,6 +625,21 @@ div.login-box {
 	opacity: 0.8;
 }
 
+/* the offline page: what happened, the one thing to try, then what still works */
+.empty.offline {
+	opacity: 1;
+}
+
+.offline h2 {
+	text-transform: none;
+	text-align: center;
+}
+
+.offline-retry {
+	display: flex;
+	margin: 20px 0;
+}
+
 /* The second and last surface tier: a content block sitting on the page ground.
    There is no third, raised tier — depth in this app is two tones and nothing
    else. Default transparent, so an event that declares no surface shade keeps

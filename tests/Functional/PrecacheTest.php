@@ -307,9 +307,9 @@ final class PrecacheTest extends AppTestCase
         $html = (string) $response->getBody();
 
         self::assertSame(200, $response->getStatusCode());
-        self::assertStringContainsString('Jsi offline a tahle stránka ještě není uložená.', $html);
-        self::assertStringContainsString('Zkus to znovu, až budeš mít signál.', $html);
-        self::assertStringContainsString('<a class="btn" href="/obrok19/">Zpět na úvod</a>', $html);
+        self::assertStringContainsString('Tahle stránka se ještě neuložila', $html);
+        self::assertStringContainsString('<button type="button" class="btn" data-retry>Zkusit znovu</button>', $html);
+        self::assertStringContainsString('<a href="/obrok19/">Zpět na úvod</a>', $html);
         self::assertStringContainsString('<title>Offline · Obrok 2019</title>', $html);
         self::assertStringNotContainsString('aria-current="page"', $html, 'no tab is active');
     }

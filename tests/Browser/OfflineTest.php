@@ -42,7 +42,12 @@ final class OfflineTest extends BrowserTestCase
 
         // a page the worker never kept
         self::visit('/korbo26/neni');
-        self::waitFor('return document.body.textContent.includes(arguments[0]);', ['Jsi offline a tahle stránka ještě není uložená.']);
+        self::waitFor('return document.body.textContent.includes(arguments[0]);', ['Tahle stránka se ještě neuložila']);
+        // the retry asks for the same address again
+        self::script('window.__marker = true;');
+        self::tap('[data-retry]');
+        self::waitFor('return window.__marker === undefined && document.body.textContent.includes(arguments[0]);', ['Tahle stránka se ještě neuložila']);
+        self::assertSame('/korbo26/neni', self::script('return location.pathname;'));
     }
 
     /**

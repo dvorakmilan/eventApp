@@ -5,9 +5,11 @@
 {% block content %}
 	{# Shown by the service worker for a page it never cached while there is no network.
 	   It is in the precache list, in both forms, so it is always there. #}
-	<div class="offline">
-		<p>Jsi offline a tahle stránka ještě není uložená.</p>
-		<p>Zkus to znovu, až budeš mít signál.</p>
-		<p><a class="btn" href="{{ url_for('homepage') }}">Zpět na úvod</a></p>
-	</div>
+	<section class="empty offline">
+		<h2>Tahle stránka se ještě neuložila</h2>
+		<p>Jsi offline. Jakmile chytíš signál, načte se sama.</p>
+		<p class="offline-retry"><button type="button" class="btn" data-retry>Zkusit znovu</button></p>
+		<p>Program, místa a informace, které už máš uložené, fungují i bez signálu.</p>
+		<p><a href="{{ url_for('homepage') }}">Zpět na úvod</a></p>
+	</section>
 {% endblock %}

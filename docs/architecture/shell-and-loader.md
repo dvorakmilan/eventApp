@@ -54,7 +54,7 @@ The scripts are native ES modules under `www/js/`, one directory per concern, an
 |---|---|
 | `events.js` | the eight DOM event names, and the only file that spells them |
 | `loader/` | `loader.js` (the screen stack, `startLoader()`), `morph.js`, `warmup.js` |
-| `shell/` | the entry, `worker.js` (the worker's registration), `netstate.js`, `toast.js`, `write.js` (the writes, above), `confirm.js`, `progress.js`, `install.js` |
+| `shell/` | the entry, `worker.js` (the worker's registration), `netstate.js`, `toast.js`, `write.js` (the writes, above), `confirm.js`, `retry.js` (the offline page's `Zkusit znovu` and its reload once back online), `progress.js`, `install.js` |
 | `ui/` | shared helpers: `clock.js` (`now()`, the Prague calendar, `onClockRedraw()`), `reltime.js`, `screen.js`, `dom.js`, `tabs.js`, `pinch.js` |
 | `home/` | Domů's clock-driven parts ([home.md](home.md)) |
 | `profile/` | `pairing.js` (the poll, which lands on the answer's `next`, [auth-and-session.md](auth-and-session.md)) and `mode.js` (the colour mode, [theming.md](theming.md)) |
