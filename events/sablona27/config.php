@@ -50,10 +50,6 @@ return [
             'heading' => '#2f4c89',
             'emphasis' => '#2f4c89',
             'scrim' => '#13204a',
-            // the one large fill that does not follow the mode: under the white bar it makes the
-            // top of Domů a waymark, white, blue, white
-            'hero' => '#2f4c89',
-            'on-hero' => '#ffffff',
             'view-state' => '#2f4c89',
             'on-view-state' => '#ffffff',
             'field' => '#ffffff',
@@ -103,8 +99,6 @@ return [
             'heading' => '#f4f9ff',
             'emphasis' => '#f4f9ff',
             'scrim' => '#050b1f',
-            'hero' => '#2f4c89',
-            'on-hero' => '#ffffff',
             'view-state' => '#9cc0f5',
             'on-view-state' => '#13204a',
             'field' => '#16213a',

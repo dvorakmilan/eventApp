@@ -59,33 +59,32 @@ article.link-card .btn {
 
 /* --- the band that opens the screen ------------------------------------------ */
 
-/* Edge to edge, so it reads as part of the screen and not as one more card: `Co tě čeká`
+/* On the ground, so it reads as part of the screen and not as one more card: `Co tě čeká`
    (or today's day) in the display face, and under it the event's days, one column each. */
 .hero {
-	padding: 24px var(--gutter) 16px;
-	background-color: var(--hero);
-	color: var(--on-hero);
+	padding: 24px var(--gutter) 4px;
+	background-color: var(--ground);
+	color: var(--on-ground);
 	text-align: left;
 }
 
 .hero-title {
 	margin: 0;
-	color: inherit;
+	color: var(--heading);
 	font-family: var(--theme-font-display, skautbold, sans-serif);
 	font-weight: var(--theme-font-display-weight, 400);
-	font-size: var(--fs-3xl);
-	line-height: 1;
-	text-wrap: balance;
+	font-size: var(--fs-xl);
+	line-height: 1.1;
 }
 
 .hero-range {
-	margin: 10px 0 0;
+	margin: 4px 0 0;
 }
 
 .hero-days {
 	display: flex;
 	gap: 4px;
-	margin: 22px 0 0;
+	margin: 14px 0 0;
 	padding: 0;
 	list-style: none;
 }
@@ -101,8 +100,8 @@ article.link-card .btn {
 	min-height: 60px;
 	padding: 9px 4px 8px 10px;
 	border-radius: var(--radius-card);
-	background-color: color-mix(in srgb, var(--on-hero) 14%, transparent);
-	color: var(--on-hero);
+	background-color: var(--surface);
+	color: var(--on-surface);
 	line-height: 1.2;
 	text-decoration: none;
 }
@@ -124,15 +123,16 @@ article.link-card .btn {
 	text-align: center;
 }
 
-/* a day that is over steps back into the band; today is the band turned inside out */
+/* a day that is over loses its fill; today wears the state, as the current day chip does */
 .hero-day.is-past {
 	background-color: transparent;
+	color: var(--on-ground);
 }
 
 .hero-day[aria-current="date"],
 .hero-day[aria-current="date"]:visited {
-	background-color: var(--on-hero);
-	color: var(--hero);
+	background-color: var(--state);
+	color: var(--on-state);
 }
 
 /* the install card and the notifications card, one after the other (Domů and Profil) */

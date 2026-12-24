@@ -676,7 +676,7 @@ final class ThemingTest extends AppTestCase
             foreach ($values[1] as $value) {
                 $sizes++;
                 $value = trim($value);
-                if (preg_match('/^var\(--fs-(?:2xs|xs|sm|md|lg|xl|2xl|3xl)\)$/', $value) === 1) {
+                if (preg_match('/^var\(--fs-(?:2xs|xs|sm|md|lg|xl|2xl)\)$/', $value) === 1) {
                     continue;
                 }
                 if (in_array($selectors, $allowed, true) && preg_match('/^\d+px$/', $value) === 1) {
@@ -690,7 +690,7 @@ final class ThemingTest extends AppTestCase
         self::assertSame([], $offenders, 'these sizes are neither on the scale nor allowlisted');
         // the shorthand must not carry a px size past the check above
         self::assertDoesNotMatchRegularExpression('/(?<![-a-z])font:\s*[^;]*\d+px/', $css);
-        foreach (['2xs' => '0.75rem', 'xs' => '0.8125rem', 'sm' => '0.875rem', 'md' => '1rem', 'lg' => '1.0625rem', 'xl' => '1.375rem', '2xl' => '1.5rem', '3xl' => '2.375rem'] as $step => $value) {
+        foreach (['2xs' => '0.75rem', 'xs' => '0.8125rem', 'sm' => '0.875rem', 'md' => '1rem', 'lg' => '1.0625rem', 'xl' => '1.375rem', '2xl' => '1.5rem'] as $step => $value) {
             self::assertSame(1, substr_count($css, '--fs-' . $step . ': ' . $value . ';'), '--fs-' . $step);
         }
         self::assertStringContainsString('font-size: var(--fs-md);', self::declarationsFor($css, 'body'));
