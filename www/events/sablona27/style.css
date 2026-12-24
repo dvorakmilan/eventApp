@@ -12,6 +12,7 @@
 .link-card, .link-card:visited,
 .install-card, .push-card,
 .link-row, .link-row:visited,
+.mode-control label,
 div.news {
 	border: none;
 }

@@ -7,8 +7,7 @@
 .profile-who {
 	display: flex;
 	align-items: center;
-	justify-content: center;
-	gap: 12px;
+	gap: 14px;
 }
 
 /* a name is not a heading of ours: body type, as the reader writes it */
@@ -24,9 +23,14 @@
 	font-size: var(--fs-lg);
 }
 
-/* the code the reader types into KissJ: large, spaced, and never broken across lines */
+/* the code the reader types into KissJ: the largest thing on the screen while it waits,
+   spaced, and never broken across lines */
 .pairing-code {
-	margin: 16px 0 8px;
+	margin: 8px 0 16px;
+	padding: 20px var(--box-pad);
+	border-radius: var(--radius);
+	background-color: var(--tonal);
+	color: var(--on-tonal);
 	font-size: var(--fs-2xl);
 	font-weight: 700;
 	letter-spacing: 0.12em;
@@ -46,32 +50,24 @@
 /* Notifikace máš zapnuté.: Profil's quiet line in place of the notifications card */
 .push-on {
 	margin: 16px var(--gutter);
-	text-align: center;
+	text-align: left;
 }
 
-/* Světlý / Tmavý / Podle systému as one segmented bar. The radios stay real radios
-   (one name, arrow keys move between them) and are only drawn by their labels: the
+/* Světlý / Tmavý / Podle systému as one segmented bar under its name. The radios stay real
+   radios (one name, arrow keys move between them) and are only drawn by their labels: the
    chosen one wears the state fill under its own ink, as the current day chip does. */
 .mode-control {
 	display: flex;
-	margin: 16px var(--gutter);
+	margin: 24px var(--gutter);
 	padding: 0;
-	border: var(--edge-width) solid var(--edge);
-	border-radius: var(--radius-pill);
-	overflow: hidden;
-	background-color: var(--structure);
-	color: var(--on-structure);
+	border: 0;
+	text-align: left;
 }
 
 .mode-control legend {
-	/* a fieldset's legend sits in its border; the bar names itself to assistive tech
-	   and the three labels say the rest */
-	position: absolute;
-	width: 1px;
-	height: 1px;
-	overflow: hidden;
-	clip-path: inset(50%);
-	white-space: nowrap;
+	padding: 0 0 8px;
+	font-size: var(--fs-lg);
+	font-weight: 700;
 }
 
 .mode-control label {
@@ -82,8 +78,22 @@
 	justify-content: center;
 	min-height: 44px;
 	padding: 0 8px;
+	background-color: var(--surface);
+	color: var(--on-surface);
+	border: var(--edge-width) solid var(--edge);
+	border-left-width: 0;
 	font-size: var(--fs-sm);
+	text-align: center;
 	cursor: pointer;
+}
+
+.mode-control label:first-of-type {
+	border-left-width: var(--edge-width);
+	border-radius: var(--radius-pill) 0 0 var(--radius-pill);
+}
+
+.mode-control label:last-of-type {
+	border-radius: 0 var(--radius-pill) var(--radius-pill) 0;
 }
 
 .mode-control input {
@@ -100,7 +110,7 @@
 	font-weight: 700;
 }
 
-/* the bar clips, so the ring goes inside the chosen segment, as on a day chip */
+/* the segments touch, so the ring goes inside the chosen one, as on a day chip */
 .mode-control label:has(input:focus-visible) {
 	outline: 2px solid var(--on-ground);
 	outline-offset: -2px;
