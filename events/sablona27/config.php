@@ -85,7 +85,7 @@ return [
             'on-structure' => '#f4f9ff',
             'edge-width' => '1px',
             'edge' => '#7b8aa3',
-            'bar' => '#16213a',
+            'bar' => '#0f1729',
             'on-bar' => '#f4f9ff',
             'action' => '#f59e0b',
             'on-action' => '#13204a',

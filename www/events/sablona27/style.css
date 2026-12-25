@@ -1,7 +1,20 @@
 /* Šablona akce: shapes and type of this event only. Colour comes only from roles (events/sablona27/config.php). */
 
+/* the KissJ mosaic: one tile for both modes, its shapes at a tenth over the ground */
+:root {
+	--mosaic: url("mosaic-36906970.svg");
+}
+
+/* The bar has no look of its own: `bar` is the page's ground, and on Domů it carries the mosaic
+   the logo stands on, tile edge to tile edge. Painted rather than see-through, because the
+   screen scrolls under it and the title has to stay readable. */
 .appbar {
 	background-color: var(--role-bar, var(--state));
+}
+
+:root:has(.screen[data-tab="homepage"]:not([hidden])) .appbar {
+	background-image: var(--mosaic);
+	background-position: 80px calc(var(--appbar-height) + var(--appbar-inset) - 40px);
 }
 
 .appbar-brand, .appbar-brand:visited {
@@ -36,7 +49,7 @@ div.news {
 
 .screen[data-tab="homepage"] > img.mainLogo {
 	position: sticky;
-	top: var(--appbar-height);
+	top: calc(var(--appbar-height) + var(--appbar-inset));
 	z-index: 0;
 	flex-shrink: 0;
 	box-sizing: border-box;
@@ -47,11 +60,7 @@ div.news {
 	/* over the screen's 16px above and the 12px step below; the logo is 176px wide in the middle */
 	margin: -16px 0 -12px;
 	padding: 56px calc(50% - 88px);
-	background: url("mosaic-light-2a1cfdc3.svg") 80px -40px;
-}
-
-.screen[data-tab="homepage"] > img.mainLogo.mode-dark-only {
-	background-image: url("mosaic-dark-fbb5e75f.svg");
+	background: var(--mosaic) 80px -40px;
 }
 
 .screen[data-tab="homepage"] > :not(img, .sr-only) {
