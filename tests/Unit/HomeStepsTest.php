@@ -14,12 +14,12 @@ use PHPUnit\Framework\TestCase;
 /** Domů's checklist: a step is ticked only on what kissj says. */
 final class HomeStepsTest extends TestCase
 {
-    public function testLoggedOutTheLoginIsNextAndNothingIsTicked(): void
+    public function testLoggedOutNothingIsTicked(): void
     {
         $steps = $this->steps(false, null);
 
-        self::assertSame(['login', 'fee', 'sfh', 'phone'], array_keys($steps));
-        self::assertTrue($steps['login']->current);
+        self::assertSame(['login', 'fee', 'sfh', 'programmes', 'phone'], array_keys($steps));
+        self::assertSame('todo', $steps['login']->state);
         self::assertNotContains('done', array_column($steps, 'state'));
         self::assertSame('Jestli máš zaplaceno, uvidíš po přihlášení.', $steps['fee']->line);
     }
@@ -29,36 +29,44 @@ final class HomeStepsTest extends TestCase
     {
         foreach ([null, new Participant(1, 'Jana', [])] as $participant) {
             $steps = $this->steps(true, $participant);
-            self::assertSame(['done', 'open', 'open', 'open'], array_values(array_column($steps, 'state')));
+            self::assertSame(['done', 'open', 'open', 'open', 'open'], array_values(array_column($steps, 'state')));
             self::assertStringContainsString('zjistíš v KissJ', $steps['fee']->line);
-            self::assertNotContains(true, array_column($steps, 'current'));
         }
     }
 
+    /** The title names the task in every state; the line tells whose fee it is and how far. */
     public function testThePaidFeeIsTheReadersOrTheirPatrols(): void
     {
-        self::assertSame('Zaplaceno', $this->steps(true, new Participant(1, null, [], 'ist', null, true))['fee']->title);
-        foreach (['pl', 'pp'] as $role) {
-            $fee = $this->steps(true, new Participant(1, null, [], $role, null, true))['fee'];
-            self::assertSame(['done', 'Patrola má zaplaceno'], [$fee->state, $fee->title]);
+        foreach ([['ist', true, 'done', 'Máš zaplaceno.'], ['pl', true, 'done', 'Tvoje patrola zaplatila.'], ['pp', false, 'todo', 'Tvoje patrola ještě nezaplatila.']] as [$role, $paid, $state, $line]) {
+            $fee = $this->steps(true, new Participant(1, null, [], $role, null, $paid))['fee'];
+            self::assertSame(['Zaplacení', $state, $line], [$fee->title, $fee->state, $fee->line]);
         }
-        $owed = $this->steps(true, new Participant(1, null, [], null, null, false, false));
-        self::assertTrue($owed['fee']->current);
-        self::assertFalse($owed['sfh']->current, 'one step is next');
     }
 
     public function testTheProgrammesFollowTheirWindow(): void
     {
         $open = new WindowCard('open', 'Do 1. 1. 2099');
-        self::assertSame('open', $this->steps(true, null, new WindowCard('before', '1. 1. 2098 · 18:00'))['programmes']->state);
-        self::assertSame('todo', $this->steps(true, new Participant(1, null, []), $open)['programmes']->state);
+        $before = new WindowCard('before', '1. 1. 2098 · 18:00');
         $programme = Programme::fromArray(['id' => 7, 'name' => 'Lanové centrum']) ?? self::fail('a programme');
-        self::assertSame('done', $this->steps(true, new Participant(1, null, [$programme]), $open)['programmes']->state);
+        $chose = new Participant(1, null, [$programme]);
+        $none = new Participant(1, null, []);
+
+        foreach ([
+            [$none, $before, 'open', 'Přihlašování začne 1. 1. 2098 · 18:00.', false],
+            [$none, $open, 'todo', 'Vybírat můžeš do 1. 1. 2099.', false],
+            [$none, null, 'open', 'Programy si zatím můžeš prohlédnout.', false],
+            [$chose, $open, 'done', 'Vybráno: 1. Změnit výběr můžeš do 1. 1. 2099.', true],
+            [$chose, null, 'done', 'Vybráno: 1.', false],
+        ] as [$participant, $window, $state, $line, $changeable]) {
+            $step = $this->steps(true, $participant, $window)['programmes'];
+            self::assertSame(['Výběr programů', $state, $line, $changeable], [$step->title, $step->state, $step->line, $step->changeable]);
+        }
+        self::assertNotContains('programmes', array_column(HomeSteps::build(true, $none, false, $open, null), 'key'));
     }
 
     /** @return array<string, Step> */
     private function steps(bool $paired, ?Participant $participant, ?WindowCard $window = null): array
     {
-        return array_column(HomeSteps::build($paired, $participant, $window, null), null, 'key');
+        return array_column(HomeSteps::build($paired, $participant, true, $window, null), null, 'key');
     }
 }

@@ -1,29 +1,50 @@
-{# Domů before the start, for an event with homepage.checklist: the steps of a registration in
-   their order (HomeSteps). The words say how far each one is; the marks beside them only repeat
-   it. The countdown's days are redrawn by www/js/home/countdown.js, which hides the step once
-   the start has come, and the phone's two cards show themselves (_install.twig,
-   _notifications.twig): home.css ticks that step when nothing is left to do in it. #}
+{# Domů before the start, for an event with homepage.checklist: the tasks of a registration on one
+   timeline (HomeSteps), in no required order. The words say how far each one is; the marks
+   beside them only repeat it. Whatever is not done has a button, and so has what is done and can
+   still be changed. www/js/home/countdown.js hides the last step once the start has come. #}
 <h2 class="home-kicker">Co tě čeká</h2>
-<ol class="steps">
+<ul class="steps" role="list">
 	{% for step in home.steps %}
-		<li class="step is-{{ step.state }}{% if step.current %} is-current{% endif %}" data-key="step-{{ step.key }}"{% if step.current %} aria-current="step"{% endif %}{% if step.key == 'event' %} data-countdown data-start="{{ home.countdown.start }}" data-morph-keep="hidden"{% endif %}>
-			{% if step.key == 'event' %}
-				{% set days = home.countdown.days %}
-				<h3>Potkáme se už za <span data-countdown-days>{{ days }}</span> <span data-countdown-unit>{{ days == 1 ? 'den' : (days >= 2 and days <= 4 ? 'dny' : 'dní') }}</span></h3>
-			{% else %}
-				<h3>{% if step.state == 'done' %}<span class="sr-only">Hotovo: </span>{% endif %}{{ step.title }}</h3>
-			{% endif %}
+		{% set btn = step.state == 'todo' ? 'btn' : 'btn is-quiet' %}
+		<li class="step is-{{ step.state }}" data-key="step-{{ step.key }}"{% if step.key == 'event' %} data-countdown data-start="{{ home.countdown.start }}" data-morph-keep="hidden"{% endif %}>
+			<h3>{% if step.state == 'done' %}<span class="sr-only">Hotovo: </span>{% endif %}{{ step.title }}</h3>
 			<p class="card-date">{{ step.line }}</p>
-			{% if step.key == 'login' and step.state != 'done' %}
-				<a class="btn" href="{{ url_for('profile') }}">Přihlásit se</a>
-			{% elseif step.key in ['fee', 'sfh'] and step.state != 'done' and home.paired and event.kissjUrl %}
-				<a class="btn{% if not step.current %} is-quiet{% endif %}" href="{{ event.kissjUrl }}" target="_blank" rel="noopener">Otevřít KissJ ↗</a>
-			{% elseif step.key == 'programmes' and home.window.state == 'open' %}
-				<a class="btn{% if not step.current %} is-quiet{% endif %}" href="{{ url_for('programs-overview') }}">{{ step.state == 'done' ? 'Změnit výběr' : (home.paired ? 'Vybrat programy' : 'Prohlédnout programy') }}</a>
-			{% elseif step.key == 'phone' %}
-				{% include '_install.twig' %}
-				{% include '_notifications.twig' with {pushOn: true} %}
+			{% if step.key == 'phone' %}
+				{# The two actions of _install.twig and _notifications.twig as buttons side by side, shown by
+				   the same scripts (www/js/shell/install.js, www/js/push/). Where only the browser's own
+				   menu can install, the button opens the way there. #}
+				<div class="step-actions">
+					<div data-install-card data-key="install-card" data-morph-keep="hidden" hidden>
+						<button type="button" class="btn is-quiet install-btn" data-install="offer" data-morph-keep="hidden" hidden>Uložit na plochu</button>
+						{% for case, how in {
+							inApp: 'Tady aplikaci uložit nejde. Otevři stránku v prohlížeči: v menu ⋮ nebo ⋯ zvol Otevřít v prohlížeči.',
+							ios: 'Klepni na Sdílet a pak na Přidat na plochu. Pokud tu volbu nevidíš, otevři stránku v Safari.',
+							android: 'V menu prohlížeče ⋮ zvol Přidat na plochu nebo Instalovat aplikaci. Pokud tu volbu nevidíš, otevři stránku v Chromu.',
+						} %}
+							<details data-install="{{ case }}" data-key="install-{{ case }}" data-morph-keep="hidden open" hidden><summary class="btn is-quiet">Uložit na plochu</summary><p>{{ how }}</p></details>
+						{% endfor %}
+					</div>
+					{% if 'push' in event.features %}
+						<div data-push-card data-key="push-card" data-morph-keep="hidden" hidden>
+							<p class="push-enable"><button type="button" class="btn is-quiet" data-push-toggle>Zapnout notifikace</button></p>
+							<p class="push-status" role="status" data-morph-keep="hidden" hidden></p>
+						</div>
+						<p class="push-on" data-push-on data-key="push-on" data-morph-keep="hidden" hidden>Notifikace máš zapnuté.</p>
+					{% endif %}
+				</div>
+			{% elseif step.key == 'programmes' %}
+				{% if step.state != 'done' or step.changeable %}
+					<a class="{{ btn }}" href="{{ url_for('programs-overview') }}">{{ step.state == 'done' ? 'Změnit výběr' : (step.state == 'todo' ? 'Vybrat programy' : 'Prohlédnout programy') }}</a>
+				{% endif %}
+			{% elseif step.key == 'event' %}
+				{% if 'map' in event.features %}<a class="{{ btn }}" href="{{ url_for('map') }}">Zobrazit místa</a>{% endif %}
+			{% elseif step.state != 'done' %}
+				{% if step.key == 'login' or not event.kissjUrl %}
+					<a class="{{ btn }}" href="{{ url_for('profile') }}">{{ home.paired ? 'Otevřít profil' : 'Přihlásit se' }}</a>
+				{% else %}
+					<a class="{{ btn }}" href="{{ event.kissjUrl }}" target="_blank" rel="noopener">{{ step.key == 'sfh' ? 'Vyplnit dotazník' : (step.state == 'todo' ? 'Zaplatit' : 'Zkontrolovat platbu') }} ↗</a>
+				{% endif %}
 			{% endif %}
 		</li>
 	{% endfor %}
-</ol>
+</ul>

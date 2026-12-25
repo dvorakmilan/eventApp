@@ -10,11 +10,11 @@ use App\Module\Home\View\WindowCard;
 use App\Program\Participant;
 
 /**
- * Domů's `Co tě čeká` as the steps of a registration in the order they come: the
- * registration and login, the fee, Safe from Harm, the choice of programmes (while its
- * window is ahead or open), the phone, and the event itself. A step is ticked only on what
- * is known: when kissj does not say whether the fee is paid, the line sends the reader to
- * KissJ rather than guessing.
+ * Domů's `Co tě čeká` as the tasks of a registration on one timeline: the registration and
+ * login, the fee, Safe from Harm, the choice of programmes, the phone, and the event itself.
+ * They can be done in any order, so none is marked as the next one. A step is ticked only on
+ * what is known: when kissj does not say whether the fee is paid, the line sends the reader
+ * to KissJ rather than guessing.
  */
 final class HomeSteps
 {
@@ -24,45 +24,52 @@ final class HomeSteps
     /**
      * @param bool $paired whether the reader is logged in
      * @param Participant|null $participant null when logged out, and when the provider failed
+     * @param bool $programs whether the event has the Program screen
      * @return list<Step>
      */
-    public static function build(bool $paired, ?Participant $participant, ?WindowCard $window, ?Countdown $countdown): array
+    public static function build(bool $paired, ?Participant $participant, bool $programs, ?WindowCard $window, ?Countdown $countdown): array
     {
         $patrol = in_array($participant?->role, self::PATROL, true);
+        $name = $participant?->nickname;
         $steps = [
             $paired
-                ? ['login', 'done', 'Registrace a přihlášení', $participant?->nickname !== null ? 'Přihlášení: ' . $participant->nickname : 'Hotovo']
-                : ['login', 'todo', 'Zaregistruj se a přihlas', 'Registrace na akci je v KissJ. Pak se přihlas i tady.'],
+                ? new Step('login', 'done', 'Registrace a přihlášení', $name !== null ? 'Hotovo, jsi tu jako ' . $name . '.' : 'Hotovo, jsi tu pod svou registrací.')
+                : new Step('login', 'todo', 'Registrace a přihlášení', 'Zaregistruj se v KissJ a pak se přihlas i tady.'),
             match ($participant?->paid) {
-                true => ['fee', 'done', $patrol ? 'Patrola má zaplaceno' : 'Zaplaceno', 'Platba dorazila.'],
-                false => ['fee', 'todo', $patrol ? 'Patrola zatím nemá zaplaceno' : 'Zaplať účastnický poplatek', 'Platební údaje najdeš v KissJ.'],
-                null => ['fee', 'open', 'Zaplacení', $paired ? 'Jestli máš zaplaceno, zjistíš v KissJ.' : 'Jestli máš zaplaceno, uvidíš po přihlášení.'],
+                true => new Step('fee', 'done', 'Zaplacení', $patrol ? 'Tvoje patrola zaplatila.' : 'Máš zaplaceno.'),
+                false => new Step('fee', 'todo', 'Zaplacení', $patrol ? 'Tvoje patrola ještě nezaplatila.' : 'Ještě nemáš zaplaceno.'),
+                null => new Step('fee', 'open', 'Zaplacení', $paired ? 'Jestli máš zaplaceno, zjistíš v KissJ.' : 'Jestli máš zaplaceno, uvidíš po přihlášení.'),
             },
             match ($participant?->safeFromHarm) {
-                true => ['sfh', 'done', 'Safe from Harm', 'Dotazník máš vyplněný.'],
-                false => ['sfh', 'todo', 'Vyplň dotazník Safe from Harm', 'Najdeš ho v KissJ.'],
-                null => ['sfh', 'open', 'Dotazník Safe from Harm', $paired ? 'Jestli ho máš vyplněný, zjistíš v KissJ.' : 'Vyplníš ho v KissJ.'],
+                true => new Step('sfh', 'done', 'Dotazník Safe from Harm', 'Dotazník máš vyplněný.'),
+                false => new Step('sfh', 'todo', 'Dotazník Safe from Harm', 'Dotazník ještě nemáš vyplněný.'),
+                null => new Step('sfh', 'open', 'Dotazník Safe from Harm', $paired ? 'Jestli ho máš vyplněný, zjistíš v KissJ.' : 'Vyplníš ho v KissJ.'),
             },
         ];
-        if ($window?->state === 'before') {
-            $steps[] = ['programmes', 'open', 'Přihlašování na programy', $window->label];
-        } elseif ($window?->state === 'open') {
-            $steps[] = $participant !== null && $participant->programmes !== []
-                ? ['programmes', 'done', 'Programy máš vybrané', 'Změnit je můžeš ' . mb_lcfirst($window->label) . '.']
-                : ['programmes', $paired ? 'todo' : 'open', 'Vyber si programy', $window->label];
+        if ($programs) {
+            $steps[] = self::programmes($paired, count($participant->programmes ?? []), $window);
         }
-        $steps[] = ['phone', 'open', 'Ať ti nic neuteče', 'Měj aplikaci po ruce a nech si posílat změny programu.'];
+        $steps[] = new Step('phone', 'open', 'Aplikace v telefonu', 'Ulož si ji na plochu a zapni notifikace, ať ti nic neuteče.');
         if ($countdown !== null) {
-            // the template writes the heading, whose days the device clock redraws
-            $steps[] = ['event', 'open', '', $countdown->range];
+            $steps[] = new Step('event', 'open', 'Potkáme se na akci', $countdown->range);
         }
 
-        $current = array_find_key($steps, static fn(array $step): bool => $step[1] === 'todo');
+        return $steps;
+    }
 
-        return array_map(
-            static fn(int $i, array $step): Step => new Step($step[0], $step[1], $step[2], $step[3], $i === $current),
-            array_keys($steps),
-            $steps,
-        );
+    private static function programmes(bool $paired, int $chosen, ?WindowCard $window): Step
+    {
+        $title = 'Výběr programů';
+        $open = $window?->state === 'open';
+        // WindowCard's label: "Do 15. 4. 2097" while the window is open
+        $until = $open ? mb_lcfirst($window->label) : '';
+        if ($chosen > 0) {
+            return new Step('programmes', 'done', $title, 'Vybráno: ' . $chosen . '.' . ($open ? ' Změnit výběr můžeš ' . $until . '.' : ''), $open);
+        }
+        if ($open) {
+            return new Step('programmes', $paired ? 'todo' : 'open', $title, 'Vybírat můžeš ' . $until . '.');
+        }
+
+        return new Step('programmes', 'open', $title, $window !== null ? 'Přihlašování začne ' . $window->label . '.' : 'Programy si zatím můžeš prohlédnout.');
     }
 }

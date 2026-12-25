@@ -131,17 +131,23 @@ final class HomepageTest extends AppTestCase
     {
         $app = $this->fixture('checklist');
         $html = (string) $this->request($app, 'GET', '/')->getBody();
-        self::assertStringContainsString('<li class="step is-todo is-current" data-key="step-login" aria-current="step">', $html);
+        self::assertStringContainsString('<li class="step is-todo" data-key="step-login">', $html);
         self::assertStringNotContainsString('pair-card', $html);
+        // no days to go, and one task for the phone with a button for each half
+        self::assertStringNotContainsString('data-countdown-days', $html);
+        self::assertStringNotContainsString('class="install-card"', $html);
+        self::assertStringNotContainsString('class="push-card"', $html);
 
         $this->pair($app);
         $html = (string) $this->request($app, 'GET', '/')->getBody();
-        self::assertStringContainsString('<h3><span class="sr-only">Hotovo: </span>Zaplaceno</h3>', $html);
-        self::assertStringContainsString('<li class="step is-todo is-current" data-key="step-sfh" aria-current="step">', $html);
-        self::assertStringContainsString('href="https://kissj.example/checklist"', $html);
+        self::assertStringContainsString('<h3><span class="sr-only">Hotovo: </span>Zaplacení</h3>', $html);
+        self::assertStringContainsString('<p class="card-date">Máš zaplaceno.</p>', $html);
+        self::assertStringContainsString('<li class="step is-todo" data-key="step-sfh">', $html);
+        self::assertStringContainsString('<a class="btn" href="https://kissj.example/checklist" target="_blank" rel="noopener">Vyplnit dotazník ↗</a>', $html);
         self::assertStringContainsString('Vybrat programy</a>', $html);
-        self::assertMatchesRegularExpression('#<li class="step is-open" data-key="step-event" data-countdown data-start="2098-06-02"#', $html);
-        self::assertSame(1, substr_count($html, 'aria-current="step"'));
+        self::assertStringContainsString('data-push-toggle>Zapnout notifikace</button>', $html);
+        self::assertStringContainsString('<summary class="btn is-quiet">Uložit na plochu</summary>', $html);
+        self::assertStringContainsString('<li class="step is-open" data-key="step-event" data-countdown data-start="2098-06-02"', $html);
     }
 
     // --- from the start ----------------------------------------------------------

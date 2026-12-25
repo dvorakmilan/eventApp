@@ -75,7 +75,7 @@ final class HomeModel
             news: NotificationList::today($news, $now),
             nextUp: self::nextUp($mine, $sections, $now),
             steps: $phase === 'before' && $event->homepage->checklist
-                ? HomeSteps::build($paired, $participant, $windowCard, $countdown)
+                ? HomeSteps::build($paired, $participant, $event->isEnabled('programs'), $windowCard, $countdown)
                 : [],
         );
     }

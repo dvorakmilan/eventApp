@@ -62,7 +62,7 @@ article.link-card .btn {
 	font-size: var(--fs-xl);
 }
 
-/* The checklist: a line down the left joins the steps' marks, ticked, next, or still ahead. */
+/* The checklist: a line down the left joins the steps' marks, ticked or not. */
 .steps {
 	padding: 0;
 	list-style: none;
@@ -105,14 +105,6 @@ article.link-card .btn {
 	background-color: var(--edge);
 }
 
-.step.is-current::before {
-	border: 8px solid var(--state);
-}
-
-.step.is-done::after {
-	background-color: var(--state);
-}
-
 .step.is-done::before {
 	border-color: var(--state);
 	background-color: var(--state);
@@ -153,17 +145,45 @@ article.link-card .btn {
 	margin: 8px 0 0;
 }
 
-/* the phone's two cards are parts of their step */
-.step .install-card,
-.step .push-card {
-	margin: 12px 0 0;
+/* the phone's two buttons side by side; what one of them opens takes the row */
+.step-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 8px;
+	margin-top: 8px;
 }
 
-/* the next step has the one filled button */
-.step .install-card .btn,
-.step .push-card .btn {
-	background-color: var(--tonal);
-	color: var(--on-tonal);
+.step-actions [hidden] {
+	display: none;
+}
+
+/* narrower than elsewhere, so both fit beside each other on an ordinary phone */
+.step-actions .btn {
+	max-width: none;
+	margin: 0;
+	padding-inline: 12px;
+	white-space: nowrap;
+}
+
+.step-actions > :has(details[open]) {
+	flex-basis: 100%;
+}
+
+.step-actions summary {
+	list-style: none;
+}
+
+.step-actions summary::-webkit-details-marker {
+	display: none;
+}
+
+.step-actions p {
+	margin: 0;
+}
+
+.step-actions details > p,
+.step-actions .push-status {
+	margin: 4px 0 8px;
 }
 
 /* the install card and the notifications card, one after the other (Domů and Profil) */
@@ -382,7 +402,7 @@ img.logo {
 }
 
 /* the cards and headings are blocks of the column, each in the 8px gutter */
-.screen[data-tab="homepage"] > :is(section, article, h2, ol, div.news, a.link-card, div.link-card) {
+.screen[data-tab="homepage"] > :is(section, article, h2, ul, div.news, a.link-card, div.link-card) {
 	align-self: stretch;
 	margin-inline: var(--gutter);
 }

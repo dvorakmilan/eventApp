@@ -5,6 +5,8 @@ return [
     'name' => 'Šablona akce',
     // fits the home tab; keep it in step with short_name in www/events/sablona27/site.webmanifest
     'shortName' => 'Šablona',
+    // KissJ's list of events: the sample has no registration of its own
+    'kissjUrl' => 'https://kissj.net/v2/kissj/events',
     'listed' => true,
     'dates' => ['start' => '2027-06-11', 'end' => '2027-06-13'],
     'features' => ['map', 'programs', 'handbook', 'info', 'push', 'inbox'],
