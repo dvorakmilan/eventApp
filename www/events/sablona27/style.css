@@ -39,15 +39,56 @@ p {
 
 /* --- the bars -------------------------------------------------------------- */
 
-/* the app bar is the page's own ground, so the content starts at the top of the phone */
+:root {
+	--bar: calc(var(--appbar-height) + var(--appbar-inset));
+}
+
+/* The app bar has no fill: it shows what lies behind it. What scrolls there is frosted by
+   a pane between the two, or it would run through the title. */
 .appbar {
-	background-color: var(--role-bar, var(--state));
+	background-color: transparent;
 	padding-inline: var(--gutter);
 	border-bottom: none;
 }
 
 .appbar-brand, .appbar-brand:visited {
 	color: var(--role-on-bar, var(--on-state));
+}
+
+/* With no edge to the bar, what counts is the way from the title to the content: every
+   screen starts about 8px under the bar, as the boxes do. */
+.screen > h2:first-child,
+.screen > .sr-only:first-child + h2,
+.info-pane > h2:first-child,
+:is(.screen, .info-pane) > .info-contact:first-child > h2 {
+	margin-top: 0;
+}
+
+.view-list > .pair-card:first-child {
+	margin-top: 8px;
+}
+
+[data-map-root]:has(.place-strip) {
+	--strip-height: 48px;
+}
+
+.place-strip {
+	height: 48px;
+}
+
+main::before {
+	content: "";
+	position: fixed;
+	z-index: 9;
+	top: 0;
+	left: 50%;
+	width: min(100%, var(--app-width));
+	height: var(--bar);
+	transform: translateX(-50%);
+	background-color: color-mix(in srgb, var(--role-bar, var(--ground)) 82%, transparent);
+	-webkit-backdrop-filter: blur(14px);
+	backdrop-filter: blur(14px);
+	pointer-events: none;
 }
 
 .pager, .pl-head {
@@ -139,15 +180,34 @@ div.news {
 
 /* KissJ's mosaic lies behind the mark and runs out into the ground before the first heading.
    Its shapes are the brand's colours at a tenth, so one drawing sits on both grounds. */
-.screen[data-tab="homepage"] {
-	justify-content: flex-start;
+.screen[data-tab="homepage"], .screen[data-tab="homepage"]::before {
 	background-color: var(--role-ground, var(--ground));
 	background-image:
-		linear-gradient(to bottom, var(--role-ground, var(--ground)), transparent 24px 80px, var(--role-ground, var(--ground)) 136px),
+		linear-gradient(to bottom, transparent calc(var(--bar) + 80px), var(--role-ground, var(--ground)) calc(var(--bar) + 136px)),
 		linear-gradient(to right, var(--role-ground, var(--ground)), transparent var(--mosaic-side, 0px) calc(100% - var(--mosaic-side, 0px)), var(--role-ground, var(--ground))),
 		url("mosaic-68d1066c.svg");
 	background-position: top center;
 	background-size: auto, auto, 280px;
+}
+
+/* the screen starts at the top edge, under the bar */
+.screen[data-tab="homepage"] {
+	justify-content: flex-start;
+	margin-top: calc(-1 * var(--bar));
+	padding-top: calc(var(--bar) + var(--gutter));
+	min-height: calc(var(--screen-height) + var(--bar));
+}
+
+/* Its first strip lies over the frosted pane, so the mosaic is sharp behind the title
+   until the page scrolls and takes the strip away. */
+.screen[data-tab="homepage"]::before {
+	content: "";
+	position: absolute;
+	z-index: 9;
+	inset: 0 0 auto;
+	height: var(--bar);
+	background-size: 100% 100vh, auto, 280px;
+	pointer-events: none;
 }
 
 /* wider than the column there is ground beside it, so the mosaic runs out sideways too */
@@ -178,6 +238,15 @@ div.news {
 /* the strip covers what scrolls under it to the last pixel, shadows included */
 .pager {
 	box-shadow: 0 1px 0 var(--role-ground, var(--ground));
+}
+
+/* and it goes on behind the see-through app bar, so the two are one block */
+.pager::before {
+	content: "";
+	position: absolute;
+	/* one pixel over the seam, which a scaled screen would open */
+	inset: calc(-1 * var(--bar)) 0 calc(100% - 1px);
+	background-color: inherit;
 }
 
 /* the strip starts on the content's left edge */
