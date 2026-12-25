@@ -24,7 +24,7 @@ final class ShellScriptTest extends AppTestCase
     /** Domů's draws: every script under www/js/home, one after the other. */
     private static function home(): string
     {
-        return self::js('home/index.js') . self::js('home/nextup.js') . self::js('home/countdown.js');
+        return self::js('home/index.js') . self::js('home/nextup.js') . self::js('home/date.js');
     }
 
     /** events.js is the one file that spells an event name. */
@@ -107,30 +107,28 @@ final class ShellScriptTest extends AppTestCase
     }
 
     /**
-     * The home screen's next programmes and countdown, drawn from the device clock. The
-     * leads, which cards show, the day count and its unit are tests/js/home.test.js's.
+     * The home screen's next programmes and date, drawn from the device clock. The
+     * leads, which cards show are tests/js/home.test.js's.
      */
     public function testTheHomeScreenIsDrawnFromTheDeviceClock(): void
     {
         $js = self::home();
 
         // the server writes data-until as "do HH:MM", so the running lead reads "Právě · do HH:MM"
-        foreach (["'Právě · ' + card.until", "'Za '", 'data-countdown', 'data-next-lead', "['den', 'dny', 'dní']"] as $needle) {
+        foreach (["'Právě · ' + card.until", "'Za '", 'data-next-lead'] as $needle) {
             self::assertStringContainsString($needle, $js);
         }
         // up to three cards: the running one and the next two
         self::assertStringContainsString('export const NEXT_SHOWN = 3;', self::js('home/nextup.js'));
-        // the countdown counts Prague days, whatever zone the phone is in: on the clock's calendar
-        self::assertStringContainsString("import {pragueDay, pragueParts} from '../ui/clock.js';", self::js('home/countdown.js'));
+        // the date is Prague's, whatever zone the phone is in: on the clock's calendar
+        self::assertStringContainsString("import {pragueParts} from '../ui/clock.js';", self::js('home/date.js'));
         self::assertStringContainsString("timeZone: 'Europe/Prague'", self::js('ui/clock.js'));
-        // drawn on the clock's redraws (DOMContentLoaded, pg:tick, …), next-up, countdown, date
+        // drawn on the clock's redraws (DOMContentLoaded, pg:tick, …), next-up, then the date
         $index = self::js('home/index.js');
         $nextUp = strpos($index, 'onClockRedraw(drawNextUp);');
-        $countdown = strpos($index, 'onClockRedraw(drawCountdown);');
         $date = strpos($index, 'onClockRedraw(drawHomeDate);');
         self::assertNotFalse($nextUp);
-        self::assertGreaterThan($nextUp, $countdown);
-        self::assertGreaterThan($countdown, $date);
+        self::assertGreaterThan($nextUp, $date);
         $clock = self::js('ui/clock.js');
         self::assertStringContainsString("document.addEventListener('DOMContentLoaded', redraw);", $clock);
         self::assertStringContainsString('onTick(redraw);', $clock);
@@ -230,7 +228,7 @@ final class ShellScriptTest extends AppTestCase
         foreach (["document.querySelectorAll('[data-sent-at]')", "return 'právě teď';", "'před ' + Math.floor(seconds / 60) + ' min'", "'před ' + Math.floor(seconds / 3600) + ' h'", "'včera ' + time"] as $needle) {
             self::assertStringContainsString($needle, $reltime);
         }
-        self::assertStringContainsString("document.querySelectorAll('[data-home-date]')", self::js('home/countdown.js'));
+        self::assertStringContainsString("document.querySelectorAll('[data-home-date]')", self::js('home/date.js'));
         // the date label itself (the Prague day across a UTC midnight) is tests/js/home.test.js's
         self::assertStringContainsString("hourCycle: 'h23'", self::js('ui/clock.js'));
         // the relative times are drawn on the clock's redraws, and only there

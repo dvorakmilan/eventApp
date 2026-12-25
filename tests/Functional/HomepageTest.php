@@ -90,9 +90,13 @@ final class HomepageTest extends AppTestCase
 
         self::assertStringContainsString('<h2 class="home-kicker">Co tě čeká</h2>', $html);
         self::assertSame(['login', 'programs', 'phone', 'event'], array_keys($steps));
-        self::assertSame('Vyber si programy Od 15. 3. 2097 · 18:00 Prohlédnout programy', $steps['programs']['text']);
-        self::assertMatchesRegularExpression('#^Potkáme se na akci Už za \d+ (den|dny|dní) · 2\.–5\. 6\. 2098$#u', $steps['event']['text']);
-        self::assertStringContainsString('data-countdown data-start="2098-06-02"', $steps['event']['html']);
+        self::assertSame('Vyber si programy Výběr se otevře 15. 3. 2097 · 18:00. Prohlédnout programy', $steps['programs']['text']);
+        // the dates, not how many days are left
+        self::assertSame('Potkáme se na akci 2.–5. 6. 2098 Informace k akci', $steps['event']['text']);
+        // one task for the phone, with the two buttons its scripts show
+        self::assertSame(1, substr_count($steps['phone']['html'], '<h3>'));
+        self::assertStringContainsString('>Uložit na plochu</button>', $steps['phone']['html']);
+        self::assertStringContainsString('data-push-toggle>Zapnout notifikace</button>', $steps['phone']['html']);
         self::assertStringContainsString('data-install-card', $steps['phone']['html']);
         self::assertStringContainsString('data-push-card', $steps['phone']['html']);
         self::assertStringNotContainsString('home-date', $html);
@@ -100,46 +104,49 @@ final class HomepageTest extends AppTestCase
         self::assertStringNotContainsString('data-next-up', $html);
     }
 
-    /** Logged out, signing in is the current step, and the only button in the action colour. */
-    public function testALoggedOutReadersFirstStepIsToSignIn(): void
+    /** Logged out, signing in is what is missing: the only button in the action colour. */
+    public function testALoggedOutReaderIsAskedToSignIn(): void
     {
-        $steps = self::steps((string) $this->request($this->fixture('window-open'), 'GET', '/')->getBody());
+        $html = (string) $this->request($this->fixture('window-open'), 'GET', '/')->getBody();
+        $steps = self::steps($html);
 
-        self::assertSame('step is-current', $steps['login']['class']);
-        self::assertStringContainsString('aria-current="step"', $steps['login']['html']);
         self::assertStringContainsString('<a class="btn" href="/window-open/profil">Přihlásit se</a>', $steps['login']['html']);
-        self::assertSame('step', $steps['programs']['class']);
-        self::assertStringContainsString('<p>Do 15. 4. 2097</p>', $steps['programs']['html']);
+        self::assertStringContainsString('<p>Vybírat můžeš do 15. 4. 2097.</p>', $steps['programs']['html']);
         self::assertStringContainsString('<a class="btn is-quiet" href="/window-open/programy/prehled">Prohlédnout programy</a>', $steps['programs']['html']);
+        self::assertSame(1, substr_count(implode('', array_column($steps, 'html')), 'class="btn"'));
     }
 
-    public function testAPairedReadersStepsAreTickedOff(): void
+    /** A done task keeps its name, says how it stands, and has a button where it can be changed. */
+    public function testAPairedReadersTasksAreTickedOff(): void
     {
         $app = $this->fixture('window-open');
         $this->pair($app);
         $steps = self::steps((string) $this->request($app, 'GET', '/')->getBody());
 
         self::assertSame('step is-done', $steps['login']['class']);
-        self::assertStringContainsString('Hotovo: Registrace a přihlášení', $steps['login']['text']);
-        // the fixture participant has programmes
+        self::assertStringContainsString('Hotovo: Zaregistruj se a přihlas Registraci máš', $steps['login']['text']);
         self::assertSame('step is-done', $steps['programs']['class']);
-        self::assertMatchesRegularExpression('#Do 15\. 4\. 2097 · vybráno \d+ Moje programy$#u', $steps['programs']['text']);
+        self::assertStringContainsString('Hotovo: Vyber si programy Máš vybráno: 1. Měnit můžeš do 15. 4. 2097. Změnit výběr', $steps['programs']['text']);
+        self::assertStringContainsString('<a class="btn is-quiet" href="/window-open/programy/prehled">Změnit výběr</a>', $steps['programs']['html']);
     }
 
-    /** The payment and the questionnaire: an event's own steps, told only as far as the source knows. */
+    /** The payment and the questionnaire: an event's own tasks, told only as far as the source knows. */
     public function testThePaymentAndTheQuestionnaireSayWhatTheSourceKnows(): void
     {
         $loggedOut = self::steps((string) $this->request($this->createApp('sablona27'), 'GET', '/')->getBody());
         self::assertSame(['login', 'payment', 'safeFromHarm', 'programs', 'phone', 'event'], array_keys($loggedOut));
         self::assertStringNotContainsString('Hotovo', implode(' ', array_column($loggedOut, 'text')));
+        foreach ($loggedOut as $key => $step) {
+            self::assertMatchesRegularExpression('/class="btn/', $step['html'], $key . ' is not done, so it has a button');
+        }
 
         $app = $this->createApp('sablona27');
         $this->pair($app);
         $paired = self::steps((string) $this->request($app, 'GET', '/')->getBody());
-        self::assertSame('Hotovo: Zaplaceno Platba dorazila, děkujeme.', substr($paired['payment']['text'], (int) strpos($paired['payment']['text'], 'Hotovo')));
         self::assertSame('step is-done', $paired['payment']['class']);
-        self::assertSame('step is-current', $paired['safeFromHarm']['class']);
-        self::assertStringContainsString('Dotazník ti ještě chybí.', $paired['safeFromHarm']['text']);
+        self::assertStringContainsString('Hotovo: Zaplať účastnický poplatek Tvoje patrola zaplatila.', $paired['payment']['text']);
+        self::assertSame('step', $paired['safeFromHarm']['class']);
+        self::assertStringContainsString('<a class="btn" href="https://kissj.net/', $paired['safeFromHarm']['html']);
     }
 
     // --- from the start ----------------------------------------------------------
@@ -154,14 +161,14 @@ final class HomepageTest extends AppTestCase
         $messages->add(event: 'listed-past', programmeId: null, role: null, subcamp: null, targetLabel: 'Všem', title: 'Starší zpráva', body: 'předevčírem', signature: 'Lung', sent: 0, removed: 0, unreached: null, at: new \DateTimeImmutable('-2 days'));
         $html = (string) $this->request($app, 'GET', '/')->getBody();
 
-        // the server's day, and the device clock's once www/js/home/countdown.js redraws it
+        // the server's day, and the device clock's once www/js/home/date.js redraws it
         self::assertMatchesRegularExpression('#<h2 class="home-date" data-home-date>(Pondělí|Úterý|Středa|Čtvrtek|Pátek|Sobota|Neděle) \d{1,2}\. \d{1,2}\.</h2>#u', $html);
         // today's as full cards, the same markup as on Informace; the older one only there
         self::assertMatchesRegularExpression('#<div class="news" data-key="message-\d+">\s*<p><strong>Dnešní zpráva</strong> <small class="news-when" data-sent-at="\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\+0[12]:00">[^<]+</small></p>\s*<p class="news-body">dnes</p>#u', $html);
         self::assertStringNotContainsString('Starší zpráva', $html);
         self::assertStringContainsString('<a class="btn is-quiet" href="/listed-past/informace">Starší notifikace</a>', $html);
         self::assertStringNotContainsString('class="emergency', $html);
-        self::assertStringNotContainsString('data-countdown', $html);
+        self::assertStringNotContainsString('class="checklist"', $html);
         self::assertStringNotContainsString('Co tě čeká', $html);
     }
 
@@ -229,7 +236,7 @@ final class HomepageTest extends AppTestCase
         $html = (string) $this->request($this->createApp('obrok19'), 'GET', '/')->getBody();
 
         self::assertStringContainsString('class="home-date"', $html);
-        self::assertStringNotContainsString('data-countdown', $html);
+        self::assertStringNotContainsString('class="checklist"', $html);
     }
 
     // --- every phase ---------------------------------------------------------------
@@ -246,7 +253,7 @@ final class HomepageTest extends AppTestCase
     public function testALoggedOutReaderIsAskedToLogInInEveryPhase(string $slug): void
     {
         if ($slug !== 'listed-past') {
-            // before the start the checklist's first step asks (testALoggedOutReadersFirstStepIsToSignIn)
+            // before the start the checklist's first step asks (testALoggedOutReaderIsAskedToSignIn)
             $html = (string) $this->request($this->fixture($slug), 'GET', '/')->getBody();
             self::assertStringContainsString('href="/' . $slug . '/profil">Přihlásit se</a>', $html);
             self::assertStringNotContainsString(self::PAIR_CARD, $html);
@@ -270,28 +277,28 @@ final class HomepageTest extends AppTestCase
         self::assertStringNotContainsString('pair-card', (string) $this->request($app, 'GET', '/')->getBody());
     }
 
-    #[\PHPUnit\Framework\Attributes\DataProvider('phases')]
-    public function testTheInstallAndNotificationsCardsShowInEveryPhase(string $slug): void
+    /** From the start on; before it both are the phone's task (testBeforeTheStartAChecklistLeadsToTheEvent). */
+    public function testTheInstallAndNotificationsCardsShowFromTheStart(): void
     {
+        $slug = 'listed-past';
         $html = (string) $this->request($this->fixture($slug), 'GET', '/')->getBody();
         $config = \App\EventConfig::load(dirname(__DIR__) . '/fixtures/events', $slug);
         $name = $config->shortName ?? $config->name;
 
         self::assertStringContainsString('<section class="install-card" aria-label="Instalace" data-install-card data-key="install-card" data-morph-keep="hidden" hidden>', $html);
-        self::assertMatchesRegularExpression('#<h[24]>Přidej si aplikaci na plochu</h[24]>#u', $html);
+        self::assertStringContainsString('<h2>Přidej si aplikaci na plochu</h2>', $html);
         self::assertStringContainsString('<button type="button" class="btn is-quiet install-btn">Přidat na plochu</button>', $html);
         self::assertStringNotContainsString('Aktivuj si notifikace', $html);
         // the notifications have a card of their own, right after the install card
         self::assertStringNotContainsString('Zapni si upozornění', $html);
         self::assertStringContainsString('<section class="push-card" aria-label="Notifikace" data-push-card data-key="push-card" data-morph-keep="hidden" hidden>', $html);
-        self::assertMatchesRegularExpression('#<h[24]>Notifikace</h[24]>#u', $html);
+        self::assertStringContainsString('<h2>Notifikace</h2>', $html);
         self::assertStringContainsString('<p class="push-intro">Pošleme ti změny programu a důležité zprávy od organizátorů.</p>', $html);
         self::assertStringContainsString('<p class="push-enable"><button type="button" class="btn is-quiet" data-push-toggle>Zapnout notifikace</button></p>', $html);
         self::assertStringContainsString('<p class="push-status" role="status" data-morph-keep="hidden" hidden></p>', $html);
         self::assertGreaterThan(strpos($html, 'data-install-card'), strpos($html, 'data-push-card'));
         self::assertSame(1, substr_count($html, 'data-push-card'));
-        // the quiet line is Profil's and, before the start, the checklist's
-        self::assertSame($slug !== 'listed-past', str_contains($html, 'data-push-on'));
+        self::assertStringNotContainsString('data-push-on', $html); // Profil's and the checklist's
         self::assertStringNotContainsString('Povolit notifikace', $html);
         // the app bar keeps the event's mark on Domů as on every screen
         self::assertStringContainsString('<img class="appbar-logo" src="events/obrok19/Obrok19_minilogo.png" alt="">', $html);
@@ -538,7 +545,7 @@ final class HomepageTest extends AppTestCase
         $html = (string) $response->getBody();
 
         self::assertSame(200, $response->getStatusCode());
-        self::assertStringNotContainsString('Vyber si programy', $html);
-        self::assertStringContainsString('data-countdown', $html);
+        self::assertStringContainsString('Program si můžeš projít už teď.', $html);
+        self::assertStringNotContainsString('Výběr se otevře', $html);
     }
 }

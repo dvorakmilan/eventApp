@@ -75,33 +75,6 @@ final class NextUpTest extends BrowserTestCase
         self::assertTrue(self::script('return document.querySelector("[data-next-up]").hidden;'));
     }
 
-    /**
-     * The countdown before an event counts Prague calendar days from the device clock. No
-     * shipped event is reliably before its start, so the card is put on korbo26's screen
-     * the way homepage.twig writes it.
-     */
-    public function testTheCountdownCountsPragueDaysAndGoesAtTheStart(): void
-    {
-        self::visit('/korbo26/');
-        self::waitFor('return document.readyState === "complete";');
-        $drawn = self::script(<<<'JS'
-            const screen = document.querySelector('.screen:not([hidden])');
-            screen.insertAdjacentHTML('beforeend', '<a class="link-card countdown" data-countdown data-start="2027-05-19" href="#"><h3>Potkáme se už za <span data-countdown-days>0</span> <span data-countdown-unit>dní</span></h3><p>19.–23. 5. 2027</p></a>');
-            const card = screen.querySelector('[data-countdown]');
-            const read = () => card.querySelector('[data-countdown-days]').textContent + ' ' + card.querySelector('[data-countdown-unit]').textContent + (card.hidden ? ' hidden' : '');
-            const at = iso => { window.pgClock = () => Date.parse(iso); document.dispatchEvent(new Event('pg:tick')); return read(); };
-            return [
-                // 23:30 UTC on 7 Nov is already the 8th in Prague: 192 days to 19 May
-                at('2026-11-07T23:30:00+00:00'),
-                at('2027-05-17T12:00:00+02:00'),
-                at('2027-05-18T00:00:00+02:00'),
-                at('2027-05-19T00:00:00+02:00'),
-            ];
-            JS);
-
-        self::assertSame(['192 dní', '2 dny', '1 den', '1 den hidden'], $drawn);
-    }
-
     #[DataProvider('motion')]
     public function testTheCardOpensThatProgrammeInMyProgramWithoutReloading(bool $motion): void
     {

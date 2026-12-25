@@ -82,7 +82,7 @@ final class HomeModelTest extends TestCase
         $model = self::build('2027-05-21 10:00:00', EventConfig::load(dirname(__DIR__, 2) . '/events', 'obrok19'));
 
         self::assertNull($model->phase);
-        self::assertNull($model->countdown);
+        self::assertNull($model->range);
     }
 
     public function testTodaysLabelIsTheFullWeekdayCapitalised(): void
@@ -92,14 +92,10 @@ final class HomeModelTest extends TestCase
         self::assertSame('Čtvrtek 20. 5.', self::build('2027-05-20 10:00:00')->todayLabel);
     }
 
-    public function testTheCountdownCountsPragueDaysToTheStart(): void
+    public function testTheRangeIsThereOnlyBeforeTheStart(): void
     {
-        self::assertSame(
-            ['days' => 193, 'start' => '2027-05-19', 'range' => '19.–23. 5. 2027'],
-            get_object_vars(self::build('2026-11-07 23:30:00')->countdown),
-        );
-        self::assertSame(1, self::build('2027-05-18 00:00:01')->countdown->days);
-        self::assertNull(self::build('2027-05-19 08:00:00')->countdown);
+        self::assertSame('19.–23. 5. 2027', self::build('2027-05-18 23:30:00')->range);
+        self::assertNull(self::build('2027-05-19 08:00:00')->range);
     }
 
     /** @return iterable<string, array{string, string, string}> */

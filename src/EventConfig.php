@@ -219,6 +219,11 @@ final readonly class EventConfig
             throw new \RuntimeException(sprintf('Event config "%s" has an invalid checklist (expected a list of: %s)', $slug, implode(', ', self::CHECKLIST)));
         }
 
+        // both steps end in KissJ, so their button needs somewhere to go
+        if ($checklist !== [] && $kissjUrl === null) {
+            throw new \RuntimeException(sprintf('Event config "%s" has a checklist without a kissjUrl', $slug));
+        }
+
         return new self(
             slug: $slug,
             dir: dirname($file),

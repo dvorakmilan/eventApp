@@ -13,34 +13,34 @@ use PHPUnit\Framework\TestCase;
 
 final class ChecklistTest extends TestCase
 {
-    /** @return array<string, string> key => state, the current step's with a star */
+    /** @return array<string, string> key => state */
     private static function states(string $slug, bool $paired, ?Participant $participant, ?WindowCard $window = null): array
     {
         $event = EventConfig::load(dirname(__DIR__, 2) . '/events', $slug);
 
         return array_column(array_map(
-            static fn(Step $step): array => [$step->key, $step->state . ($step->current ? '*' : '')],
+            static fn(Step $step): array => [$step->key, $step->state],
             Checklist::steps($event, $paired, $participant, $window),
         ), 1, 0);
     }
 
     public function testAnEventWithoutTheKeyHasNeitherThePaymentNorTheQuestionnaire(): void
     {
-        self::assertSame(['login' => 'todo*', 'phone' => 'unknown', 'event' => 'unknown'], self::states('obrok27', false, null));
+        self::assertSame(['login' => 'todo', 'programs' => 'unknown', 'phone' => 'unknown', 'event' => 'unknown'], self::states('obrok27', false, null));
     }
 
-    public function testWhatTheSourceDoesNotSayIsUnknownAndNeverCurrent(): void
+    public function testWhatTheSourceDoesNotSayIsUnknown(): void
     {
         $steps = self::states('sablona27', true, new Participant(1, null, []), new WindowCard('open', 'Do 1. 1. 2099'));
 
-        self::assertSame(['login' => 'done', 'payment' => 'unknown', 'safeFromHarm' => 'unknown', 'programs' => 'todo*', 'phone' => 'unknown', 'event' => 'unknown'], $steps);
+        self::assertSame(['login' => 'done', 'payment' => 'unknown', 'safeFromHarm' => 'unknown', 'programs' => 'todo', 'phone' => 'unknown', 'event' => 'unknown'], $steps);
     }
 
-    public function testTheFirstMissingStepIsTheCurrentOne(): void
+    public function testProgrammesAreMissingOnlyWhileTheyCanBeChosen(): void
     {
         $steps = self::states('sablona27', true, new Participant(1, null, [], paid: false, safeFromHarm: false), new WindowCard('before', '1. 1. 2099 · 18:00'));
 
-        self::assertSame(['login' => 'done', 'payment' => 'todo*', 'safeFromHarm' => 'todo', 'programs' => 'unknown', 'phone' => 'unknown', 'event' => 'unknown'], $steps);
+        self::assertSame(['login' => 'done', 'payment' => 'todo', 'safeFromHarm' => 'todo', 'programs' => 'unknown', 'phone' => 'unknown', 'event' => 'unknown'], $steps);
     }
 
     public function testAnOutageLeavesAPairedReaderWithoutAnyClaim(): void

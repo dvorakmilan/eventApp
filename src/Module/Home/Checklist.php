@@ -14,7 +14,8 @@ use App\Program\Participant;
  * the payment, the Safe from Harm questionnaire, the programmes, the phone, the event.
  * The payment and the questionnaire are there only for an event whose config lists them
  * (`checklist`), and are done or missing only when the source says so: a kissj that sends
- * neither leaves them unknown, and the step then points to KissJ.
+ * neither leaves them unknown, and the step then points to KissJ. The order is the usual
+ * one, not a condition: every step can be done on its own.
  */
 final class Checklist
 {
@@ -31,19 +32,18 @@ final class Checklist
         if (in_array('safeFromHarm', $event->checklist, true)) {
             $states['safeFromHarm'] = self::state($participant?->safeFromHarm);
         }
-        if ($window !== null) {
-            $states['programs'] = $window->state === 'open' && $participant !== null
-                ? self::state($participant->programmes !== [])
-                : 'unknown';
+        if ($event->isEnabled('programs')) {
+            $chosen = $participant !== null && $participant->programmes !== [];
+            // nothing chosen is only missing while it can be chosen
+            $states['programs'] = $chosen ? 'done' : ($participant !== null && $window?->state === 'open' ? 'todo' : 'unknown');
         }
         // the phone's own scripts know what is set up on it, the server does not
         $states['phone'] = 'unknown';
         $states['event'] = 'unknown';
 
-        $current = array_search('todo', $states, true);
         $steps = [];
         foreach ($states as $key => $state) {
-            $steps[] = new Step($key, $state, $key === $current);
+            $steps[] = new Step($key, $state);
         }
 
         return $steps;

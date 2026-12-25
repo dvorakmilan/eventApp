@@ -96,7 +96,16 @@ window.addEventListener('appinstalled', () => {
 });
 document.addEventListener('click', event => {
 	const button = event.target.closest ? event.target.closest('.install-btn') : null;
-	if (!button || deferredPrompt === null) {
+	if (!button) {
+		return;
+	}
+	if (deferredPrompt === null) {
+		// the checklist's button (_phone_setup.twig) without an offer: how to do it by hand
+		const help = button.hasAttribute('data-install-open') && document.getElementById(button.getAttribute('aria-controls'));
+		if (help) {
+			help.hidden = !help.hidden;
+			button.setAttribute('aria-expanded', String(!help.hidden));
+		}
 		return;
 	}
 	// a kept offer can be shown once, whatever the reader answers

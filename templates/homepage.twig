@@ -17,69 +17,61 @@
 	{% endif %}
 
 	{% if home.phase == 'before' %}
-		{# The way to the event as one list, in the order of the registration (Checklist): what is
-		   done carries a tick, what is missing first is the current step and has the one
-		   button in the action colour. #}
+		{# The way to the event as one list (Checklist). A task keeps its name when it is done; the
+		   line under it says how it stands. One known to be missing has its button in the
+		   action colour, one that is done keeps a quiet button where it can still be changed. #}
 		{% set me = home.participant %}
-		{% set patrol = me and me.role == 'pl' %}
 		<h2 class="home-kicker">Co tě čeká</h2>
-		<ol class="checklist">
+		<ul class="checklist">
 			{% for step in home.steps %}
-				{% set button = step.current ? 'btn' : 'btn is-quiet' %}
-				{% set days = home.countdown.days %}
-				<li class="step{{ step.state == 'done' ? ' is-done' }}{{ step.current ? ' is-current' }}" data-key="step-{{ step.key }}"{% if step.current %} aria-current="step"{% endif %}{% if step.key == 'event' %} data-countdown data-start="{{ home.countdown.start }}"{% endif %}>
-					{% set done %}{% if step.state == 'done' %}<span class="sr-only">Hotovo: </span>{% endif %}{% endset %}
+				{% set done = step.state == 'done' %}
+				{% set button = step.state == 'todo' ? 'btn' : 'btn is-quiet' %}
+				<li class="step{{ done ? ' is-done' }}" data-key="step-{{ step.key }}">
+					{% set tick %}{% if done %}<span class="sr-only">Hotovo: </span>{% endif %}{% endset %}
 					{% if step.key == 'login' %}
-						{% if step.state == 'done' %}
-							<h3>{{ done }}Registrace a přihlášení</h3>
-							<p>Aplikace je propojená s KissJ.</p>
-						{% else %}
-							<h3>Zaregistruj se a přihlas</h3>
-							<p>Na akci se registruješ v KissJ. Pak se přihlas tady a uvidíš, co ti ještě chybí.</p>
-							<p class="step-actions"><a class="{{ button }}" href="{{ url_for('profile') }}">Přihlásit se</a>{% if event.kissjUrl %} <a class="btn is-quiet" href="{{ event.kissjUrl }}" target="_blank" rel="noopener">Registrace v KissJ ↗</a>{% endif %}</p>
+						<h3>{{ tick }}Zaregistruj se a přihlas</h3>
+						<p>{{ done ? 'Registraci máš a aplikace je propojená s KissJ.' : 'Na akci se registruješ v KissJ. Pak se přihlas tady a uvidíš, co ti ještě chybí.' }}</p>
+						{% if not done or event.kissjUrl %}
+							<p class="step-actions">{% if not done %}<a class="{{ button }}" href="{{ url_for('profile') }}">Přihlásit se</a>{% endif %}{% if event.kissjUrl %} <a class="btn is-quiet" href="{{ event.kissjUrl }}" target="_blank" rel="noopener">{{ done ? 'Moje registrace' : 'Registrace' }} v KissJ ↗</a>{% endif %}</p>
 						{% endif %}
 					{% elseif step.key == 'payment' %}
-						{% if step.state == 'done' %}
-							<h3>{{ done }}{{ patrol ? 'Patrola má zaplaceno' : 'Zaplaceno' }}</h3>
-							<p>Platba dorazila, děkujeme.</p>
+						<h3>{{ tick }}Zaplať účastnický poplatek</h3>
+						{% if done %}
+							<p>{{ me.role == 'pl' ? 'Tvoje patrola zaplatila.' : 'Máš zaplaceno.' }}</p>
 						{% else %}
-							<h3>{{ patrol ? 'Zaplať za patrolu' : 'Zaplať účastnický poplatek' }}</h3>
 							<p>{{ step.state == 'todo' ? 'Platba zatím nedorazila. Platební údaje najdeš v KissJ.' : (home.paired ? 'Platební údaje a stav platby najdeš v KissJ.' : 'Platební údaje dostaneš v KissJ po schválení registrace.') }}</p>
-							{% if home.paired and event.kissjUrl %}<p class="step-actions"><a class="{{ button }}" href="{{ event.kissjUrl }}" target="_blank" rel="noopener">Otevřít KissJ ↗</a></p>{% endif %}
+							<p class="step-actions"><a class="{{ button }}" href="{{ event.kissjUrl }}" target="_blank" rel="noopener">Platba v KissJ ↗</a></p>
 						{% endif %}
 					{% elseif step.key == 'safeFromHarm' %}
-						{% if step.state == 'done' %}
-							<h3>{{ done }}Dotazník Safe from Harm</h3>
-							<p>Máš vyplněno, děkujeme.</p>
+						<h3>{{ tick }}Vyplň dotazník Safe from Harm</h3>
+						{% if done %}
+							<p>Dotazník máš vyplněný.</p>
 						{% else %}
-							<h3>Vyplň dotazník Safe from Harm</h3>
 							<p>{{ step.state == 'todo' ? 'Dotazník ti ještě chybí. Najdeš ho v KissJ.' : 'Dotazník najdeš v KissJ.' }}</p>
-							{% if home.paired and event.kissjUrl %}<p class="step-actions"><a class="{{ button }}" href="{{ event.kissjUrl }}" target="_blank" rel="noopener">Otevřít KissJ ↗</a></p>{% endif %}
+							<p class="step-actions"><a class="{{ button }}" href="{{ event.kissjUrl }}" target="_blank" rel="noopener">Dotazník v KissJ ↗</a></p>
 						{% endif %}
 					{% elseif step.key == 'programs' %}
-						<h3>{{ done }}Vyber si programy</h3>
-						<p>{{ home.window.state == 'open' ? home.window.label : 'Od ' ~ home.window.label }}{% if step.state == 'done' %} · vybráno {{ me.programmes|length }}{% endif %}</p>
-						{% if home.window.state == 'open' and home.paired %}
-							<p class="step-actions"><a class="{{ button }}" href="{{ url_for(step.state == 'done' ? 'programs-mine' : 'programs-overview') }}">{{ step.state == 'done' ? 'Moje programy' : 'Vybrat programy' }}</a></p>
-						{% else %}
-							<p class="step-actions"><a class="btn is-quiet" href="{{ url_for('programs-overview') }}">Prohlédnout programy</a></p>
-						{% endif %}
+						{% set open = home.window and home.window.state == 'open' %}
+						<h3>{{ tick }}Vyber si programy</h3>
+						<p>{% if done %}Máš vybráno: {{ me.programmes|length }}.{% if open %} Měnit můžeš {{ home.window.label|lower }}.{% endif %}{% elseif open %}Vybírat můžeš {{ home.window.label|lower }}.{% elseif home.window %}Výběr se otevře {{ home.window.label }}.{% else %}Program si můžeš projít už teď.{% endif %}</p>
+						<p class="step-actions">{% if open and home.paired %}<a class="{{ button }}" href="{{ url_for('programs-overview') }}">{{ done ? 'Změnit výběr' : 'Vybrat programy' }}</a>{% elseif done %}<a class="{{ button }}" href="{{ url_for('programs-mine') }}">Moje programy</a>{% else %}<a class="{{ button }}" href="{{ url_for('programs-overview') }}">Prohlédnout programy</a>{% endif %}</p>
 					{% elseif step.key == 'phone' %}
-						{# the two cards are their scripts' to show; once the notifications are on and
-						   nothing is left to install, the step ticks itself off (home.css) #}
-						<h3>Ať ti nic neuteče</h3>
-						<p>{{ 'push' in event.features ? 'Ulož si aplikaci na plochu a zapni notifikace.' : 'Ulož si aplikaci na plochu.' }}</p>
-						{% include '_install.twig' with {level: 4} %}
-						{% include '_notifications.twig' with {level: 4, pushOn: true} %}
+						{# ticked off by home.css once the notifications are on and nothing is left to install #}
+						<h3>{{ 'push' in event.features ? 'Ulož si aplikaci a zapni notifikace' : 'Ulož si aplikaci na plochu' }}</h3>
+						<p>Ať ti nic neuteče.</p>
+						{% include '_phone_setup.twig' %}
 					{% else %}
-						{# www/js/home/countdown.js redraws the days from the device clock, and hides the
-						   step once the start has come: a copy cached the day before still counts right #}
 						<h3>Potkáme se na akci</h3>
-						<p>Už za <span data-countdown-days>{{ days }}</span> <span data-countdown-unit>{{ days == 1 ? 'den' : (days >= 2 and days <= 4 ? 'dny' : 'dní') }}</span> · {{ home.countdown.range }}</p>
+						<p>{{ home.range }}</p>
+						{% if 'map' in event.features %}
+							<p class="step-actions"><a class="btn is-quiet" href="{{ url_for('map') }}">Prohlédnout místa</a></p>
+						{% elseif 'info' in event.features %}
+							<p class="step-actions"><a class="btn is-quiet" href="{{ url_for('info') }}">Informace k akci</a></p>
+						{% endif %}
 					{% endif %}
 				</li>
 			{% endfor %}
-		</ol>
+		</ul>
 	{% else %}
 		{# logged out, in every phase: the way in #}
 		{% if not home.paired %}

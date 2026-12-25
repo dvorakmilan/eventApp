@@ -121,6 +121,28 @@ final class InstallTest extends BrowserTestCase
         self::assertSame(['card' => false, 'shown' => []], self::script(self::DRAWN, [null, false]));
     }
 
+    /** The checklist's button: without an offer it opens the platform's own way, with one it prompts. */
+    public function testTheChecklistsButtonOpensTheWayOrThePrompt(): void
+    {
+        self::freezeServerClock('2027-01-15T12:00:00+01:00');
+        self::visit('/sablona27/');
+        self::waitFor('return document.readyState === "complete";');
+
+        self::assertSame(['card' => true, 'shown' => []], self::script(self::DRAWN, [self::IPHONE_SAFARI, false]));
+        $help = <<<'JS'
+            const button = document.querySelector('[data-install-open]');
+            button.click();
+            return [button.getAttribute('aria-expanded'), Array.from(document.querySelectorAll('[data-install]')).filter(p => p.checkVisibility()).map(p => p.dataset.install).join()];
+            JS;
+        self::assertSame(['true', 'ios'], self::script($help));
+        self::assertSame(['false', ''], self::script($help));
+
+        self::assertTrue(self::script(self::OFFER));
+        self::script($help);
+        self::assertSame(1, self::script('return window.prompted;'));
+        self::assertFalse(self::script('return document.querySelector("[data-install-open]").checkVisibility();'));
+    }
+
     /** An installed app needs no install, whatever the platform and even with an offer kept. */
     public function testAnInstalledAppHidesTheCardOnBothScreens(): void
     {

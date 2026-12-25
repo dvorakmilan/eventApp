@@ -1,4 +1,4 @@
-import {czechDays, dateLabel, daysUntil} from '/js/home/countdown.js';
+import {dateLabel} from '/js/home/date.js';
 import {nextLead, shownCards} from '/js/home/nextup.js';
 import {assert, test} from './harness.js';
 
@@ -70,22 +70,6 @@ test('shownCards: the running one and the next two, never an ended one', () => {
 	];
 	assert.deepEqual(shownCards(cards, NOW, 3), [1, 2, 3]);
 	assert.deepEqual(shownCards(cards, at('2027-05-20T21:00:00+02:00'), 3), []);
-});
-
-test('czechDays: den, dny, dní', () => {
-	assert.equal(czechDays(1), 'den');
-	assert.equal(czechDays(2), 'dny');
-	assert.equal(czechDays(4), 'dny');
-	assert.equal(czechDays(5), 'dní');
-	assert.equal(czechDays(21), 'dní');
-});
-
-test('daysUntil counts Prague days across a UTC midnight', () => {
-	// 22:30 UTC on 20 May is already 21 May in Prague: the 22nd is one day away, not two
-	assert.equal(daysUntil('2027-05-22', at('2027-05-20T22:30:00Z')), 1);
-	assert.equal(daysUntil('2027-05-22', at('2027-05-20T21:30:00Z')), 2);
-	assert.equal(daysUntil('2027-05-20', at('2027-05-20T10:00:00Z')), 0);
-	assert.ok(Number.isNaN(daysUntil('', NOW)));
 });
 
 test('dateLabel is the Prague day, as HomeModel::todayLabel() writes it', () => {

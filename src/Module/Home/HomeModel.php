@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Module\Home;
 
 use App\EventConfig;
-use App\Module\Home\View\Countdown;
 use App\Module\Home\View\HomeView;
 use App\Module\Home\View\NextUpView;
 use App\Module\Home\View\WindowCard;
@@ -21,10 +20,10 @@ use App\Time\Zone;
 
 /**
  * Domů's view model. The server decides which half of the screen a reader sees from the
- * event's dates: before the start a countdown and what is coming (the registration
+ * event's dates: before the start what is coming (the checklist and the registration
  * window), from the start today's date, today's notifications and the participant's next
  * programmes. Every date here is read on the Prague calendar; the device clock redraws
- * the countdown and the next programmes in www/js/home/.
+ * the date heading and the next programmes in www/js/home/.
  */
 final class HomeModel
 {
@@ -62,13 +61,7 @@ final class HomeModel
         return new HomeView(
             phase: $phase,
             todayLabel: self::todayLabel($now),
-            countdown: $phase === 'before' && $event->dates !== null
-                ? new Countdown(
-                    days: self::daysUntil($event->dates->start, $now),
-                    start: $event->dates->start,
-                    range: self::range($event->dates->start, $event->dates->end),
-                )
-                : null,
+            range: $phase === 'before' && $event->dates !== null ? self::range($event->dates->start, $event->dates->end) : null,
             window: $card,
             paired: $paired,
             news: NotificationList::today($news, $now),
@@ -152,17 +145,6 @@ final class HomeModel
     private static function prague(\DateTimeImmutable $at): \DateTimeImmutable
     {
         return $at->setTimezone(Zone::prague());
-    }
-
-    /** Whole Prague calendar days from now's date to $date (Y-m-d). */
-    private static function daysUntil(string $date, \DateTimeImmutable $now): int
-    {
-        // both at UTC midnight, so no DST change can make a day 23 or 25 hours long
-        $utc = new \DateTimeZone('UTC');
-        $today = new \DateTimeImmutable(self::prague($now)->format('Y-m-d'), $utc);
-        $then = new \DateTimeImmutable($date, $utc);
-
-        return intdiv($then->getTimestamp() - $today->getTimestamp(), 86400);
     }
 
     private static function window(RegistrationWindow $window, \DateTimeImmutable $now): ?WindowCard

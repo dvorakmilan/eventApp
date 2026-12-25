@@ -4,8 +4,7 @@
    prompt needs a tap), inApp (a social app's in-app browser on a phone), ios, android. Without
    JavaScript the card stays hidden. The notifications have a card of their own (_notifications.twig). #}
 <section class="install-card" aria-label="Instalace" data-install-card data-key="install-card" data-morph-keep="hidden" hidden>
-	{% set level = level ?? 2 %}
-	<h{{ level }}>Přidej si aplikaci na plochu</h{{ level }}>
+	<h2>Přidej si aplikaci na plochu</h2>
 	<p class="install" data-install="offer" data-morph-keep="hidden" hidden><button type="button" class="btn is-quiet install-btn">Přidat na plochu</button></p>
 	<p class="install" data-install="inApp" data-morph-keep="hidden" hidden>Tady aplikaci uložit nejde. Otevři stránku v prohlížeči: v menu ⋮ nebo ⋯ zvol Otevřít v prohlížeči.</p>
 	<p class="install" data-install="ios" data-morph-keep="hidden" hidden>Klepni na Sdílet a pak na Přidat na plochu. Pokud tu volbu nevidíš, otevři stránku v Safari.</p>

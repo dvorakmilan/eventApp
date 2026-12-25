@@ -9,6 +9,8 @@ return [
     'dates' => ['start' => '2027-06-11', 'end' => '2027-06-13'],
     'features' => ['map', 'programs', 'handbook', 'info', 'push', 'inbox'],
 
+    // made up like the rest: KissJ has no such event
+    'kissjUrl' => 'https://kissj.net/v2/event/sablona27',
     // the steps of Domů's checklist that not every event has; their state is in fixtures/checklist.json
     'checklist' => ['payment', 'safeFromHarm'],
 

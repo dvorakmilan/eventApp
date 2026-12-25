@@ -396,6 +396,14 @@ final class EventConfigTest extends TestCase
         $this->loadWithConfigLines("    'checklist' => ['paid'],");
     }
 
+    /** The payment and the questionnaire are done in KissJ, so their buttons need its address. */
+    public function testAChecklistWithoutAKissjUrlFailsAtBoot(): void
+    {
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionMessage('Event config "tmp26" has a checklist without a kissjUrl');
+        $this->loadWithConfigLines("    'checklist' => ['payment'],");
+    }
+
     /** @return array<string, array{string}> */
     public static function invalidKissjUrls(): array
     {

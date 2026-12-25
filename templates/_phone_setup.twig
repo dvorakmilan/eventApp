@@ -1,0 +1,19 @@
+{# The phone's task on Domů's checklist: installing and the notifications as two buttons in one
+   row. The same hooks as the cards of _install.twig and _notifications.twig, so the same
+   scripts (shell/install.js, push/index.js) show each button only where it can do something.
+   Without a kept offer the first button opens the platform's own way under the row. #}
+<div class="step-actions">
+	<span data-install-card data-key="install" data-morph-keep="hidden" hidden><button type="button" class="btn is-quiet install-btn" data-install-open aria-controls="install-help" aria-expanded="false" data-morph-keep="aria-expanded">Uložit na plochu</button></span>
+	{% if 'push' in event.features %}
+		<span class="push-enable" data-push-card data-key="push" data-morph-keep="hidden" hidden><button type="button" class="btn is-quiet" data-push-toggle>Zapnout notifikace</button></span>
+	{% endif %}
+</div>
+<div id="install-help" data-install-help data-key="install-help" data-morph-keep="hidden" hidden>
+	<p data-install="inApp" data-morph-keep="hidden" hidden>Tady aplikaci uložit nejde. Otevři stránku v prohlížeči: v menu ⋮ nebo ⋯ zvol Otevřít v prohlížeči.</p>
+	<p data-install="ios" data-morph-keep="hidden" hidden>Klepni na Sdílet a pak na Přidat na plochu. Pokud tu volbu nevidíš, otevři stránku v Safari.</p>
+	<p data-install="android" data-morph-keep="hidden" hidden>V menu prohlížeče ⋮ zvol Přidat na plochu nebo Instalovat aplikaci. Pokud tu volbu nevidíš, otevři stránku v Chromu.</p>
+</div>
+{% if 'push' in event.features %}
+	<p class="push-status" role="status" data-morph-keep="hidden" hidden></p>
+	<p class="push-on" data-push-on data-key="push-on" data-morph-keep="hidden" hidden>Notifikace máš zapnuté.</p>
+{% endif %}
