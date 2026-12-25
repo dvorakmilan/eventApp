@@ -92,7 +92,7 @@ final class HomepageTest extends AppTestCase
         self::assertSame(['login', 'programs', 'phone', 'event'], array_keys($steps));
         self::assertSame('Vyber si programy Výběr se otevře 15. 3. 2097 · 18:00. Prohlédnout programy', $steps['programs']['text']);
         // the dates, not how many days are left
-        self::assertSame('Potkáme se na akci 2.–5. 6. 2098 Informace k akci', $steps['event']['text']);
+        self::assertSame('Potkáme se na akci 2.–5. 6. 2098', $steps['event']['text']);
         // one task for the phone, with the two buttons its scripts show
         self::assertSame(1, substr_count($steps['phone']['html'], '<h3>'));
         self::assertStringContainsString('>Uložit na plochu</button>', $steps['phone']['html']);
@@ -136,7 +136,7 @@ final class HomepageTest extends AppTestCase
         $loggedOut = self::steps((string) $this->request($this->createApp('sablona27'), 'GET', '/')->getBody());
         self::assertSame(['login', 'payment', 'safeFromHarm', 'programs', 'phone', 'event'], array_keys($loggedOut));
         self::assertStringNotContainsString('Hotovo', implode(' ', array_column($loggedOut, 'text')));
-        foreach ($loggedOut as $key => $step) {
+        foreach (array_diff_key($loggedOut, ['event' => true]) as $key => $step) {
             self::assertMatchesRegularExpression('/class="btn/', $step['html'], $key . ' is not done, so it has a button');
         }
 

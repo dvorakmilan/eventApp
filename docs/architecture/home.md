@@ -16,9 +16,9 @@ This document covers Domů, the event's first screen, in each phase of the event
 - `payment` and `safeFromHarm`: only for an event whose config lists them (`'checklist' => ['payment', 'safeFromHarm']`; any other value, or a list without a `kissjUrl` for their buttons, refuses to boot). Their state is `Participant::$paid` and `$safeFromHarm`. **kissj sends neither** (contract 5.0 has no such field), so on the kissj source both stay `unknown` and the task points to KissJ without claiming anything; the local source reads them from the optional `fixtures/checklist.json`.
 - `programs`: for every event with `programs`; done once the reader has chosen a programme, missing only while the window is open (`WindowCard`).
 - `phone`: `_phone_setup.twig`, installing and the notifications as two buttons, on the hooks of the install and the notifications card. Without a kept offer the first opens the platform's instructions under the row. The server never ticks it: `home.css` does once the notifications are on and there is nothing to install.
-- `event`: the event's range (`HomeModel::range()`), with a button to Místa, or to Informace without a map.
+- `event`: the event's range (`HomeModel::range()`); no button, there is nothing to do.
 
-A done task has a filled marker with a tick and `Hotovo:` for a screen reader. Every task that is not done has a button, in the action colour when it is known to be missing, and a done one keeps a quiet button where it can still be changed (the registration, the programmes while the window is open). The participant is read for this, best effort: an outage leaves a paired reader's tasks `unknown`.
+A done task has a filled marker with a tick and `Hotovo:` for a screen reader. Every task that is not done, the event itself aside, has a button, in the action colour when it is known to be missing, and a done one keeps a quiet button where it can still be changed (the registration, the programmes while the window is open). The participant is read for this, best effort: an outage leaves a paired reader's tasks `unknown`.
 
 ## From the start
 

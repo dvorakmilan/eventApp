@@ -63,11 +63,6 @@
 					{% else %}
 						<h3>Potkáme se na akci</h3>
 						<p>{{ home.range }}</p>
-						{% if 'map' in event.features %}
-							<p class="step-actions"><a class="btn is-quiet" href="{{ url_for('map') }}">Prohlédnout místa</a></p>
-						{% elseif 'info' in event.features %}
-							<p class="step-actions"><a class="btn is-quiet" href="{{ url_for('info') }}">Informace k akci</a></p>
-						{% endif %}
 					{% endif %}
 				</li>
 			{% endfor %}
