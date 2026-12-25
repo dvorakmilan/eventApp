@@ -1,7 +1,7 @@
 {# Domů before the start, for an event with homepage.checklist: the tasks of a registration on one
    timeline (HomeSteps), in no required order. The words say how far each one is; the marks
    beside them only repeat it. Whatever is not done has a button, and so has what is done and can
-   still be changed. www/js/home/countdown.js hides the last step once the start has come. #}
+   still be changed; the event itself is no task and has none. www/js/home/countdown.js hides the last step once the start has come. #}
 <h2 class="home-kicker">Co tě čeká</h2>
 <ul class="steps" role="list">
 	{% for step in home.steps %}
@@ -36,9 +36,7 @@
 				{% if step.state != 'done' or step.changeable %}
 					<a class="{{ btn }}" href="{{ url_for('programs-overview') }}">{{ step.state == 'done' ? 'Změnit výběr' : (step.state == 'todo' ? 'Vybrat programy' : 'Prohlédnout programy') }}</a>
 				{% endif %}
-			{% elseif step.key == 'event' %}
-				{% if 'map' in event.features %}<a class="{{ btn }}" href="{{ url_for('map') }}">Zobrazit místa</a>{% endif %}
-			{% elseif step.state != 'done' %}
+			{% elseif step.key != 'event' and step.state != 'done' %}
 				{% if step.key == 'login' or not event.kissjUrl %}
 					<a class="{{ btn }}" href="{{ url_for('profile') }}">{{ home.paired ? 'Otevřít profil' : 'Přihlásit se' }}</a>
 				{% else %}
