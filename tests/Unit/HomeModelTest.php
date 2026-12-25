@@ -102,20 +102,6 @@ final class HomeModelTest extends TestCase
         self::assertNull(self::build('2027-05-19 08:00:00')->countdown);
     }
 
-    public function testTheStripNamesEveryDayAndWhereTodayStands(): void
-    {
-        $days = self::build('2027-05-20 10:00:00')->days;
-
-        self::assertSame(['2027-05-19', '2027-05-20', '2027-05-21', '2027-05-22', '2027-05-23'], array_column($days, 'date'));
-        self::assertSame(
-            ['date' => '2027-05-20', 'weekday' => 'čt', 'label' => '20. 5.', 'name' => 'čtvrtek', 'past' => false, 'today' => true],
-            get_object_vars($days[1]),
-        );
-        self::assertSame([true, false, false, false, false], array_column($days, 'past'));
-        self::assertSame([], self::build('2027-05-24 10:00:00')->days, 'the event is over');
-        self::assertSame([], self::build('2027-05-20 10:00:00', EventConfig::load(dirname(__DIR__, 2) . '/events', 'obrok19'))->days, 'no dates');
-    }
-
     /** @return iterable<string, array{string, string, string}> */
     public static function ranges(): iterable
     {
@@ -135,14 +121,14 @@ final class HomeModelTest extends TestCase
     {
         $window = new RegistrationWindow(self::prague('2027-03-15 18:00:00'), self::prague('2027-04-15 20:00:00'));
 
-        self::assertSame(['state' => 'before', 'label' => '15. 3. 2027 · 18:00'], get_object_vars(self::build('2026-11-07 12:00:00', window: $window)->window));
+        self::assertSame(['state' => 'before', 'label' => '15. 3. 2027 v 18:00'], get_object_vars(self::build('2026-11-07 12:00:00', window: $window)->window));
     }
 
     public function testTheWindowCardWhileOpenNamesItsEnd(): void
     {
         $window = new RegistrationWindow(self::prague('2027-03-15 18:00:00'), self::prague('2027-04-15 20:00:00'));
 
-        self::assertSame(['state' => 'open', 'label' => 'Do 15. 4. 2027'], get_object_vars(self::build('2027-04-01 12:00:00', window: $window)->window));
+        self::assertSame(['state' => 'open', 'label' => '15. 4. 2027'], get_object_vars(self::build('2027-04-01 12:00:00', window: $window)->window));
     }
 
     public function testTheWindowLabelsAreWrittenInPrague(): void
@@ -150,7 +136,7 @@ final class HomeModelTest extends TestCase
         // 17:00 UTC in March is 18:00 in Prague
         $window = new RegistrationWindow(new \DateTimeImmutable('2027-03-15 17:00:00', new \DateTimeZone('UTC')), self::prague('2027-04-15 20:00:00'));
 
-        self::assertSame('15. 3. 2027 · 18:00', self::build('2026-11-07 12:00:00', window: $window)->window->label);
+        self::assertSame('15. 3. 2027 v 18:00', self::build('2026-11-07 12:00:00', window: $window)->window->label);
     }
 
     public function testNoWindowCardWithoutAWindowOrAfterIt(): void

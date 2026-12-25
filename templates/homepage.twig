@@ -17,26 +17,6 @@
 		<img class="logo mainLogo" src="{{ event.assets.mainLogo }}" alt="{{ event.name }}">
 	{% endif %}
 
-	{# the event's days, each a link to that day's programme; www/js/home/ redraws which of them is
-	   today from the device clock. An event without dates, of one day or of more than a week,
-	   and one that is over, has none. #}
-	{% set strip %}
-		{% if home.days %}
-			<ul class="hero-days">
-				{% for day in home.days %}
-					{% set text %}<span class="hero-weekday">{{ day.weekday }}</span> <span class="hero-date">{{ day.label }}</span>{% endset %}
-					<li>
-						{%- if 'programs' in event.features -%}
-							<a class="hero-day{{ day.past ? ' is-past' }}" href="{{ url_for('programs') }}?den={{ day.date|replace({'-': ''}) }}" data-home-day="{{ day.date }}" aria-label="Program, {{ day.name }} {{ day.label }}"{% if day.today %} aria-current="date"{% endif %}>{{ text }}</a>
-						{%- else -%}
-							<span class="hero-day{{ day.past ? ' is-past' }}" data-home-day="{{ day.date }}"{% if day.today %} aria-current="date"{% endif %}>{{ text }}</span>
-						{%- endif -%}
-					</li>
-				{% endfor %}
-			</ul>
-		{% endif %}
-	{% endset %}
-
 	{% if home.phase == 'before' %}
 		{# What is coming, as a timeline in the order a registration goes (HomeModel::steps()), up to
 		   the event itself. A step the source knows to be done carries a check; one it says
@@ -48,37 +28,48 @@
 					<li class="step{{ step.done ? ' is-done' }}" data-key="step-{{ step.key }}"{% if step.current %} aria-current="step"{% endif %}>
 						{% set done %}{% if step.done %}<span class="sr-only">Hotovo: </span>{% endif %}{% endset %}
 						{% if step.key == 'login' %}
+							<h3>{{ done }}Zaregistruj se na akci a přihlas se</h3>
 							{% if step.done %}
-								<h3>{{ done }}Registrace a přihlášení</h3>
+								<p>Registraci máš a jsi tu přes ni v aplikaci.</p>
 							{% else %}
-								<h3>Zaregistruj se na akci a přihlas se</h3>
 								<p>Registruješ se v KissJ, tady se pak přihlásíš kódem z něj.</p>
 								<p class="step-actions"><a class="btn" href="{{ url_for('profile') }}">Přihlásit se</a>{% if event.kissjUrl %} <a class="btn btn-quiet" href="{{ event.kissjUrl }}" target="_blank" rel="noopener">Registrace v KissJ ↗</a>{% endif %}</p>
 							{% endif %}
 						{% elseif step.key == 'payment' %}
+							<h3>{{ done }}Zaplať účastnický poplatek</h3>
 							{% if step.done %}
-								<h3>{{ done }}{{ home.patrol ? 'Patrola má zaplaceno' : 'Máš zaplaceno' }}</h3>
+								<p>{{ home.patrol ? 'Tvoje patrola zaplatila.' : 'Máš zaplaceno.' }}</p>
+							{% elseif step.done is null %}
+								<p>{{ home.paired ? 'Jestli je zaplaceno, teď nevíme. Podívej se do KissJ.' : 'Po přihlášení tu uvidíš, jestli máš zaplaceno.' }}</p>
 							{% else %}
-								<h3>{{ home.patrol ? 'Zaplať za celou patrolu' : 'Zaplať účastnický poplatek' }}</h3>
-								<p>{{ not home.paired ? 'Po přihlášení tu uvidíš, jestli máš zaplaceno.' : (step.done is null ? 'Jestli je zaplaceno, teď nevíme. Podívej se do KissJ.' : 'Platební údaje najdeš v KissJ.') }}</p>
+								<p>{{ home.patrol ? 'Tvoje patrola ještě nezaplatila.' : 'Ještě nemáš zaplaceno.' }} Platební údaje najdeš v KissJ.</p>
+							{% endif %}
+						{% elseif step.key == 'sfh' %}
+							<h3>{{ done }}Vyplň dotazník Safe from Harm</h3>
+							{% if step.done %}
+								<p>Máš vyplněno.</p>
+							{% else %}
+								<p>{{ home.paired and step.done is null ? 'Jestli ho máš vyplněný, teď nevíme. Podívej se do KissJ.' : 'Odkaz na něj najdeš ve své registraci v KissJ.' }}</p>
 							{% endif %}
 						{% else %}
-							{% if step.done %}
-								<h3>{{ done }}Safe from Harm máš vyplněný</h3>
+							<h3>{{ done }}Vyber si programy</h3>
+							{% if home.window.state == 'before' %}
+								<p>Výběr se otevře {{ home.window.label }}.</p>
+							{% elseif not home.paired %}
+								<p>Vybírat můžeš do {{ home.window.label }}, jen se nejdřív přihlas. Prohlédnout si je můžeš už teď v sekci Program.</p>
 							{% else %}
-								<h3>Vyplň dotazník Safe from Harm</h3>
-								<p>{{ home.paired and step.done is null ? 'Jestli ho máš vyplněný, teď nevíme. Podívej se do KissJ.' : 'Odkaz na něj najdeš ve své registraci v KissJ.' }}</p>
+								{% set n = home.chosen %}
+								<p>{% if step.done %}Máš vybráno: {{ n }} {{ n == 1 ? 'program' : (n <= 4 ? 'programy' : 'programů') }}. Měnit výběr můžeš do {{ home.window.label }}.{% else %}Vybírat můžeš do {{ home.window.label }}.{% endif %}</p>
+								<p class="step-actions"><a class="btn{{ step.done ? ' btn-quiet' }}" href="{{ url_for('programs-overview') }}">{{ step.done ? 'Upravit výběr' : 'Vybrat programy' }}</a></p>
 							{% endif %}
 						{% endif %}
 					</li>
 				{% endfor %}
-				{# the two cards are the ones Profil has, and scripts decide which of them shows; once the
-				   notifications are on and there is nothing to install, the step is done (home.css) #}
+				{# once the notifications are on and there is nothing to install, the step is done (home.css) #}
 				<li class="step step-reminders" data-key="step-reminders">
 					<h3><span class="step-done">Hotovo: </span>{{ 'push' in event.features ? 'Ulož si aplikaci na plochu a zapni notifikace' : 'Ulož si aplikaci na plochu' }}</h3>
 					<p>Ať ti nic neuteče.</p>
-					{% include '_install.twig' with {heading: 'h4'} %}
-					{% include '_notifications.twig' with {heading: 'h4', pushOn: true} %}
+					{% include '_reminders.twig' %}
 				</li>
 				{# www/js/home/countdown.js redraws the days from the device clock, so a copy cached days
 				   ago still counts right, and hides the step once the start has come #}
@@ -87,41 +78,19 @@
 				<li class="step" data-key="step-meet" data-countdown data-start="{{ home.countdown.start }}">
 					<h3>Potkáme se na akci</h3>
 					<p>Už za <span data-countdown-days>{{ days }}</span> <span data-countdown-unit>{{ unit }}</span>, {{ home.countdown.range }}</p>
-					{{ strip }}
 				</li>
 			</ol>
 		</section>
 	{% else %}
-		{% if home.days %}
-			<section class="hero" aria-label="{{ event.name }}" data-key="hero">
-				<h2 class="hero-title home-date" data-home-date>{{ home.todayLabel }}</h2>
-				{{ strip }}
-			</section>
-		{% endif %}
 		{# logged out: the way in, which before the start is the timeline's first step #}
 		{% if not home.paired %}
 			{% include '_pair_card.twig' %}
 		{% endif %}
-	{% endif %}
-
-	{% if home.phase == 'before' %}
-		{% if home.window and home.window.state == 'before' %}
-			<article class="link-card"><h3>Přihlašování na programy</h3><p class="card-date">{{ home.window.label }}</p></article>
-		{% elseif home.window and home.window.state == 'open' %}
-			{% if home.paired %}
-				<article class="link-card"><h3>Výběr programů</h3><p class="card-date">{{ home.window.label }}</p><a class="btn" href="{{ url_for('programs-overview') }}">Vybrat programy</a></article>
-			{% else %}
-				<article class="link-card"><h3>Výběr programů</h3><p class="card-date">{{ home.window.label }}</p><p>Výběr programů je otevřený. Programy si můžeš prohlédnout v sekci Program.</p></article>
-			{% endif %}
-		{% endif %}
-	{% else %}
 		{# www/js/home/ and www/js/ui/reltime.js redraw the day and each relative time from the device clock, so a
 		   copy cached yesterday names today. Which notifications count as today's stays the
 		   server's choice: a copy read the next day still lists the day it was fetched on,
 		   each saying "včera …", until the network brings a fresh one. #}
-		{% if not home.days %}
-			<h2 class="home-date" data-home-date>{{ home.todayLabel }}</h2>
-		{% endif %}
+		<h2 class="home-date" data-home-date>{{ home.todayLabel }}</h2>
 		{% if 'info' in event.features %}
 			{# today's notifications as full cards, the same markup as on Informace #}
 			{% for item in home.news %}

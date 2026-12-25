@@ -75,57 +75,49 @@ final class HomepageTest extends AppTestCase
     {
         $html = (string) $this->request($this->fixture('window-before'), 'GET', '/')->getBody();
 
-        // the timeline: what is coming, its last step the event with one link per day, today marked on none of them yet
+        // the timeline: what is coming, up to the event itself
         self::assertMatchesRegularExpression('#<h2 class="hero-title">Co tě čeká</h2>\s*<ol class="steps">#u', $html);
-        self::assertSame(['login', 'reminders', 'meet'], self::steps($html), 'an event that names no registration step has only the app\'s own');
-        self::assertSame(4, substr_count($html, 'data-home-day="'));
-        self::assertStringContainsString('<a class="hero-day" href="/window-before/programy?den=20980602" data-home-day="2098-06-02" aria-label="Program, pondělí 2. 6."><span class="hero-weekday">po</span> <span class="hero-date">2. 6.</span></a>', $html);
-        self::assertStringNotContainsString('aria-current="date"', $html);
-        self::assertStringContainsString('<article class="link-card"><h3>Přihlašování na programy</h3><p class="card-date">15. 3. 2097 · 18:00</p></article>', $html);
-        self::assertMatchesRegularExpression('#<li class="step" data-key="step-meet" data-countdown data-start="2098-06-02">\s*<h3>Potkáme se na akci</h3>\s*<p>Už za <span data-countdown-days>\d+</span> <span data-countdown-unit>(den|dny|dní)</span>, 2\.–5\. 6\. 2098</p>\s*<ul class="hero-days">#u', $html);
+        self::assertSame(['login', 'programs', 'reminders', 'meet'], self::steps($html), 'an event that names no registration step has only the app\'s own');
+        self::assertStringContainsString('<p>Výběr se otevře 15. 3. 2097 v 18:00.</p>', $html);
+        self::assertMatchesRegularExpression('#<li class="step" data-key="step-meet" data-countdown data-start="2098-06-02">\s*<h3>Potkáme se na akci</h3>\s*<p>Už za <span data-countdown-days>\d+</span> <span data-countdown-unit>(den|dny|dní)</span>, 2\.–5\. 6\. 2098</p>\s*</li>#u', $html);
         self::assertStringNotContainsString('home-date', $html);
         self::assertStringNotContainsString('Starší notifikace', $html);
         self::assertStringNotContainsString('data-next-up', $html);
-        // the timeline opens the screen, the window card follows it
-        self::assertGreaterThan(strpos($html, 'Co tě čeká'), strpos($html, 'data-countdown'));
-        self::assertGreaterThan(strpos($html, 'data-countdown'), strpos($html, 'Přihlašování na programy'));
     }
 
     public function testWhileTheWindowIsOpenALoggedOutReaderIsToldWhereToLook(): void
     {
         $html = (string) $this->request($this->fixture('window-open'), 'GET', '/')->getBody();
 
-        self::assertStringContainsString('<h3>Výběr programů</h3><p class="card-date">Do 15. 4. 2097</p>', $html);
-        self::assertStringContainsString('<p>Výběr programů je otevřený. Programy si můžeš prohlédnout v sekci Program.</p>', $html);
+        self::assertStringContainsString('<p>Vybírat můžeš do 15. 4. 2097, jen se nejdřív přihlas. Prohlédnout si je můžeš už teď v sekci Program.</p>', $html);
         self::assertStringNotContainsString('Vybrat programy', $html);
-        self::assertStringNotContainsString('Přihlašování na programy', $html);
     }
 
+    /** Nothing chosen: the step is the current one, with the way to choose. */
     public function testWhileTheWindowIsOpenAPairedReaderGetsTheButton(): void
     {
-        $app = $this->fixture('window-open');
+        $app = $this->beforeSablona([true, true, true, 'ist'], []);
         $this->pair($app);
         $html = (string) $this->request($app, 'GET', '/')->getBody();
 
-        self::assertStringContainsString('<h3>Výběr programů</h3><p class="card-date">Do 15. 4. 2097</p><a class="btn" href="/window-open/programy/prehled">Vybrat programy</a>', $html);
-        self::assertStringNotContainsString('Výběr programů je otevřený.', $html);
+        self::assertMatchesRegularExpression('#data-key="step-programs" aria-current="step">\s*<h3>Vyber si programy</h3>\s*<p>Vybírat můžeš do 1\. 1\. 2099\.</p>\s*<p class="step-actions"><a class="btn" href="/sablona27/programy/prehled">Vybrat programy</a></p>#u', $html);
         // before the start there is no programme of the day to show
         self::assertStringNotContainsString('data-next-up', $html);
     }
 
-    /** The date lines are set smaller than the card's heading (17/14, as a programme row's name and meta); the other paragraphs keep their size. */
-    public function testDateLinesCarryTheDateClass(): void
+    /** Something chosen: the step is done and says how many, and the choice can still be changed. */
+    #[\PHPUnit\Framework\Attributes\TestWith([1, '1 program'])]
+    #[\PHPUnit\Framework\Attributes\TestWith([2, '2 programy'])]
+    #[\PHPUnit\Framework\Attributes\TestWith([5, '5 programů'])]
+    public function testChosenProgrammesAreCounted(int $count, string $words): void
     {
-        $before = (string) $this->request($this->fixture('window-before'), 'GET', '/')->getBody();
-        self::assertStringContainsString('<h3>Přihlašování na programy</h3><p class="card-date">15. 3. 2097 · 18:00</p>', $before);
-
-        $loggedOut = (string) $this->request($this->fixture('window-open'), 'GET', '/')->getBody();
-        self::assertStringContainsString('<h3>Výběr programů</h3><p class="card-date">Do 15. 4. 2097</p><p>Výběr programů je otevřený.', $loggedOut);
-
-        $app = $this->fixture('window-open');
+        $app = $this->beforeSablona([true, true, true, 'ist'], array_slice((new LocalProgramProvider(dirname(__DIR__, 2) . '/events/sablona27/fixtures', $this->stubState))->getPrograms(), 0, $count));
         $this->pair($app);
-        $paired = (string) $this->request($app, 'GET', '/')->getBody();
-        self::assertStringContainsString('<h3>Výběr programů</h3><p class="card-date">Do 15. 4. 2097</p><a class="btn"', $paired);
+        $html = (string) $this->request($app, 'GET', '/')->getBody();
+
+        self::assertStringContainsString('<li class="step is-done" data-key="step-programs">', $html);
+        self::assertStringContainsString("<p>Máš vybráno: $words. Měnit výběr můžeš do 1. 1. 2099.</p>", $html);
+        self::assertStringContainsString('<a class="btn btn-quiet" href="/sablona27/programy/prehled">Upravit výběr</a>', $html);
     }
 
     /** @return list<string> the timeline's steps, in order */
@@ -141,7 +133,7 @@ final class HomepageTest extends AppTestCase
     {
         $html = (string) $this->request($this->beforeSablona(), 'GET', '/')->getBody();
 
-        self::assertSame(['login', 'payment', 'sfh', 'reminders', 'meet'], self::steps($html));
+        self::assertSame(['login', 'payment', 'sfh', 'programs', 'reminders', 'meet'], self::steps($html));
         self::assertStringNotContainsString('is-done', $html);
         self::assertStringContainsString('<p>Po přihlášení tu uvidíš, jestli máš zaplaceno.</p>', $html);
     }
@@ -149,11 +141,11 @@ final class HomepageTest extends AppTestCase
     /** @return iterable<string, array{array{bool|null, bool|null, bool|null, string|null}, list<string>, string|null, string}> */
     public static function registrations(): iterable
     {
-        yield 'paid, the questionnaire missing' => [[true, false, true, 'ist'], ['login', 'payment'], 'sfh', 'Máš zaplaceno'];
-        yield 'a patrol with everything done' => [[true, true, true, 'pl'], ['login', 'payment', 'sfh'], null, 'Patrola má zaplaceno'];
-        yield 'a patrol that has not paid' => [[false, false, true, 'pl'], ['login'], 'payment', 'Zaplať za celou patrolu'];
-        yield 'not paid, the questionnaire done' => [[false, true, true, 'ist'], ['login', 'sfh'], 'payment', 'Zaplať účastnický poplatek'];
-        yield 'a source that does not say' => [[null, null, null, null], ['login'], null, 'Jestli je zaplaceno, teď nevíme. Podívej se do KissJ.'];
+        yield 'paid, the questionnaire missing' => [[true, false, true, 'ist'], ['login', 'payment'], 'sfh', '<p>Máš zaplaceno.</p>'];
+        yield 'a patrol with everything done' => [[true, true, true, 'pl'], ['login', 'payment', 'sfh'], 'programs', '<p>Tvoje patrola zaplatila.</p>'];
+        yield 'a patrol that has not paid' => [[false, false, true, 'pl'], ['login'], 'payment', 'Tvoje patrola ještě nezaplatila.'];
+        yield 'not paid, the questionnaire done' => [[false, true, true, 'ist'], ['login', 'sfh'], 'payment', 'Ještě nemáš zaplaceno.'];
+        yield 'a source that does not say' => [[null, null, null, null], ['login'], 'programs', 'Jestli je zaplaceno, teď nevíme. Podívej se do KissJ.'];
     }
 
     /**
@@ -165,9 +157,12 @@ final class HomepageTest extends AppTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('registrations')]
     public function testTheTimelineChecksOffWhatIsDone(array $state, array $done, ?string $current, string $line): void
     {
-        $app = $this->beforeSablona($state);
+        $app = $this->beforeSablona($state, []);
         $this->pair($app);
         $html = (string) $this->request($app, 'GET', '/')->getBody();
+
+        // the title is the task's name, done or not
+        self::assertStringContainsString('Zaplať účastnický poplatek</h3>', $html);
 
         preg_match_all('/<li class="step is-done" data-key="step-([a-z]+)"/', $html, $m);
         self::assertSame($done, $m[1]);
@@ -181,23 +176,27 @@ final class HomepageTest extends AppTestCase
         $app = $this->beforeSablona([true, false, false, 'guest']);
         $this->pair($app);
 
-        self::assertSame(['login', 'payment', 'reminders', 'meet'], self::steps((string) $this->request($app, 'GET', '/')->getBody()));
+        self::assertSame(['login', 'payment', 'programs', 'reminders', 'meet'], self::steps((string) $this->request($app, 'GET', '/')->getBody()));
     }
 
     /**
      * sablona27 half a year before its start.
      *
      * @param array{bool|null, bool|null, bool|null, string|null}|null $state paid, sfh, sfhRequired and role; null for the fixture's own
+     * @param list<array<string, mixed>>|null $programmes what the reader has chosen; null for the source's own
      */
-    private function beforeSablona(?array $state = null): \Slim\App
+    private function beforeSablona(?array $state = null, ?array $programmes = null): \Slim\App
     {
         $local = new LocalProgramProvider(dirname(__DIR__, 2) . '/events/sablona27/fixtures', $this->stubState);
 
         return $this->createApp('sablona27', [
             ClockInterface::class => new FixedClock(new DateTimeImmutable('2026-12-25T12:00:00+01:00')),
-            ProgramProviderInterface::class => $state === null ? $local : new class ($local, $state) extends DelegatingProvider {
-                /** @param array{bool|null, bool|null, bool|null, string|null} $state */
-                public function __construct(ProgramProviderInterface $inner, private readonly array $state)
+            ProgramProviderInterface::class => $state === null ? $local : new class ($local, $state, $programmes) extends DelegatingProvider {
+                /**
+                 * @param array{bool|null, bool|null, bool|null, string|null} $state
+                 * @param list<array<string, mixed>>|null $programmes
+                 */
+                public function __construct(ProgramProviderInterface $inner, private readonly array $state, private readonly ?array $programmes)
                 {
                     parent::__construct($inner);
                 }
@@ -207,7 +206,7 @@ final class HomepageTest extends AppTestCase
                     $read = parent::getParticipant($sessionToken);
                     [$paid, $sfh, $sfhRequired, $role] = $this->state;
 
-                    return new Participant($read->id, $read->nickname, $read->programmes, $role, null, $paid, $sfh, $sfhRequired);
+                    return new Participant($read->id, $read->nickname, $this->programmes ?? $read->programmes, $role, null, $paid, $sfh, $sfhRequired);
                 }
             },
         ]);
@@ -347,23 +346,29 @@ final class HomepageTest extends AppTestCase
         $config = \App\EventConfig::load(dirname(__DIR__) . '/fixtures/events', $slug);
         $name = $config->shortName ?? $config->name;
 
+        if ($slug !== 'listed-past') {
+            // before the start the two are buttons of one step, on the same hooks
+            self::assertMatchesRegularExpression('#<li class="step step-reminders" data-key="step-reminders">\s*<h3><span class="step-done">Hotovo: </span>Ulož si aplikaci na plochu a zapni notifikace</h3>#u', $html);
+            foreach (['data-install-card', 'data-install="offer"', 'data-install-how', 'data-install="ios"', 'data-install="android"', 'data-install="inApp"', 'data-push-card', 'data-push-toggle', 'data-push-on'] as $hook) {
+                self::assertSame(1, preg_match_all('/' . $hook . '(?![-\w])/', $html), $hook);
+            }
+
+            return;
+        }
         self::assertStringContainsString('<section class="install-card" aria-label="Instalace" data-install-card data-key="install-card" data-morph-keep="hidden" hidden>', $html);
-        // before the start the two cards are inside a step of the timeline, one level down
-        $h = $slug === 'listed-past' ? 'h2' : 'h4';
-        self::assertStringContainsString("<$h>Ulož si " . htmlspecialchars($name) . " na plochu</$h>", $html);
+        self::assertStringContainsString('<h2>Ulož si ' . htmlspecialchars($name) . ' na plochu</h2>', $html);
         self::assertStringContainsString('<button type="button" class="btn btn-quiet install-btn">Uložit jako aplikaci</button>', $html);
         self::assertStringNotContainsString('Aktivuj si notifikace', $html);
         // the notifications have a card of their own, right after the install card
         self::assertStringNotContainsString('Zapni si upozornění', $html);
         self::assertStringContainsString('<section class="push-card" aria-label="Notifikace" data-push-card data-key="push-card" data-morph-keep="hidden" hidden>', $html);
-        self::assertStringContainsString("<$h>Notifikace</$h>", $html);
+        self::assertStringContainsString('<h2>Notifikace</h2>', $html);
         self::assertStringContainsString('<p class="push-intro">Pošleme ti změny programu a důležité zprávy od organizátorů.</p>', $html);
         self::assertStringContainsString('<p class="push-enable"><button type="button" class="btn btn-quiet" data-push-toggle>Zapnout notifikace</button></p>', $html);
         self::assertStringContainsString('<p class="push-status" role="status" data-morph-keep="hidden" hidden></p>', $html);
         self::assertGreaterThan(strpos($html, 'data-install-card'), strpos($html, 'data-push-card'));
         self::assertSame(1, substr_count($html, 'data-push-card'));
-        // Profil's line, and the timeline's: the step is done once it shows
-        self::assertSame($slug === 'listed-past' ? 0 : 1, substr_count($html, 'data-push-on'));
+        self::assertStringNotContainsString('data-push-on', $html); // Profil's line, and the timeline's
         self::assertStringNotContainsString('Povolit notifikace', $html);
         // the app bar keeps the event's mark on Domů as on every screen
         self::assertStringContainsString('<img class="appbar-logo" src="events/obrok19/Obrok19_minilogo.png" alt="">', $html);

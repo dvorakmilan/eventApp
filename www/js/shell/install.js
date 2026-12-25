@@ -79,6 +79,10 @@ function drawInstall() {
 	document.querySelectorAll('[data-install-card]').forEach(card => {
 		card.hidden = choice === 'none';
 	});
+	// the timeline's button that opens the steps by hand: every case but the browser's own offer
+	document.querySelectorAll('[data-install-how]').forEach(el => {
+		el.hidden = choice === 'none' || choice === 'offer';
+	});
 	document.querySelectorAll('[data-install]').forEach(el => {
 		el.hidden = el.dataset.install !== choice;
 	});

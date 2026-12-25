@@ -6,7 +6,6 @@ namespace App\Module\Home;
 
 use App\EventConfig;
 use App\Module\Home\View\Countdown;
-use App\Module\Home\View\HomeDay;
 use App\Module\Home\View\HomeStep;
 use App\Module\Home\View\HomeView;
 use App\Module\Home\View\NextUpView;
@@ -41,9 +40,6 @@ final class HomeModel
 
     /** kissj's roles whose fee is the whole patrol's. */
     private const array PATROL_ROLES = ['pl', 'pp'];
-
-    /** The strip of days fits a phone's width up to this many. */
-    private const int DAYS_MAX = 7;
 
     /** Within this many milliseconds of its start a card counts the minutes (nextup.js's HOUR). */
     private const int HOUR_MS = 3_600_000;
@@ -80,19 +76,21 @@ final class HomeModel
             paired: $paired,
             news: NotificationList::today($news, $now),
             nextUp: self::nextUp($mine, $sections, $now),
-            days: self::days($event, $now),
-            steps: $phase === 'before' ? self::steps($event, $paired, $reader) : [],
+            steps: $phase === 'before' ? self::steps($event, $paired, $reader, self::window($window, $now)) : [],
+            chosen: count($reader->programmes ?? []),
             patrol: in_array($reader?->role, self::PATROL_ROLES, true),
         );
     }
 
     /**
      * The registration's part of the timeline: logging in, then what the event's config names
-     * (`registrationSteps`). Safe from Harm is left out for a role that does not need it.
+     * (`registrationSteps`), then choosing programmes while the window is ahead or open. Safe
+     * from Harm is left out for a role that does not need it; choosing is done with the first
+     * programme chosen, and missing only once the reader can choose.
      *
      * @return list<HomeStep>
      */
-    public static function steps(EventConfig $event, bool $paired, ?Participant $reader): array
+    public static function steps(EventConfig $event, bool $paired, ?Participant $reader, ?WindowCard $window = null): array
     {
         $done = ['login' => $paired];
         foreach ($event->registrationSteps as $step) {
@@ -102,6 +100,9 @@ final class HomeModel
                 $done['sfh'] = $reader?->sfh;
             }
         }
+        if ($window !== null) {
+            $done['programs'] = $window->state === 'open' && $reader !== null ? $reader->programmes !== [] : null;
+        }
         $current = array_search(false, $done, true);
         $steps = [];
         foreach ($done as $key => $state) {
@@ -109,40 +110,6 @@ final class HomeModel
         }
 
         return $steps;
-    }
-
-    /**
-     * The event's days for Domů's strip, first to last, until the last one is over; none for an
-     * event without dates, of a single day or of more than DAYS_MAX.
-     *
-     * @return list<HomeDay>
-     */
-    public static function days(EventConfig $event, \DateTimeImmutable $now): array
-    {
-        if ($event->dates === null || self::phase($event, $now) === 'after') {
-            return [];
-        }
-        $utc = new \DateTimeZone('UTC');
-        $today = self::prague($now)->format('Y-m-d');
-        $last = new \DateTimeImmutable($event->dates->end, $utc);
-        $days = [];
-        for ($day = new \DateTimeImmutable($event->dates->start, $utc); $day <= $last; $day = $day->modify('+1 day')) {
-            $date = $day->format('Y-m-d');
-            $weekday = (int) $day->format('N');
-            $days[] = new HomeDay(
-                date: $date,
-                weekday: Times::SHORT_DAY_NAMES[$weekday],
-                label: $day->format('j. n.'),
-                name: self::WEEKDAYS[$weekday],
-                past: $date < $today,
-                today: $date === $today,
-            );
-            if (count($days) > self::DAYS_MAX) {
-                return [];
-            }
-        }
-
-        return count($days) > 1 ? $days : [];
     }
 
     /**
@@ -242,8 +209,8 @@ final class HomeModel
         }
 
         return match ($window->state($now)) {
-            'before' => new WindowCard('before', self::prague($start)->format('j. n. Y · H:i')),
-            'open' => new WindowCard('open', 'Do ' . self::prague($end)->format('j. n. Y')),
+            'before' => new WindowCard('before', self::prague($start)->format('j. n. Y \v H:i')),
+            'open' => new WindowCard('open', self::prague($end)->format('j. n. Y')),
             default => null,
         };
     }

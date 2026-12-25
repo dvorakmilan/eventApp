@@ -96,7 +96,7 @@ Each `site.webmanifest` carries `id`, `lang`, `orientation`, a maskable 512 icon
 
 ## The install card
 
-**The install card** (`templates/_install.twig`, on Domů and Profil, `{% include '_install.twig' %}`, with `heading: 'h4'` in Domů's timeline) is rendered `hidden` under the heading `Ulož si <event> na plochu`, with four paragraphs, each rendered `hidden` too and keyed `data-install="offer|inApp|ios|android"`. The card and the paragraphs carry `data-morph-keep="hidden"`, so a morph never writes the server's `hidden` back over a card the script has shown; the card has `data-key="install-card"`. `shell/install.js` computes one case, `installCase({standalone, offer, ios, android, inApp, mobile})`, a pure function (`tests/js/install.test.js`), first match wins:
+**The install card** (`templates/_install.twig`, on Domů and Profil, `{% include '_install.twig' %}` with no parameter; before the start Domů has the same hooks in a step of its timeline, `_reminders.twig`, where `[data-install-how]` holds the paragraphs; [home.md](home.md)) is rendered `hidden` under the heading `Ulož si <event> na plochu`, with four paragraphs, each rendered `hidden` too and keyed `data-install="offer|inApp|ios|android"`. The card and the paragraphs carry `data-morph-keep="hidden"`, so a morph never writes the server's `hidden` back over a card the script has shown; the card has `data-key="install-card"`. `shell/install.js` computes one case, `installCase({standalone, offer, ios, android, inApp, mobile})`, a pure function (`tests/js/install.test.js`), first match wins:
 
 | Case | When | What shows |
 |---|---|---|

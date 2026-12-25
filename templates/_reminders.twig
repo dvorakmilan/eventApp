@@ -1,0 +1,25 @@
+{# The timeline's two offers on Domů before the start, side by side as buttons: save the app, turn
+   the notifications on. The same hooks as _install.twig and _notifications.twig, which Profil has,
+   so www/js/shell/install.js and www/js/push/index.js draw both: a kept offer is the browser's own
+   prompt, every other case opens the steps by hand under its button. Without JavaScript neither
+   shows and the step is its text. #}
+<div class="step-actions">
+	<div class="install-offer" data-install-card data-key="install-card" data-morph-keep="hidden" hidden>
+		<button type="button" class="btn btn-quiet install-btn" data-install="offer" data-morph-keep="hidden" hidden>Uložit na plochu</button>
+		<details data-install-how data-morph-keep="hidden open" hidden>
+			<summary class="btn btn-quiet">Uložit na plochu</summary>
+			<p data-install="inApp" data-morph-keep="hidden" hidden>Tady aplikaci uložit nejde. Otevři stránku v prohlížeči: v menu ⋮ nebo ⋯ zvol Otevřít v prohlížeči.</p>
+			<p data-install="ios" data-morph-keep="hidden" hidden>Klepni na Sdílet a pak na Přidat na plochu. Pokud tu volbu nevidíš, otevři stránku v Safari.</p>
+			<p data-install="android" data-morph-keep="hidden" hidden>V menu prohlížeče ⋮ zvol Přidat na plochu nebo Instalovat aplikaci. Pokud tu volbu nevidíš, otevři stránku v Chromu.</p>
+		</details>
+	</div>
+	{% if 'push' in event.features %}
+		<div class="push-offer" data-push-card data-key="push-card" data-morph-keep="hidden" hidden>
+			<p class="push-enable"><button type="button" class="btn btn-quiet" data-push-toggle>Zapnout notifikace</button></p>
+			<p class="push-status" role="status" data-morph-keep="hidden" hidden></p>
+		</div>
+	{% endif %}
+</div>
+{% if 'push' in event.features %}
+	<p data-push-on data-key="push-on" data-morph-keep="hidden" hidden>Notifikace máš zapnuté.</p>
+{% endif %}

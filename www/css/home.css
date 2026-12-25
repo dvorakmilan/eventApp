@@ -3,47 +3,34 @@
 
 /* --- the home screen's cards ------------------------------------------------ */
 
-/* Domů's cards are blocks of text with an action under them, not one-line links: the
+/* The login card is a block of text with an action under it, not a one-line link: the
    link-card's row turns into a column. */
-.pair-card,
-article.link-card {
+.pair-card {
 	flex-direction: column;
 	align-items: stretch;
 	gap: 4px;
 	text-align: left;
 }
 
-.pair-card h2,
-article.link-card h3 {
-	margin: 0;
-	font-size: var(--fs-lg);
-	color: inherit;
-}
-
 /* the card is a centred column, its heading starts at the left like every other */
 .pair-card h2 {
 	align-self: stretch;
+	margin: 0;
+	color: inherit;
 	text-transform: none;
 	font-size: var(--fs-lg);
 }
 
-.pair-card p,
-article.link-card p {
+.pair-card p {
 	margin: 0;
 }
 
-/* the date line under a card's heading: 17/14, as a programme row's name and meta */
-.link-card .card-date {
-	font-size: var(--fs-sm);
-}
-
 /* the card's button fills the card, not the column's gutter */
-.pair-card .btn,
-article.link-card .btn {
+.pair-card .btn {
 	margin-top: 8px;
 }
 
-/* the day, on an event without the strip of its days */
+/* the day, from the start on */
 .home-date {
 	margin: 16px var(--gutter) 2px;
 	text-align: left;
@@ -51,8 +38,8 @@ article.link-card .btn {
 
 /* --- the band that opens the screen ------------------------------------------ */
 
-/* On the ground, so it reads as part of the screen and not as one more card: before the start
-   `Co tě čeká` over the timeline, from it today's day over the event's days, one column each. */
+/* On the ground, so it reads as part of the screen and not as one more card: `Co tě čeká`
+   over the timeline. */
 .hero {
 	padding: 24px var(--gutter) 4px;
 	background-color: var(--ground);
@@ -67,60 +54,6 @@ article.link-card .btn {
 	font-weight: var(--theme-font-display-weight, 400);
 	font-size: var(--fs-xl);
 	line-height: 1.1;
-}
-
-.hero-days {
-	display: flex;
-	gap: 4px;
-	margin: 14px 0 0;
-	padding: 0;
-	list-style: none;
-}
-
-.hero-days li {
-	flex: 1 1 0;
-	min-width: 0;
-}
-
-.hero-day,
-.hero-day:visited {
-	display: block;
-	min-height: 60px;
-	padding: 9px 4px 8px 10px;
-	border-radius: var(--radius-card);
-	background-color: var(--surface);
-	color: var(--on-surface);
-	line-height: 1.2;
-	text-decoration: none;
-}
-
-.hero-weekday {
-	display: block;
-	font-size: var(--fs-sm);
-}
-
-.hero-date {
-	font-weight: 700;
-	white-space: nowrap;
-}
-
-/* six and seven days leave a column the width of the date itself */
-.hero-days:has(li:nth-child(6)) .hero-day {
-	padding-inline: 4px;
-	font-size: var(--fs-sm);
-	text-align: center;
-}
-
-/* a day that is over loses its fill; today wears the state, as the current day chip does */
-.hero-day.is-past {
-	background-color: transparent;
-	color: var(--on-ground);
-}
-
-.hero-day[aria-current="date"],
-.hero-day[aria-current="date"]:visited {
-	background-color: var(--state);
-	color: var(--on-state);
 }
 
 /* The timeline before the start: a mark per step and a line from one to the next. A done step's
@@ -181,7 +114,7 @@ article.link-card .btn {
 }
 
 /* the same, in a rule of its own: a browser without :has() would drop a shared one whole */
-.step-reminders:has(> [data-push-on]:not([hidden])):has(> [data-install-card][hidden])::before {
+.step-reminders:has(> [data-push-on]:not([hidden])):has([data-install-card][hidden])::before {
 	content: "\f00c";
 	background-color: var(--state);
 	color: var(--on-state);
@@ -195,7 +128,7 @@ article.link-card .btn {
 	display: none;
 }
 
-.step-reminders:has(> [data-push-on]:not([hidden])):has(> [data-install-card][hidden]) .step-done {
+.step-reminders:has(> [data-push-on]:not([hidden])):has([data-install-card][hidden]) .step-done {
 	position: absolute;
 	display: inline;
 	width: 1px;
@@ -223,36 +156,38 @@ article.link-card .btn {
 	margin-top: 10px;
 }
 
+/* the step already keeps its own side; two of them share a phone's row */
 .step-actions .btn {
+	max-width: 100%;
+	margin: 0;
+	padding-inline: 14px;
+}
+
+/* the two offers stand side by side; the steps by hand open across the row */
+.install-offer[hidden],
+.push-offer[hidden],
+.install-offer > [hidden] {
+	display: none;
+}
+
+.install-offer:has(> [open]) {
+	flex-basis: 100%;
+}
+
+.install-offer summary {
+	list-style: none;
+}
+
+.install-offer summary::-webkit-details-marker {
+	display: none;
+}
+
+.step .push-enable {
 	margin: 0;
 }
 
-/* in the timeline the two cards are the step's own text, without a box */
-.step > .install-card,
-.step > .push-card {
-	margin: 12px 0 0;
-	padding: 0;
-	border: none;
-	background: none;
-	color: inherit;
-	-webkit-mask: none;
-	mask: none;
-}
-
-.step > .push-on {
-	margin: 8px 0 0;
-}
-
-/* beside the marks a day has less room */
-.step .hero-days {
-	margin-top: 10px;
-}
-
-.step .hero-day {
-	min-height: 52px;
-	padding: 7px 4px;
-	font-size: var(--fs-sm);
-	text-align: center;
+.step-actions:not(:has(> :not([hidden]))) {
+	display: none;
 }
 
 /* the install card and the notifications card, one after the other (Domů and Profil) */
@@ -272,8 +207,8 @@ article.link-card .btn {
 	display: none;
 }
 
-.install-card :is(h2, h4),
-.push-card :is(h2, h4) {
+.install-card h2,
+.push-card h2 {
 	margin: 0 0 4px;
 	font-size: var(--fs-lg);
 	text-transform: none;
@@ -463,7 +398,6 @@ img.mainLogo {
 }
 
 /* dates and other secondary facts step back where the event gives them an ink of their own */
-.card-date,
 .next-section {
 	color: var(--role-muted, inherit);
 }

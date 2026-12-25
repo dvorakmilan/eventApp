@@ -58,16 +58,3 @@ export function drawHomeDate(nowMs) {
 		}
 	});
 }
-
-/** Which day of the event's strip is today, and which are over, on the Prague calendar. */
-export function drawHomeDays(nowMs) {
-	const today = pragueDay(nowMs);
-	document.querySelectorAll('[data-home-day]').forEach(day => {
-		day.classList.toggle('is-past', day.dataset.homeDay < today);
-		if (day.dataset.homeDay === today) {
-			day.setAttribute('aria-current', 'date');
-		} else {
-			day.removeAttribute('aria-current');
-		}
-	});
-}
