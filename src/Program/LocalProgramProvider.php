@@ -19,6 +19,9 @@ use Psr\Clock\ClockInterface;
  *   participants.json an id to a nickname (no file: no nicknames). Every event's fixture
  *   participant is id 1, and an event without registered.json has participant 1 with
  *   nothing registered.
+ * - checklist.json maps a participant id to what Domů's checklist asks about
+ *   (`{"1": {"paid": true, "safeFromHarm": false}}`); a missing file, id or key, or a value
+ *   that is no bool, is "not known", as from kissj, which sends neither.
  * - roles.json maps a role code to its participant ids (`{"ist": [1, 2], "tl": [3]}`, no
  *   file: no roles), as kissj's roles endpoint lists them (contract 4.1); a participant's
  *   role is the first role listing them. A row that is not a code with a list of integers
@@ -110,6 +113,9 @@ final class LocalProgramProvider implements ProgramProviderInterface
         $nickname = $this->readJson('participants.json')[(string) $id] ?? null;
         $ids = $this->registrations($this->readState())[$id] ?? [];
 
+        $checklist = $this->readJson('checklist.json')[(string) $id] ?? null;
+        $checked = static fn(string $key): ?bool => is_array($checklist) && is_bool($checklist[$key] ?? null) ? $checklist[$key] : null;
+
         $role = null;
         foreach ($this->getRoles() as $group) {
             if (in_array($id, $group->participantIds, true)) {
@@ -134,6 +140,8 @@ final class LocalProgramProvider implements ProgramProviderInterface
             )),
             $role,
             $subcamp,
+            $checked('paid'),
+            $checked('safeFromHarm'),
         );
     }
 

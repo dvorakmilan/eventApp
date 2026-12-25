@@ -3,7 +3,8 @@
 	   once it knows this browser is not subscribed (spec, Milestone 3). On Profil a subscribed
 	   browser gets the quiet line under it instead (pushOn). #}
 	<section class="push-card" aria-label="Notifikace" data-push-card data-key="push-card" data-morph-keep="hidden" hidden>
-		<h2>Notifikace</h2>
+		{% set level = level ?? 2 %}
+		<h{{ level }}>Notifikace</h{{ level }}>
 		<p class="push-intro">Pošleme ti změny programu a důležité zprávy od organizátorů.</p>
 		<p class="push-enable"><button type="button" class="btn is-quiet" data-push-toggle>Zapnout notifikace</button></p>
 		<p class="push-status" role="status" data-morph-keep="hidden" hidden></p>

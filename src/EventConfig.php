@@ -35,11 +35,15 @@ final readonly class EventConfig
      */
     public const array CSP_DIRECTIVES = ['script-src', 'style-src', 'img-src', 'font-src', 'connect-src', 'frame-src', 'media-src'];
 
+    /** The optional steps of Domů's checklist (Module\Home\Checklist). */
+    public const array CHECKLIST = ['payment', 'safeFromHarm'];
+
     /**
      * @param list<string> $features
      * @param array<string, string> $colors
      * @param array<string, string> $theme
      * @param array<string, list<string>> $csp
+     * @param list<string> $checklist
      */
     private function __construct(
         public string $slug,
@@ -85,6 +89,11 @@ final readonly class EventConfig
          * `Moje registrace v KissJ ↗` for a paired reader. Optional: no key, no button.
          */
         public ?string $kissjUrl = null,
+        /**
+         * The steps of Domů's checklist that not every event has (CHECKLIST), in any order;
+         * `[]` leaves both out.
+         */
+        public array $checklist = [],
     ) {}
 
     public static function load(string $eventsDir, string $slug): self
@@ -201,6 +210,15 @@ final readonly class EventConfig
             throw new \RuntimeException(sprintf('Event config "%s" has an invalid kissjUrl (expected an absolute https:// URL)', $slug));
         }
 
+        $checklist = [];
+        foreach (is_array($data['checklist'] ?? []) ? $data['checklist'] ?? [] : [null] as $step) {
+            if (is_string($step) && in_array($step, self::CHECKLIST, true)) {
+                $checklist[] = $step;
+                continue;
+            }
+            throw new \RuntimeException(sprintf('Event config "%s" has an invalid checklist (expected a list of: %s)', $slug, implode(', ', self::CHECKLIST)));
+        }
+
         return new self(
             slug: $slug,
             dir: dirname($file),
@@ -221,6 +239,7 @@ final readonly class EventConfig
             map: $map,
             handbook: is_array($handbook) ? EventHandbook::fromArray($handbook) : null,
             kissjUrl: $kissjUrl,
+            checklist: $checklist,
         );
     }
 

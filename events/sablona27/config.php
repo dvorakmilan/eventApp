@@ -9,6 +9,9 @@ return [
     'dates' => ['start' => '2027-06-11', 'end' => '2027-06-13'],
     'features' => ['map', 'programs', 'handbook', 'info', 'push', 'inbox'],
 
+    // the steps of Domů's checklist that not every event has; their state is in fixtures/checklist.json
+    'checklist' => ['payment', 'safeFromHarm'],
+
     // One rounded scale: fields and notices, pills and buttons, cards, the sheet. Colour lives
     // below, after the Skautské závody web (zavody.skaut.cz).
     'theme' => ['radius' => '10px', 'radius-pill' => '999px', 'radius-card' => '12px', 'radius-sheet' => '20px'],

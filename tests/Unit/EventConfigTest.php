@@ -386,6 +386,16 @@ final class EventConfigTest extends TestCase
         self::assertNull($this->loadWithConfigLines("    'kissjUrl' => null,")->kissjUrl);
     }
 
+    public function testTheChecklistKeepsOnlyKnownSteps(): void
+    {
+        self::assertSame(['payment', 'safeFromHarm'], EventConfig::load($this->eventsDir, 'sablona27')->checklist);
+        self::assertSame([], EventConfig::load($this->eventsDir, 'obrok27')->checklist);
+
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionMessage('Event config "tmp26" has an invalid checklist (expected a list of: payment, safeFromHarm)');
+        $this->loadWithConfigLines("    'checklist' => ['paid'],");
+    }
+
     /** @return array<string, array{string}> */
     public static function invalidKissjUrls(): array
     {

@@ -5,49 +5,28 @@
 
 /* Domů's cards are blocks of text with an action under them, not one-line links: the
    link-card's row turns into a column. */
-.link-card.pair-card,
-article.link-card,
-.link-card.countdown,
-.link-card.countdown:visited {
+.link-card.pair-card {
 	flex-direction: column;
 	align-items: stretch;
 	gap: 4px;
 	text-align: left;
 }
 
-.pair-card h2,
-article.link-card h3,
-.countdown h3 {
-	margin: 0;
-	font-size: var(--fs-lg);
-	color: inherit;
-}
-
 .pair-card h2 {
+	margin: 0;
+	color: inherit;
 	align-self: stretch;
 	text-transform: none;
 	font-size: var(--fs-lg);
 }
 
-.pair-card p,
-article.link-card p,
-.countdown p {
+.pair-card p {
 	margin: 0;
 }
 
-/* the date line under a card's heading: 17/14, as a programme row's name and meta */
-.link-card .card-date {
-	font-size: var(--fs-sm);
-}
-
 /* the card's button fills the card, not the column's gutter */
-.pair-card .btn,
-article.link-card .btn {
+.pair-card .btn {
 	margin-top: 8px;
-}
-
-.link-card.countdown[hidden] {
-	display: none;
 }
 
 /* a card that is a link says so: a chevron in its own ink, on the right */
@@ -61,16 +40,6 @@ a.link-card::after {
 	transform: rotate(45deg);
 }
 
-a.link-card.countdown {
-	position: relative;
-}
-
-a.link-card.countdown::after {
-	position: absolute;
-	top: calc(50% - 5px);
-	right: var(--box-pad);
-}
-
 /* the two headings that open a half of the screen */
 .home-kicker,
 .home-date {
@@ -80,6 +49,135 @@ a.link-card.countdown::after {
 
 .home-kicker {
 	font-size: var(--fs-xl);
+}
+
+/* --- the checklist before the event ----------------------------------------- */
+
+/* One line runs through the markers from step to step. A done step is quiet: a filled
+   marker with a tick, its heading and one line. The current one stands on a card. */
+.checklist {
+	list-style: none;
+	counter-reset: step;
+	margin: 0;
+	padding: 0;
+}
+
+.step {
+	--marker: 28px;
+	position: relative;
+	counter-increment: step;
+	padding: 0 var(--box-pad) 24px calc(var(--marker) + 24px);
+}
+
+.step[hidden] {
+	display: none;
+}
+
+/* the marker: the step's number */
+.step::before {
+	content: counter(step);
+	position: absolute;
+	z-index: 1;
+	left: 12px;
+	top: 0;
+	box-sizing: border-box;
+	width: var(--marker);
+	height: var(--marker);
+	border: 2px solid var(--edge);
+	border-radius: 50%;
+	background-color: var(--ground);
+	color: var(--on-ground);
+	font-size: var(--fs-sm);
+	font-weight: 700;
+	line-height: calc(var(--marker) - 4px);
+	text-align: center;
+}
+
+/* the line to the next marker */
+.step:not(:last-child)::after {
+	content: "";
+	position: absolute;
+	left: calc(12px + var(--marker) / 2 - 1px);
+	top: 0;
+	bottom: 0;
+	width: 2px;
+	background-color: var(--tonal);
+}
+
+.step h3 {
+	margin: 0;
+	padding-top: 2px;
+	font-size: var(--fs-lg);
+	font-weight: 700;
+	color: inherit;
+}
+
+.step p {
+	margin: 2px 0 0;
+}
+
+.step .step-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 10px;
+}
+
+.step .btn {
+	margin: 0;
+}
+
+.step.is-current {
+	margin-bottom: 24px;
+	padding-block: 14px 16px;
+	border-radius: var(--radius-card);
+	background-color: var(--surface);
+	color: var(--on-surface);
+}
+
+.step.is-current::before {
+	top: 14px;
+	border-color: currentColor;
+}
+
+/* the line runs on through the gap under the card */
+.step.is-current:not(:last-child)::after {
+	top: 14px;
+	bottom: -24px;
+}
+
+.step.is-done::before {
+	border-color: var(--state);
+	background-color: var(--state);
+	color: var(--on-state);
+	content: "✓";
+}
+
+/* the phone's step has no server to tick it off: it is done once the notifications are on
+   and the install card has nothing to offer; its own line says so in words */
+.step:has([data-push-on]:not([hidden])):not(:has([data-install-card]:not([hidden])))::before {
+	border-color: var(--state);
+	background-color: var(--state);
+	color: var(--on-state);
+	content: "✓";
+}
+
+/* the two cards stand in the step as its parts */
+.step .install-card,
+.step .push-card {
+	margin: 12px 0 0;
+	padding: 0;
+	border: none;
+	background: none;
+	color: inherit;
+}
+
+.step h4 {
+	font-size: var(--fs-md);
+}
+
+.step .push-on {
+	margin: 8px 0 0;
 }
 
 /* the install card and the notifications card, one after the other (Domů and Profil) */
@@ -99,8 +197,8 @@ a.link-card.countdown::after {
 	display: none;
 }
 
-.install-card h2,
-.push-card h2 {
+.install-card :is(h2, h4),
+.push-card :is(h2, h4) {
 	margin: 0 0 4px;
 	font-size: var(--fs-lg);
 	text-transform: none;
@@ -164,7 +262,7 @@ a.link-card.countdown::after {
 	overflow-wrap: anywhere;
 }
 
-/* the one that matters most on its screen: the countdown, the reader's next programme */
+/* the one that matters most on its screen: the reader's next programme */
 .link-card.is-highlight,
 .link-card.is-highlight:visited {
 	background-color: var(--tonal);
@@ -246,6 +344,7 @@ img.logo {
 }
 
 /* the cards and headings are blocks of the column, each in the 8px gutter */
+.screen[data-tab="homepage"] > .checklist,
 .screen[data-tab="homepage"] > :is(section, article, h2, div.news, a.link-card, div.link-card) {
 	align-self: stretch;
 	margin-inline: var(--gutter);
