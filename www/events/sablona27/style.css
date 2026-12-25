@@ -1,7 +1,16 @@
 /* Šablona akce: shapes and type of this event only. Colour comes only from roles (events/sablona27/config.php). */
 
+/* the bar has no look of its own: `bar` is the page's ground, and on Domů it carries on the
+   mozaika of the band under it, tile on tile. It stays painted rather than transparent,
+   since the page scrolls under it and would run through the title. */
 .appbar {
 	background-color: var(--role-bar, var(--state));
+}
+
+.screen-homepage .appbar {
+	/* the band is 128px high with its 400px tile centred: the tile starts 136px above it */
+	background-image: url("mozaika.svg");
+	background-position: center bottom -264px;
 }
 
 .appbar-brand, .appbar-brand:visited {
@@ -52,9 +61,9 @@ div.news {
 }
 
 /* the mark stands on kissj's page background, the skaut mozaika (kissj's
-   public/background_mozaika_*.svg without the ground rectangle, so the page's own ground shows
-   through): the image's box is a band across the screen, right under the app bar, whose foot
-   fades into the page. One tile per drawing of the mark, so the mode picks it. */
+   public/background_mozaika_*.svg as one tile for both modes: the fragments' own colours at
+   10 %, without the ground, so whatever is behind shows through). The image's box is a band
+   across the screen, right under the app bar, whose foot fades into the page. */
 .screen[data-tab="homepage"] > img.mainLogo {
 	box-sizing: border-box;
 	width: 100%;
@@ -64,17 +73,9 @@ div.news {
 	margin-block: calc(-1 * var(--gutter)) 0;
 	padding: 32px calc(50% - 72px);
 	object-fit: contain;
-	background-position: center;
+	background: url("mozaika.svg") center;
 	-webkit-mask-image: linear-gradient(currentColor 75%, transparent);
 	mask-image: linear-gradient(currentColor 75%, transparent);
-}
-
-img.mainLogo.mode-light-only {
-	background-image: url("mozaika-light.svg");
-}
-
-img.mainLogo.mode-dark-only {
-	background-image: url("mozaika-dark.svg");
 }
 
 /* the bar's fill runs on past the bottom edge: a scaled or notched screen leaves a sliver
