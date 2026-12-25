@@ -50,3 +50,14 @@
 .notify-reach td {
 	font-variant-numeric: tabular-nums;
 }
+
+/* the page's loose lines, labels and disclosures start where the fields and buttons do */
+:is(.stacked-form, .notify-log-entry, .inbox-message) > :is(p, label, table, details, summary),
+.inbox-delete > summary,
+#inbox > :is(p, h2, h3, details) {
+	margin-inline: var(--gutter);
+}
+
+.screen[data-tab=""] > p:not([class]) {
+	margin-inline: var(--gutter);
+}

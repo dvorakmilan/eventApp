@@ -180,8 +180,9 @@ main > .screen[hidden] {
 
 /* --- error pages --------------------------------------------------------- */
 
-.error-page {
-	padding: 24px 16px;
+.error-page,
+.offline {
+	padding: 24px var(--gutter);
 }
 
 /* APP_DEBUG only: the exception's trace, on the event's own page */
@@ -551,12 +552,12 @@ article.link-card .btn,
 	margin-right: 0;
 }
 
-/* and where the text is centred, so is the button */
+/* and inside a padded message the button starts where its text does */
 .error-page .btn,
+.offline .btn,
 .empty .btn {
-	margin-left: auto;
-	margin-right: auto;
-	align-self: center;
+	margin-left: 0;
+	margin-right: 0;
 }
 
 /* a button whose request is on the way: shell/write.js sets disabled and aria-busy together */
@@ -641,7 +642,7 @@ textarea,
 }
 
 .empty {
-	padding: 32px 24px;
+	padding: 32px var(--gutter);
 }
 
 /* The second and last surface tier: a content block sitting on the page ground.

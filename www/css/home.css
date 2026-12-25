@@ -5,7 +5,7 @@
 
 /* Domů's cards are blocks of text with an action under them, not one-line links: the
    link-card's row turns into a column. */
-.pair-card,
+.link-card.pair-card,
 article.link-card,
 .link-card.countdown,
 .link-card.countdown:visited {
@@ -23,7 +23,6 @@ article.link-card h3,
 	color: inherit;
 }
 
-/* the card is a centred column, its heading starts at the left like every other */
 .pair-card h2 {
 	align-self: stretch;
 	text-transform: none;
@@ -260,6 +259,11 @@ img.logo {
 img.mainLogo {
 	max-height: calc(var(--app-height) * 0.38);
 	width: auto;
+}
+
+/* the foot of Domů is a signature: the only centred text in the app */
+.colophon {
+	text-align: center;
 }
 
 .colophon img.logo {
