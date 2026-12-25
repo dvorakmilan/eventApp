@@ -143,7 +143,22 @@ final class KissjProgramProvider implements ProgramProviderInterface
             $this->programmes($data, $where),
             $role === '' ? null : $role,
             $subcamp === '' ? null : $subcamp,
+            ...self::progress($participant),
         );
+    }
+
+    /**
+     * `paid`, `sfh` and `sfhRequired`, which no released contract has yet: read leniently, so
+     * a kissj that does not send them, or sends something else, says nothing about them.
+     *
+     * @param array<mixed> $participant
+     * @return array{paid: bool|null, sfh: bool|null, sfhRequired: bool|null}
+     */
+    public static function progress(array $participant): array
+    {
+        $flag = static fn(string $key): ?bool => is_bool($participant[$key] ?? null) ? $participant[$key] : null;
+
+        return ['paid' => $flag('paid'), 'sfh' => $flag('sfh'), 'sfhRequired' => $flag('sfhRequired')];
     }
 
     public function getParticipantIdsForProgramme(int $programmeId): array

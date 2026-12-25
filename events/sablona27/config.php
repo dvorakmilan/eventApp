@@ -8,6 +8,8 @@ return [
     'listed' => true,
     'dates' => ['start' => '2027-06-11', 'end' => '2027-06-13'],
     'features' => ['map', 'programs', 'handbook', 'info', 'push', 'inbox'],
+    // the timeline on Domů; the sample participant's state is in fixtures/progress.json
+    'registrationSteps' => ['payment', 'sfh'],
 
     // Square corners; colour lives below, after the Skautské závody web (zavody.skaut.cz).
     // TheMix is the text face that goes with the SKAUT Bold of the title and the headings.

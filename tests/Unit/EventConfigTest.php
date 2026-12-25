@@ -414,6 +414,16 @@ final class EventConfigTest extends TestCase
         }
     }
 
+    public function testRegistrationStepsAreReadInTheTimelinesOrder(): void
+    {
+        self::assertSame([], EventConfig::load(dirname(__DIR__) . '/fixtures/events', 'minimal')->registrationSteps);
+        self::assertSame(['payment', 'sfh'], $this->loadWithConfigLines("    'registrationSteps' => ['sfh', 'payment'],")->registrationSteps);
+
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionMessage('Event config "tmp26" has invalid registrationSteps (expected a list of payment, sfh)');
+        $this->loadWithConfigLines("    'registrationSteps' => ['paid'],");
+    }
+
     public function testPlanBoundsAreRead(): void
     {
         $event = EventConfig::load($this->eventsDir, 'obrok27');

@@ -23,8 +23,9 @@ use Psr\Http\Message\ServerRequestInterface;
 use Slim\Views\Twig;
 
 /**
- * GET / (Domů), built by HomeModel from the event's dates. Before the start nothing
- * personal is read; from it the participant (their programmes, their role and their
+ * GET / (Domů), built by HomeModel from the event's dates. Before the start the
+ * participant is read only for an event whose timeline shows their registration's state
+ * (`registrationSteps`), and only that state is shown; from it the participant (their programmes, their role and their
  * subcamp, which pick the role and subcamp messages they see), the sections and the messages are read best effort — a `SessionExpiredException` logs the reader out and this very
  * page carries the toast that says why, an outage just leaves its part out. The message
  * log is a lazy service: it is read, and the database opened, only from the event's start.
@@ -58,29 +59,31 @@ final class ShowAction
         // renders. A session kissj no longer knows logs the reader out (Profil says
         // why); an outage logs nobody out and only leaves its part of the screen out.
         // Before the start the screen shows no programme of the day and no notification,
-        // so nothing personal is read. The participant is read once, for their programmes
-        // (with `programs`) and for their role and subcamp, which the notifications need
-        // (with `info`).
+        // so the participant is read only for the timeline's registration steps. From it they
+        // are read once, for their programmes (with `programs`) and for their role and
+        // subcamp, which the notifications need (with `info`).
         $mine = [];
         $role = null;
         $subcamp = null;
         $toast = null;
-        if ($phase !== 'before' && ($provider !== null || $showsNews)) {
-            $read = $this->participant->read();
-            $mine = $provider !== null ? ($read->participant->programmes ?? []) : [];
-            if ($provider !== null && $read->participant !== null) {
+        $asked = $phase === 'before' ? $event->registrationSteps !== [] : ($provider !== null || $showsNews);
+        $read = $asked ? $this->participant->read() : null;
+        $reader = $read?->participant;
+        if ($reader !== null && $phase !== 'before') {
+            $mine = $provider !== null ? $reader->programmes : [];
+            if ($provider !== null) {
                 try {
-                    $mine = Audience::mine($provider->getPrograms(), $read->participant);
+                    $mine = Audience::mine($provider->getPrograms(), $reader);
                 } catch (ProgramUnavailableException|ProgramDataException) {
                     // the auto-enrolled programmes are left out, the registered ones stay
                 }
             }
-            $role = $read->participant?->role;
-            $subcamp = $read->participant?->subcamp;
-            if ($read->gone) {
-                // this very page renders logged out, so it says why itself
-                $toast = $this->toasts->gone();
-            }
+            $role = $reader->role;
+            $subcamp = $reader->subcamp;
+        }
+        if ($read !== null && $read->gone) {
+            // this very page renders logged out, so it says why itself
+            $toast = $this->toasts->gone();
         }
         $sections = [];
         if ($provider !== null && $mine !== []) {
@@ -111,7 +114,7 @@ final class ShowAction
         $page = new HomePage(
             links: $event->links(),
             // asked after the read, which may have logged the reader out
-            home: HomeModel::build($event, $items, $mine, $sections, $this->auth->isLogged(), $window, $now),
+            home: HomeModel::build($event, $items, $mine, $sections, $this->auth->isLogged(), $window, $now, $reader),
             toast: $toast,
         );
 

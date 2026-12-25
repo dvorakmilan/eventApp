@@ -677,6 +677,18 @@ final class KissjProgramProviderTest extends TestCase
         self::assertSame('tl', $participant->role);
     }
 
+    /** No released contract has these three: only a bool says anything, and nothing here fails the read. */
+    public function testTheRegistrationsProgressIsReadLeniently(): void
+    {
+        $told = $this->answering(self::session(['id' => 7, 'paid' => true, 'sfh' => false, 'sfhRequired' => true]))->getParticipant(self::TOKEN);
+        self::assertSame([true, false, true], [$told->paid, $told->sfh, $told->sfhRequired]);
+
+        foreach ([['id' => 7], ['id' => 7, 'paid' => 'yes', 'sfh' => 1, 'sfhRequired' => null]] as $record) {
+            $silent = $this->answering(self::session($record))->getParticipant(self::TOKEN);
+            self::assertSame([null, null, null], [$silent->paid, $silent->sfh, $silent->sfhRequired]);
+        }
+    }
+
     /** A 4.1 kissj sends no `subcamp`: no subcamp, as `null` and `""` are. */
     public function testAParticipantWithoutASubcampKeyHasNoSubcamp(): void
     {

@@ -4,17 +4,27 @@ This document covers Domů, the event's first screen, in each phase of the event
 
 ## Domů
 
-**Domů** (`GET /`, `templates/homepage.twig`) is built by `Module\Home\HomeModel::build()` from the event's `dates`, read on the Prague calendar: `phase` is `before`, `during` or `after` (`null` for an event without dates, rendered as during). Logged out, in every phase, a `.pair-card` at the top (`Už jsi registrovaný na <event>?` … `Přihlásit se`, linking to Profil).
+**Domů** (`GET /`, `templates/homepage.twig`) is built by `Module\Home\HomeModel::build()` from the event's `dates`, read on the Prague calendar: `phase` is `before`, `during` or `after` (`null` for an event without dates, rendered as during). Logged out, from the start on, a `.pair-card` at the top (`Už jsi registrovaný na <event>?` … `Přihlásit se`, linking to Profil).
 
 `HomeModel::build()` returns a `Home\View\HomeView`, readonly like its parts under `src/Module/Home/View/`: the `phase` (a string, because the template compares it with one), the date heading, the `Countdown` (before the start only) and the `WindowCard` (only while the registration window is ahead or open), whether the reader is paired, today's notifications, and the `NextUpView` of `NextItem` cards. `Home\ShowAction` renders it with the quick links and the toast as the `HomePage`.
 
-## The band
+## The timeline before the start
 
-An event with `dates` of two to seven days opens Domů, until its last day is over, with `<section class="hero">` right under the logo, on the ground. Its heading, set like every other (`--fs-xl`), is `Co tě čeká` with the event's range under it before the start (`HomeModel::range()`), and the date heading from the start. Under it the strip of the event's days (`HomeView::$days`, `HomeDay`): one column per day on `surface`, each a link to that day's Harmonogram (`programy?den=<YYYYMMDD>`; plain text without `programs`), named `Program, pátek 11. 6.`; today carries `aria-current="date"` and wears `state`, as the current day chip does, a day that is over loses its fill. Any other event (no dates, one day, more than a week, or over) has no band: `Co tě čeká` before the start and the date heading from it are then an `<h2>` on the ground.
+Before the start Domů opens with `<section class="hero">` right under the logo, on the ground: the heading `Co tě čeká`, set like every other (`--fs-xl`), over `<ol class="steps">`, what the reader has to do in the order a registration goes, up to the event itself. Each `.step` has a mark, joined to the next one by a line, a title and a line of text:
 
-## Before the start
+1. `login`: `Zaregistruj se na akci a přihlas se` with `Přihlásit se` (Profil) and, for an event with a `kissjUrl`, `Registrace v KissJ ↗`; done once paired (`Registrace a přihlášení`). It stands in for the `.pair-card`, which Domů shows only from the start on.
+2. `payment`: `Máš zaplaceno`, or `Patrola má zaplaceno` for kissj's roles `pl` and `pp`, whose fee is the whole patrol's; until then what to pay.
+3. `sfh`: the Safe from Harm questionnaire, left out for a role whose `sfhRequired` is false.
+4. `reminders`: the install card and the notifications card (with `heading: 'h4'`), without their boxes. The step is done when the scripts show `Notifikace máš zapnuté.` and hide the install card: `home.css` reads that off the two with `:has()`, in rules of their own.
+5. `meet`: `Potkáme se na akci`, `Už za N dní` with the event's range (`HomeModel::range()`), and the strip of the event's days. It carries `data-countdown`.
 
-**Before the start**: a window card driven by the provider's `getRegistrationWindow()` (`Přihlašování na programy` with the opening date and time before the window, `Výběr programů` / `Do <end date>` while it is open, with a `Vybrat programy` button to Přehled (`programy/prehled`) when paired and the line `Výběr programů je otevřený. Programy si můžeš prohlédnout v sekci Program.` when not; none without a window), then the countdown (`.link-card.countdown`, `Potkáme se už za N dní` with the range, a link to Program), then the install card and the notifications card. The date line under each of these cards' headings (the window's date or `Do <end date>`, and the countdown's range) is a `<p class="card-date">`, set at `--fs-sm` (14px) under the 17px heading, as a programme row's name and meta (`home.css`); its weight is the event's, and the open window's explanatory line keeps the body size.
+`HomeModel::steps()` builds the first three as `HomeStep`s. `payment` and `sfh` appear only for an event whose config names them in `registrationSteps`, and their state comes from `Program\Participant` (`paid`, `sfh`, `sfhRequired`; [program-provider.md](program-provider.md)), for which `Home\ShowAction` reads the participant before the start. A state the source does not give is null: the step claims nothing and says to look in KissJ. A done step has `.is-done`, a check on `state` and `Hotovo: ` for screen readers; the first step known to be missing has `aria-current="step"` and a thick ring in `emphasis`. **Kissj sends none of the three yet** (contract 5.0), so only sablona27, on its local fixture, names the steps; name them for another event once its kissj does.
+
+Under the timeline comes the window card, driven by the provider's `getRegistrationWindow()` (`Přihlašování na programy` with the opening date and time before the window, `Výběr programů` / `Do <end date>` while it is open, with a `Vybrat programy` button to Přehled (`programy/prehled`) when paired and the line `Výběr programů je otevřený. Programy si můžeš prohlédnout v sekci Program.` when not; none without a window). Its date line is a `<p class="card-date">`, set at `--fs-sm` (14px) under the 17px heading, as a programme row's name and meta (`home.css`).
+
+## The strip of days
+
+An event with `dates` of two to seven days shows its days until the last one is over (`HomeView::$days`, `HomeDay`), in the timeline's last step before the start and under the date heading in `<section class="hero">` from it: one column per day on `surface`, each a link to that day's Harmonogram (`programy?den=<YYYYMMDD>`; plain text without `programs`), named `Program, pátek 11. 6.`; today carries `aria-current="date"` and wears `state`, as the current day chip does, a day that is over loses its fill. Any other event (no dates, one day, more than a week, or over) has no strip, and from the start its date heading is an `<h2>` on the ground.
 
 ## From the start
 

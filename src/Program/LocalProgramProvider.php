@@ -125,6 +125,9 @@ final class LocalProgramProvider implements ProgramProviderInterface
             }
         }
 
+        // the optional progress.json: participant id => {paid, sfh, sfhRequired}
+        $progress = $this->readJson('progress.json')[(string) $id] ?? null;
+
         return new Participant(
             $id,
             is_string($nickname) ? $nickname : null,
@@ -134,6 +137,7 @@ final class LocalProgramProvider implements ProgramProviderInterface
             )),
             $role,
             $subcamp,
+            ...KissjProgramProvider::progress(is_array($progress) ? $progress : []),
         );
     }
 

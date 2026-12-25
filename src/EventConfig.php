@@ -33,6 +33,9 @@ final readonly class EventConfig
      * The directives an event may extend. The rest (default-src, base-uri, form-action,
      * frame-ancestors, object-src) are the app's and fixed.
      */
+    /** Domů's timeline shows them in this order, whatever the config's. */
+    private const array REGISTRATION_STEPS = ['payment', 'sfh'];
+
     public const array CSP_DIRECTIVES = ['script-src', 'style-src', 'img-src', 'font-src', 'connect-src', 'frame-src', 'media-src'];
 
     /**
@@ -85,6 +88,14 @@ final readonly class EventConfig
          * `Moje registrace v KissJ ↗` for a paired reader. Optional: no key, no button.
          */
         public ?string $kissjUrl = null,
+        /**
+         * What Domů's timeline asks of a registration besides logging in, before the start:
+         * `payment` and `sfh` (Safe from Harm). Optional: name a step only for an event whose
+         * source sends its state (Program\Participant), or it stays without one.
+         *
+         * @var list<'payment'|'sfh'>
+         */
+        public array $registrationSteps = [],
     ) {}
 
     public static function load(string $eventsDir, string $slug): self
@@ -201,6 +212,13 @@ final readonly class EventConfig
             throw new \RuntimeException(sprintf('Event config "%s" has an invalid kissjUrl (expected an absolute https:// URL)', $slug));
         }
 
+        $steps = $data['registrationSteps'] ?? [];
+        $named = is_array($steps) ? array_values(array_filter(self::REGISTRATION_STEPS, static fn(string $step): bool => in_array($step, $steps, true))) : [];
+        // each known step once, in any order, and nothing else
+        if (!is_array($steps) || count($named) !== count($steps)) {
+            throw new \RuntimeException(sprintf('Event config "%s" has invalid registrationSteps (expected a list of %s)', $slug, implode(', ', self::REGISTRATION_STEPS)));
+        }
+
         return new self(
             slug: $slug,
             dir: dirname($file),
@@ -221,6 +239,7 @@ final readonly class EventConfig
             map: $map,
             handbook: is_array($handbook) ? EventHandbook::fromArray($handbook) : null,
             kissjUrl: $kissjUrl,
+            registrationSteps: $named,
         );
     }
 

@@ -489,6 +489,20 @@ final class CachingProgramProviderTest extends TestCase
         self::assertSame('orange', $this->cache()->get(CachingProgramProvider::sessionKey(self::TOKEN))->data['subcamp']);
     }
 
+    /** Kept as the source said it: what it does not say is not in the entry, and reads as null. */
+    public function testTheRegistrationsProgressIsCached(): void
+    {
+        $inner = new FakeProgramProvider(self::SECTIONS, self::PROGRAMMES, mine: self::PROGRAMMES);
+        $inner->paid = false;
+
+        $this->provider($inner)->getParticipant(self::TOKEN);
+        $read = $this->provider($inner)->getParticipant(self::TOKEN);
+
+        self::assertSame(1, $inner->identityCalls);
+        self::assertSame([false, null, null], [$read->paid, $read->sfh, $read->sfhRequired]);
+        self::assertArrayNotHasKey('sfh', $this->cache()->get(CachingProgramProvider::sessionKey(self::TOKEN))->data);
+    }
+
     /** Review Focus 4: the previous release wrote the session entry without `subcamp`: it reads as none. */
     /**
      * Review Focus 4 (fix wave M4): an entry written before this release has no `subcamp`
@@ -1387,6 +1401,7 @@ final class FakeProgramProvider implements ProgramProviderInterface
 
     /** the subcamp getParticipant() answers with */
     public ?string $subcamp = null;
+    public ?bool $paid = null;
 
     /** @var array<string, string> what getSubcampNames() answers */
     public array $subcampNames = [];
@@ -1488,7 +1503,7 @@ final class FakeProgramProvider implements ProgramProviderInterface
         if ($this->identityFailure !== null) {
             throw $this->identityFailure;
         }
-        $answer = new Participant(1, 'Jana', array_values(array_filter(array_map(Programme::fromArray(...), $this->mine))), $this->role, $this->subcamp);
+        $answer = new Participant(1, 'Jana', array_values(array_filter(array_map(Programme::fromArray(...), $this->mine))), $this->role, $this->subcamp, $this->paid);
         if ($this->duringIdentity !== null) {
             ($this->duringIdentity)();
         }

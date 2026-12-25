@@ -259,6 +259,17 @@ final class LocalProgramProviderTest extends TestCase
         self::assertNull($provider->getParticipant(self::pair($provider))->subcamp);
     }
 
+    /** sablona27's progress.json; an event without the file says nothing. */
+    public function testTheRegistrationsProgressComesFromProgressJson(): void
+    {
+        $sablona = new LocalProgramProvider(dirname(__DIR__, 2) . '/events/sablona27/fixtures', $this->stateDir);
+        $read = $sablona->getParticipant('stub-1-0000000000000000');
+        self::assertSame([true, false, true], [$read->paid, $read->sfh, $read->sfhRequired]);
+
+        $silent = $this->roles()->getParticipant('stub-1-0000000000000000');
+        self::assertSame([null, null, null], [$silent->paid, $silent->sfh, $silent->sfhRequired]);
+    }
+
     public function testTheParticipantsSubcampIsTheFirstEntryListingIt(): void
     {
         $provider = $this->roles();

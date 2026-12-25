@@ -6,9 +6,7 @@
 /* Domů's cards are blocks of text with an action under them, not one-line links: the
    link-card's row turns into a column. */
 .pair-card,
-article.link-card,
-.link-card.countdown,
-.link-card.countdown:visited {
+article.link-card {
 	flex-direction: column;
 	align-items: stretch;
 	gap: 4px;
@@ -16,8 +14,7 @@ article.link-card,
 }
 
 .pair-card h2,
-article.link-card h3,
-.countdown h3 {
+article.link-card h3 {
 	margin: 0;
 	font-size: var(--fs-lg);
 	color: inherit;
@@ -31,8 +28,7 @@ article.link-card h3,
 }
 
 .pair-card p,
-article.link-card p,
-.countdown p {
+article.link-card p {
 	margin: 0;
 }
 
@@ -47,10 +43,6 @@ article.link-card .btn {
 	margin-top: 8px;
 }
 
-.link-card.countdown[hidden] {
-	display: none;
-}
-
 /* the day, on an event without the strip of its days */
 .home-date {
 	margin: 16px var(--gutter) 2px;
@@ -59,8 +51,8 @@ article.link-card .btn {
 
 /* --- the band that opens the screen ------------------------------------------ */
 
-/* On the ground, so it reads as part of the screen and not as one more card: `Co tě čeká`
-   (or today's day) in the display face, and under it the event's days, one column each. */
+/* On the ground, so it reads as part of the screen and not as one more card: before the start
+   `Co tě čeká` over the timeline, from it today's day over the event's days, one column each. */
 .hero {
 	padding: 24px var(--gutter) 4px;
 	background-color: var(--ground);
@@ -75,10 +67,6 @@ article.link-card .btn {
 	font-weight: var(--theme-font-display-weight, 400);
 	font-size: var(--fs-xl);
 	line-height: 1.1;
-}
-
-.hero-range {
-	margin: 4px 0 0;
 }
 
 .hero-days {
@@ -135,6 +123,138 @@ article.link-card .btn {
 	color: var(--on-state);
 }
 
+/* The timeline before the start: a mark per step and a line from one to the next. A done step's
+   mark is filled with a check in it, the first missing one's is a thick ring. */
+.steps {
+	margin: 18px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.step {
+	position: relative;
+	padding: 0 0 22px 36px;
+}
+
+.step[hidden] {
+	display: none;
+}
+
+.step::before {
+	content: "";
+	position: absolute;
+	top: 1px;
+	left: 0;
+	box-sizing: border-box;
+	width: 22px;
+	height: 22px;
+	border: max(var(--edge-width), 1px) solid var(--edge);
+	border-radius: var(--radius-pill);
+	background-color: var(--ground);
+	line-height: 20px;
+	text-align: center;
+}
+
+.step:not(:last-child)::after {
+	content: "";
+	position: absolute;
+	top: 23px;
+	bottom: -1px;
+	left: 10px;
+	width: 2px;
+	background-color: var(--edge);
+}
+
+.step[aria-current="step"]::before {
+	border: 5px solid var(--emphasis);
+}
+
+/* the check is Font Awesome's, from a private code point no screen reader names; the words say
+   it is done */
+.step.is-done::before {
+	content: "\f00c";
+	background-color: var(--state);
+	color: var(--on-state);
+	font-family: "Font Awesome 5 Free", sans-serif;
+	font-weight: 900;
+	font-size: var(--fs-2xs);
+}
+
+/* the same, in a rule of its own: a browser without :has() would drop a shared one whole */
+.step-reminders:has(> [data-push-on]:not([hidden])):has(> [data-install-card][hidden])::before {
+	content: "\f00c";
+	background-color: var(--state);
+	color: var(--on-state);
+	font-family: "Font Awesome 5 Free", sans-serif;
+	font-weight: 900;
+	font-size: var(--fs-2xs);
+}
+
+/* read out, never drawn, and only once the step is done */
+.step-done {
+	display: none;
+}
+
+.step-reminders:has(> [data-push-on]:not([hidden])):has(> [data-install-card][hidden]) .step-done {
+	position: absolute;
+	display: inline;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.step h3 {
+	margin: 0;
+	color: inherit;
+	font-size: var(--fs-lg);
+	line-height: 1.4;
+}
+
+.step p {
+	margin: 2px 0 0;
+}
+
+.step .step-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 10px;
+}
+
+.step-actions .btn {
+	margin: 0;
+}
+
+/* in the timeline the two cards are the step's own text, without a box */
+.step > .install-card,
+.step > .push-card {
+	margin: 12px 0 0;
+	padding: 0;
+	border: none;
+	background: none;
+	color: inherit;
+	-webkit-mask: none;
+	mask: none;
+}
+
+.step > .push-on {
+	margin: 8px 0 0;
+}
+
+/* beside the marks a day has less room */
+.step .hero-days {
+	margin-top: 10px;
+}
+
+.step .hero-day {
+	min-height: 52px;
+	padding: 7px 4px;
+	font-size: var(--fs-sm);
+	text-align: center;
+}
+
 /* the install card and the notifications card, one after the other (Domů and Profil) */
 .install-card,
 .push-card {
@@ -152,8 +272,8 @@ article.link-card .btn {
 	display: none;
 }
 
-.install-card h2,
-.push-card h2 {
+.install-card :is(h2, h4),
+.push-card :is(h2, h4) {
 	margin: 0 0 4px;
 	font-size: var(--fs-lg);
 	text-transform: none;
