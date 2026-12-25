@@ -594,7 +594,7 @@ final class CachingProgramProviderTest extends TestCase
         // the entry and the lock that serialises fetching it: both named by the hash
         self::assertSame([$expected . '.json', $expected . '.lock'], array_map('basename', glob($this->dir . '/*') ?: []));
         self::assertStringNotContainsString(self::TOKEN, (string) file_get_contents($this->dir . '/' . $expected . '.json'));
-        self::assertSame(['id' => 1, 'nickname' => 'Jana', 'programmes' => self::PROGRAMMES, 'role' => null, 'subcamp' => null], $this->cache()->get($expected)->data);
+        self::assertSame(['id' => 1, 'nickname' => 'Jana', 'programmes' => self::PROGRAMMES, 'role' => null, 'subcamp' => null, 'paid' => null, 'safeFromHarm' => null], $this->cache()->get($expected)->data);
     }
 
     public function testAFreshSessionEntryIsServedWithoutAsking(): void

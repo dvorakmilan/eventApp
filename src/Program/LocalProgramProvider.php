@@ -30,6 +30,9 @@ use Psr\Clock\ClockInterface;
  *   listing them. An entry without a code is left out, one without a name is named by its
  *   code, and one without a list of integer ids lists nobody. programs.json rows may carry
  *   `targetRoles` and `targetSubcamps`.
+ * - registrations.json says how far a participant's registration is
+ *   (`{"1": {"paid": true, "safeFromHarm": false}}`); no file, or a value that is not a
+ *   bool: not known.
  * - A pairing is approved on the first poll, with a fresh token each time:
  *   `stub-<participant id>-<16 hex>`. The token is all the stub needs to know who asks.
  * - Registrations made in the app and revoked tokens are kept in
@@ -125,6 +128,9 @@ final class LocalProgramProvider implements ProgramProviderInterface
             }
         }
 
+        $registration = $this->readJson('registrations.json')[(string) $id] ?? null;
+        $registration = is_array($registration) ? $registration : [];
+
         return new Participant(
             $id,
             is_string($nickname) ? $nickname : null,
@@ -134,6 +140,8 @@ final class LocalProgramProvider implements ProgramProviderInterface
             )),
             $role,
             $subcamp,
+            is_bool($registration['paid'] ?? null) ? $registration['paid'] : null,
+            is_bool($registration['safeFromHarm'] ?? null) ? $registration['safeFromHarm'] : null,
         );
     }
 

@@ -191,6 +191,8 @@ final class CachingProgramProvider implements ProgramProviderInterface
                         'programmes' => self::rows($participant->programmes),
                         'role' => $participant->role,
                         'subcamp' => $participant->subcamp,
+                        'paid' => $participant->paid,
+                        'safeFromHarm' => $participant->safeFromHarm,
                     ];
                 },
                 // `role` came with contract 4.1: an entry without it has no role. `subcamp`
@@ -223,7 +225,19 @@ final class CachingProgramProvider implements ProgramProviderInterface
             'the entry was checked as usable',
         );
 
-        return new Participant($id, $nickname, self::programmes($data['programmes']), $role, $subcamp);
+        // an entry written before these two were kept says nothing about them, as a kissj without them
+        $paid = $data['paid'] ?? null;
+        $safeFromHarm = $data['safeFromHarm'] ?? null;
+
+        return new Participant(
+            $id,
+            $nickname,
+            self::programmes($data['programmes']),
+            $role,
+            $subcamp,
+            is_bool($paid) ? $paid : null,
+            is_bool($safeFromHarm) ? $safeFromHarm : null,
+        );
     }
 
     /**

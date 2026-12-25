@@ -125,6 +125,25 @@ final class HomepageTest extends AppTestCase
         self::assertStringContainsString('<h3>Výběr programů</h3><p class="card-date">Do 15. 4. 2097</p><a class="btn"', $paired);
     }
 
+    // --- the checklist -----------------------------------------------------------
+
+    public function testTheChecklistReplacesTheCardsBeforeTheStart(): void
+    {
+        $app = $this->fixture('checklist');
+        $html = (string) $this->request($app, 'GET', '/')->getBody();
+        self::assertStringContainsString('<li class="step is-todo is-current" data-key="step-login" aria-current="step">', $html);
+        self::assertStringNotContainsString('pair-card', $html);
+
+        $this->pair($app);
+        $html = (string) $this->request($app, 'GET', '/')->getBody();
+        self::assertStringContainsString('<h3><span class="sr-only">Hotovo: </span>Zaplaceno</h3>', $html);
+        self::assertStringContainsString('<li class="step is-todo is-current" data-key="step-sfh" aria-current="step">', $html);
+        self::assertStringContainsString('href="https://kissj.example/checklist"', $html);
+        self::assertStringContainsString('Vybrat programy</a>', $html);
+        self::assertMatchesRegularExpression('#<li class="step is-open" data-key="step-event" data-countdown data-start="2098-06-02"#', $html);
+        self::assertSame(1, substr_count($html, 'aria-current="step"'));
+    }
+
     // --- from the start ----------------------------------------------------------
 
     public function testFromTheStartTodaysDateAndTheNotificationsShow(): void

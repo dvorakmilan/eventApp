@@ -136,7 +136,7 @@ return [
         'notificationIcon' => 'events/sablona27/icon-520d4f21-192.png',
     ],
 
-    'homepage' => ['footerText' => '', 'footerLinkLabel' => '', 'footerLinkHref' => ''],
+    'homepage' => ['footerText' => '', 'footerLinkLabel' => '', 'footerLinkHref' => '', 'checklist' => true],
 
     'map' => [
         // REPLACE-ME hides the Google map until there is a real one; the plan shows alone

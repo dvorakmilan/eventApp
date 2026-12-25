@@ -11,11 +11,15 @@ use App\Push\Notification;
  * calendar — `before`, `during` or `after`, null for an event without dates (rendered as
  * during); the countdown is there only before the start, the window card only while the
  * registration window is ahead or open, and `nextUp` only when the participant has a
- * programme to show. `news` is today's notifications.
+ * programme to show. `news` is today's notifications. `steps` replaces the cards before the
+ * start for an event with `homepage.checklist`, and is empty for any other.
  */
 final readonly class HomeView
 {
-    /** @param list<Notification> $news */
+    /**
+     * @param list<Notification> $news
+     * @param list<Step> $steps
+     */
     public function __construct(
         public ?string $phase,
         public string $todayLabel,
@@ -24,5 +28,6 @@ final readonly class HomeView
         public bool $paired,
         public array $news,
         public ?NextUpView $nextUp,
+        public array $steps = [],
     ) {}
 }

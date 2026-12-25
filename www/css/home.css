@@ -62,6 +62,110 @@ article.link-card .btn {
 	font-size: var(--fs-xl);
 }
 
+/* The checklist: a line down the left joins the steps' marks, ticked, next, or still ahead. */
+.steps {
+	padding: 0;
+	list-style: none;
+	text-align: left;
+}
+
+.step {
+	--mark: 28px;
+	position: relative;
+	min-height: var(--mark);
+	padding: 0 0 24px calc(var(--mark) + 14px);
+}
+
+.step[hidden] {
+	display: none;
+}
+
+.step::before {
+	content: "";
+	position: absolute;
+	z-index: 1;
+	top: 0;
+	left: 0;
+	box-sizing: border-box;
+	width: var(--mark);
+	height: var(--mark);
+	border: 2px solid var(--edge);
+	border-radius: 50%;
+	background-color: var(--ground);
+}
+
+/* from this mark to the next one, so the last step has none */
+.step:not(:last-child)::after {
+	content: "";
+	position: absolute;
+	top: var(--mark);
+	bottom: 0;
+	left: calc(var(--mark) / 2 - 1px);
+	width: 2px;
+	background-color: var(--edge);
+}
+
+.step.is-current::before {
+	border: 8px solid var(--state);
+}
+
+.step.is-done::after {
+	background-color: var(--state);
+}
+
+.step.is-done::before {
+	border-color: var(--state);
+	background-color: var(--state);
+	color: var(--on-state);
+	content: "✓";
+	font-size: var(--fs-sm);
+	font-weight: 700;
+	line-height: 24px;
+	text-align: center;
+}
+
+/* The phone's step has no words for "done" but its cards': notifications on and nothing
+   left to install. A rule of its own, since a browser without :has() drops all of it. */
+.step:has([data-push-on]:not([hidden])):has([data-install-card][hidden])::before {
+	content: "✓";
+	border-color: var(--state);
+	background-color: var(--state);
+	color: var(--on-state);
+	font-size: var(--fs-sm);
+	font-weight: 700;
+	line-height: 24px;
+	text-align: center;
+}
+
+.step h3 {
+	margin: 0;
+	padding-top: 2px;
+	color: inherit;
+	font-size: var(--fs-lg);
+	line-height: 1.3;
+}
+
+.step > p {
+	margin: 2px 0 0;
+}
+
+.step > .btn {
+	margin: 8px 0 0;
+}
+
+/* the phone's two cards are parts of their step */
+.step .install-card,
+.step .push-card {
+	margin: 12px 0 0;
+}
+
+/* the next step has the one filled button */
+.step .install-card .btn,
+.step .push-card .btn {
+	background-color: var(--tonal);
+	color: var(--on-tonal);
+}
+
 /* the install card and the notifications card, one after the other (Domů and Profil) */
 .install-card,
 .push-card {
@@ -278,7 +382,7 @@ img.logo {
 }
 
 /* the cards and headings are blocks of the column, each in the 8px gutter */
-.screen[data-tab="homepage"] > :is(section, article, h2, div.news, a.link-card, div.link-card) {
+.screen[data-tab="homepage"] > :is(section, article, h2, ol, div.news, a.link-card, div.link-card) {
 	align-self: stretch;
 	margin-inline: var(--gutter);
 }

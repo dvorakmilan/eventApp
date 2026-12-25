@@ -24,7 +24,8 @@ use Slim\Views\Twig;
 
 /**
  * GET / (Domů), built by HomeModel from the event's dates. Before the start nothing
- * personal is read; from it the participant (their programmes, their role and their
+ * personal is read, unless the event shows the checklist, which ticks the reader's own
+ * steps; from it the participant (their programmes, their role and their
  * subcamp, which pick the role and subcamp messages they see), the sections and the messages are read best effort — a `SessionExpiredException` logs the reader out and this very
  * page carries the toast that says why, an outage just leaves its part out. The message
  * log is a lazy service: it is read, and the database opened, only from the event's start.
@@ -58,14 +59,19 @@ final class ShowAction
         // renders. A session kissj no longer knows logs the reader out (Profil says
         // why); an outage logs nobody out and only leaves its part of the screen out.
         // Before the start the screen shows no programme of the day and no notification,
-        // so nothing personal is read. The participant is read once, for their programmes
+        // so nothing personal is read but for the checklist's steps. The participant is read once, for their programmes
         // (with `programs`) and for their role and subcamp, which the notifications need
         // (with `info`).
         $mine = [];
         $role = null;
         $subcamp = null;
         $toast = null;
-        if ($phase !== 'before' && ($provider !== null || $showsNews)) {
+        $participant = null;
+        if ($phase === 'before' && $event->homepage->checklist) {
+            $read = $this->participant->read();
+            $participant = $read->participant;
+            $toast = $read->gone ? $this->toasts->gone() : null;
+        } elseif ($phase !== 'before' && ($provider !== null || $showsNews)) {
             $read = $this->participant->read();
             $mine = $provider !== null ? ($read->participant->programmes ?? []) : [];
             if ($provider !== null && $read->participant !== null) {
@@ -111,7 +117,7 @@ final class ShowAction
         $page = new HomePage(
             links: $event->links(),
             // asked after the read, which may have logged the reader out
-            home: HomeModel::build($event, $items, $mine, $sections, $this->auth->isLogged(), $window, $now),
+            home: HomeModel::build($event, $items, $mine, $sections, $this->auth->isLogged(), $window, $now, $participant),
             toast: $toast,
         );
 

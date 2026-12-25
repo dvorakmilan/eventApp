@@ -11,6 +11,7 @@ use App\Module\Home\View\NextUpView;
 use App\Module\Home\View\WindowCard;
 use App\Module\Programs\NextUp;
 use App\Module\Programs\Times;
+use App\Program\Participant;
 use App\Program\Programme;
 use App\Program\RegistrationWindow;
 use App\Program\Section;
@@ -43,6 +44,7 @@ final class HomeModel
      * @param list<Notification> $news NotificationList::items() of the messages this reader may see
      * @param list<Programme> $mine the participant's programmes
      * @param array<int, Section> $sections getSections()
+     * @param Participant|null $participant the reader, when the checklist asked for them
      */
     public static function build(
         EventConfig $event,
@@ -52,23 +54,29 @@ final class HomeModel
         bool $paired,
         RegistrationWindow $window,
         \DateTimeImmutable $now,
+        ?Participant $participant = null,
     ): HomeView {
         $phase = self::phase($event, $now);
+        $countdown = $phase === 'before' && $event->dates !== null
+            ? new Countdown(
+                days: self::daysUntil($event->dates->start, $now),
+                start: $event->dates->start,
+                range: self::range($event->dates->start, $event->dates->end),
+            )
+            : null;
+        $windowCard = self::window($window, $now);
 
         return new HomeView(
             phase: $phase,
             todayLabel: self::todayLabel($now),
-            countdown: $phase === 'before' && $event->dates !== null
-                ? new Countdown(
-                    days: self::daysUntil($event->dates->start, $now),
-                    start: $event->dates->start,
-                    range: self::range($event->dates->start, $event->dates->end),
-                )
-                : null,
-            window: self::window($window, $now),
+            countdown: $countdown,
+            window: $windowCard,
             paired: $paired,
             news: NotificationList::today($news, $now),
             nextUp: self::nextUp($mine, $sections, $now),
+            steps: $phase === 'before' && $event->homepage->checklist
+                ? HomeSteps::build($paired, $participant, $windowCard, $countdown)
+                : [],
         );
     }
 

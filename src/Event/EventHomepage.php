@@ -7,7 +7,8 @@ namespace App\Event;
 /**
  * An event's `homepage`: Domů's colophon, the footer logo (a path under www/) and the line
  * `footerText` followed by the link `footerLinkLabel` to `footerLinkHref`. Each is kept as
- * the config gives it, `''` included; an undeclared one is null.
+ * the config gives it, `''` included; an undeclared one is null. `checklist` turns Domů's
+ * `Co tě čeká` before the start into the steps of a registration (HomeSteps).
  */
 final readonly class EventHomepage
 {
@@ -16,6 +17,7 @@ final readonly class EventHomepage
         public ?string $footerText,
         public ?string $footerLinkLabel,
         public ?string $footerLinkHref,
+        public bool $checklist = false,
     ) {}
 
     /**
@@ -27,6 +29,6 @@ final readonly class EventHomepage
     {
         $string = static fn(string $key): ?string => is_string($homepage[$key] ?? null) ? $homepage[$key] : null;
 
-        return new self($string('footerLogo'), $string('footerText'), $string('footerLinkLabel'), $string('footerLinkHref'));
+        return new self($string('footerLogo'), $string('footerText'), $string('footerLinkLabel'), $string('footerLinkHref'), ($homepage['checklist'] ?? null) === true);
     }
 }

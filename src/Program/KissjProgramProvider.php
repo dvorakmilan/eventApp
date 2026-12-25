@@ -143,6 +143,9 @@ final class KissjProgramProvider implements ProgramProviderInterface
             $this->programmes($data, $where),
             $role === '' ? null : $role,
             $subcamp === '' ? null : $subcamp,
+            // no published contract sends these two yet: anything but a bool is "kissj does not say"
+            is_bool($participant['paid'] ?? null) ? $participant['paid'] : null,
+            is_bool($participant['safeFromHarm'] ?? null) ? $participant['safeFromHarm'] : null,
         );
     }
 

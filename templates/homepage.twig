@@ -17,7 +17,9 @@
 		<img class="logo mainLogo" src="{{ event.assets.mainLogo }}" alt="{{ event.name }}">
 	{% endif %}
 
-	{% if home.phase == 'before' %}
+	{% if home.steps %}
+		{% include '_steps.twig' %}
+	{% elseif home.phase == 'before' %}
 		{% if home.window or home.countdown %}<h2 class="home-kicker">Co tě čeká</h2>{% endif %}
 		{% if home.window and home.window.state == 'before' %}
 			<article class="link-card"><h3>Přihlašování na programy</h3><p class="card-date">{{ home.window.label }}</p></article>

@@ -541,6 +541,18 @@ final class KissjProgramProviderTest extends TestCase
         self::assertSame([], $this->answering(self::json(['roles' => []]))->getRoles());
     }
 
+    /** Not in a published contract yet: a bool is taken, anything else is "kissj does not say". */
+    public function testThePaidFeeAndSafeFromHarmAreOptional(): void
+    {
+        $read = fn(array $more): \App\Program\Participant => $this->answering(self::json(['participant' => ['id' => 1, 'nickname' => null] + $more, 'programmes' => []]))->getParticipant('token');
+
+        $says = $read(['paid' => true, 'safeFromHarm' => false]);
+        self::assertSame([true, false], [$says->paid, $says->safeFromHarm]);
+        foreach ([[], ['paid' => 'yes', 'safeFromHarm' => 1], ['paid' => null, 'safeFromHarm' => null]] as $more) {
+            self::assertSame([null, null], [$read($more)->paid, $read($more)->safeFromHarm]);
+        }
+    }
+
     /** @return iterable<string, array{array<mixed>}> */
     public static function malformedRoles(): iterable
     {
